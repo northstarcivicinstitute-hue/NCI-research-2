@@ -1,0 +1,41 @@
+name: Analytics browser check
+
+on:
+  pull_request:
+    paths:
+      - 'nci-tracking.js'
+      - 'nci-site.js'
+      - 'briefs.html'
+      - 'privacy.html'
+      - '.github/scripts/test_analytics_browser.py'
+      - '.github/workflows/analytics-browser.yml'
+  push:
+    branches:
+      - 'analytics-consent-expiry-2026-12-09'
+    paths:
+      - 'nci-tracking.js'
+      - 'nci-site.js'
+      - 'briefs.html'
+      - 'privacy.html'
+      - '.github/scripts/test_analytics_browser.py'
+      - '.github/workflows/analytics-browser.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  browser:
+    # Playwright 1.55 supports Ubuntu 24.04; ubuntu-latest has moved to 26.04.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned browser test dependency
+        run: python -m pip install playwright==1.55.0
+      - name: Install Chromium
+        run: python -m playwright install --with-deps chromium
+      - name: Test candidate site with all external traffic intercepted
+        run: python .github/scripts/test_analytics_browser.py
