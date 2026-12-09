@@ -4,6 +4,7 @@
   if (window.NCIAnalytics) return;
   var ID = 'G-TNP9QNW082', KEY = 'nci.analytics.v1', TTL = 180 * 86400000;
   var enabled = false, started = false, choice = '', engaged = false, visibleMs = 0, since = null;
+  var consentUntil = 0, persisted = false, returnFocus = null;
   var page = location.pathname, canonical = document.querySelector('link[rel="canonical"]');
   var safePage = location.origin + page;
   if (canonical) {
@@ -14,12 +15,27 @@
   function readChoice() {
     try {
       var item = JSON.parse(localStorage.getItem(KEY) || 'null');
-      return item && item.until > Date.now() && /^(allow|decline)$/.test(item.choice) ? item.choice : '';
-    } catch (_) { return ''; }
+      return item && Number.isFinite(item.until) && item.until > Date.now() && /^(allow|decline)$/.test(item.choice) ? item : null;
+    } catch (_) { return null; }
   }
   function save(value) {
     choice = value;
-    try { localStorage.setItem(KEY, JSON.stringify({choice:value, until:Date.now()+TTL})); } catch (_) {}
+    consentUntil = Date.now()+TTL;
+    persisted = false;
+    try {
+      localStorage.setItem(KEY, JSON.stringify({choice:value, until:consentUntil}));
+      persisted = true;
+    } catch (_) {} // Explicit consent remains valid on this page only.
+  }
+  function currentConsent() {
+    if (!enabled) return false;
+    if (persisted) {
+      var item = readChoice();
+      if (!item || item.choice !== 'allow') { stop(); return false; }
+      consentUntil = item.until;
+    }
+    if (choice !== 'allow' || Date.now() >= consentUntil) { stop(); return false; }
+    return true;
   }
   function clearCookies() {
     document.cookie.split(';').forEach(function (item) {
@@ -31,11 +47,11 @@
     });
   }
   function fire(name, extra) {
-    if (!enabled) return;
+    if (!currentConsent()) return;
     window.gtag('event', name, Object.assign({page_location:safePage,page_referrer:safeReferrer,page_path:page}, extra || {}));
   }
   function start() {
-    if (started || choice !== 'allow') return;
+    if (started || choice !== 'allow' || Date.now() >= consentUntil) return;
     started = enabled = true;
     window['ga-disable-'+ID] = false;
     window.dataLayer = window.dataLayer || [];
@@ -44,6 +60,7 @@
     window.gtag('js',new Date());
     window.gtag('config',ID,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,cookie_expires:7776000,cookie_update:false,page_location:safePage,page_referrer:safeReferrer});
     fire('page_view');
+    if (!enabled) return;
     var tag = document.createElement('script');
     tag.async = true;
     tag.src = 'https://www.googletagmanager.com/gtag/js?id='+ID;
@@ -52,25 +69,30 @@
     if (document.visibilityState === 'visible') since = performance.now();
   }
   function stop() {
+    var wasEnabled = enabled;
     enabled = false;
+    since = null;
     window['ga-disable-'+ID] = true;
-    if (started) window.gtag('consent','update',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    if (wasEnabled && started) window.gtag('consent','update',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
     clearCookies();
-    if (started) location.reload();
+    if (wasEnabled && started) location.reload();
   }
   function researchEngaged() {
-    if (!enabled || engaged || !document.body.hasAttribute('data-nci-research')) return;
+    if (!currentConsent() || engaged || !document.body.hasAttribute('data-nci-research')) return;
     engaged = true; fire('brief_engaged');
   }
   function timeVisible() {
+    if (!currentConsent()) return;
     if (since !== null) { visibleMs += performance.now()-since; since = null; }
     if (enabled && document.visibilityState === 'visible') since = performance.now();
     if (visibleMs >= 60000) researchEngaged();
   }
   document.addEventListener('visibilitychange',timeVisible);
+  window.addEventListener('pageshow',currentConsent);
+  window.addEventListener('focus',currentConsent);
   window.setInterval(timeVisible,1000);
   window.addEventListener('scroll',function () {
-    if (!enabled || document.visibilityState !== 'visible') return;
+    if (!currentConsent() || document.visibilityState !== 'visible') return;
     var main = document.querySelector('main');
     if (!main) return;
     var box = main.getBoundingClientRect();
@@ -110,9 +132,18 @@
   var message = document.createElement('p');
   message.textContent='Optional analytics helps NCI understand how its research is used. You can decline and still access everything.';
   panel.appendChild(message);
+  function restoreFocus() {
+    var target = returnFocus && returnFocus.isConnected ? returnFocus : main;
+    returnFocus = null;
+    if (!target || !target.focus) return;
+    if (target === main && !target.hasAttribute('tabindex')) target.setAttribute('tabindex','-1');
+    target.focus();
+  }
   function select(value) {
+    var willReload = enabled && value === 'decline';
     save(value); panel.hidden=true;
     if (value==='allow') start(); else stop();
+    if (!willReload) restoreFocus();
   }
   var allow=button('Allow analytics',function(){select('allow');});
   var decline=button('Decline analytics',function(){select('decline');});
@@ -121,12 +152,25 @@
   panel.appendChild(document.createTextNode(' ')); panel.appendChild(link);
   var main=document.querySelector('main');
   if (main) main.parentNode.insertBefore(panel,main); else document.body.prepend(panel);
-  function settings() { panel.hidden=false; allow.focus(); panel.scrollIntoView({block:'nearest'}); }
+  function settings(e) {
+    var opener = e && e.currentTarget || document.activeElement;
+    if (opener && !panel.contains(opener) && opener !== document.body) returnFocus = opener;
+    panel.hidden=false; allow.focus(); panel.scrollIntoView({block:'nearest'});
+  }
   document.querySelectorAll('[data-nci-analytics-settings]').forEach(function(b){b.hidden=false;b.addEventListener('click',settings);});
   var footer=document.querySelector('.footer-bottom') || document.querySelector('footer');
   if (footer) footer.appendChild(button('Analytics settings',settings));
   window.NCIAnalytics={settings:settings};
-  choice=readChoice(); panel.hidden=!!choice;
+  var initial = readChoice();
+  if (initial) { choice=initial.choice; consentUntil=initial.until; persisted=true; }
+  panel.hidden=!!choice;
   if (choice==='allow') start(); else {window['ga-disable-'+ID]=true;clearCookies();}
-  window.addEventListener('storage',function(e){if(e.key===KEY || e.key===null){var next=readChoice();if(next!==choice)location.reload();}});
+  window.addEventListener('storage',function(e){
+    if(e.key!==KEY && e.key!==null) return;
+    var next=readChoice();
+    if (enabled) {
+      if (!next || next.choice!=='allow') stop();
+      else { consentUntil=next.until; persisted=true; }
+    } else if ((next ? next.choice : '')!==choice) location.reload();
+  });
 })();
