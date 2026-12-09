@@ -5,6 +5,15 @@
   var ID = 'G-TNP9QNW082', KEY = 'nci.analytics.v1', TTL = 180 * 86400000;
   var enabled = false, started = false, choice = '', engaged = false, visibleMs = 0, since = null;
   var consentUntil = 0, persisted = false, returnFocus = null;
+  // Curated public research documents, not general navigation or private material.
+  // PDF and Word versions of the same study count once per page load.
+  var keyDocuments = [
+    '/NCI_Buy_Outcomes_Not_Technology_2026_Evidence_Update',
+    '/NCI_The_Price_Should_Not_Know_Who_You_Are_2026_Evidence_Update',
+    '/NCI_Federal_College_Sports_Framework_2026-09-30',
+    '/NCI_Protecting_Youth_Sports_in_the_Sports_Betting_Era_2026',
+    '/NCI_Beyond_the_Alert_2026_Evidence_Update'
+  ], clickedDocuments = Object.create(null);
   var page = location.pathname, canonical = document.querySelector('link[rel="canonical"]');
   var safePage = location.origin + page;
   if (canonical) {
@@ -105,6 +114,17 @@
     var dest;
     try { dest = new URL(href,location.href); } catch (_) { return; }
     if (/ledger-strategy-group|contact lsg/i.test(dest.pathname+' '+text)) return;
+    if (page === '/briefs.html' && dest.origin === location.origin && !dest.search && !dest.hash &&
+        /\.(pdf|docx)$/.test(dest.pathname) && !a.closest('header,footer,nav') && !a.hidden) {
+      var study = dest.pathname.replace(/\.(pdf|docx)$/, '');
+      if (keyDocuments.indexOf(study) !== -1) {
+        if (currentConsent() && !clickedDocuments[study]) {
+          clickedDocuments[study] = true;
+          fire('research_document_click'); // Access intent only; no filename, link URL or download-success claim.
+        }
+        return;
+      }
+    }
     if (a.hasAttribute('data-give-link') && !a.hidden) { fire('donation_intent_click'); return; }
     if (dest.protocol === 'mailto:') {
       if (dest.pathname.toLowerCase() !== 'donavan@nciresearch.org') return;
