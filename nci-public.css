@@ -1990,3 +1990,8 @@ p, li, dd { text-wrap: pretty; }
 }
 /* Brief tools: link buttons (Share on X / LinkedIn) match the real buttons' text alignment */
 .brief-tools .button { line-height: 1.2; }
+
+/* Self-hosted editorial illustrations: neutral regional and multi-sport identity. */
+.nci-regional-visual { margin-top: clamp(18px, 3vw, 36px); margin-bottom: clamp(18px, 3vw, 36px); }
+.nci-regional-visual img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid #c5a55a; }
+@media print { .nci-regional-visual { display: none !important; } }
