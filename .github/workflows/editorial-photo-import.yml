@@ -1,0 +1,57 @@
+name: Prepare licensed editorial photographs
+on:
+  push:
+    branches:
+      - editorial-photos-2026-12-09
+    paths:
+      - '.github/workflows/editorial-photo-import.yml'
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install image conversion dependency
+        run: python -m pip install Pillow==11.3.0
+      - name: Download exact reviewed public originals and optimize
+        run: |
+          python - <<'PY'
+          import hashlib, io, pathlib, urllib.request
+          from PIL import Image, ImageOps
+          assets = [
+              ('saginaw-riverfront', 'https://upload.wikimedia.org/wikipedia/commons/6/6a/Saginaw%2C_Michigan_Skyline_%282022%29.jpg', (3706,2084), None),
+              ('michigan-capitol-rotunda', 'https://upload.wikimedia.org/wikipedia/commons/5/55/Michigan_State_Capitol_rotunda_2025d.jpg', (6240,4160), '432ed5218aaafa2f5799ccde2281b010e42fe082'),
+              ('michigan-stadium-aerial', 'https://upload.wikimedia.org/wikipedia/commons/f/f9/Michigan_Stadium_Aerial.jpg', (3868,2250), '6589af4acb06ba7ebdc4d0bfdf1bec3dd9bb4553'),
+          ]
+          folder = pathlib.Path('images/editorial')
+          folder.mkdir(parents=True,exist_ok=True)
+          for name, url, dims, expected in assets:
+              req = urllib.request.Request(url, headers={'User-Agent':'Northstar Civic Institute editorial photo import (https://nciresearch.org; donavan@nciresearch.org)'})
+              with urllib.request.urlopen(req,timeout=45) as response:
+                  assert response.geturl().startswith('https://upload.wikimedia.org/'), 'Unexpected image origin'
+                  raw=response.read(15_000_001)
+              assert len(raw)<=15_000_000
+              assert not expected or hashlib.sha1(raw).hexdigest()==expected, 'Source checksum mismatch'
+              with Image.open(io.BytesIO(raw)) as original:
+                  assert original.format=='JPEG' and original.size==dims, 'Unexpected source image'
+                  im=ImageOps.exif_transpose(original).convert('RGB')
+                  im.thumbnail((1440, 960), Image.Resampling.LANCZOS)
+                  out=folder/(name+'.webp')
+                  im.save(out, 'WEBP', quality=82, method=6)
+                  assert out.stat().st_size < 400_000
+                  print(name, im.size, out.stat().st_size, 'original sha256', hashlib.sha256(raw).hexdigest())
+          PY
+      - name: Commit only the three optimized photographs on the editorial branch
+        run: |
+          test "$GITHUB_REF" = "refs/heads/editorial-photos-2026-12-09"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add images/editorial/saginaw-riverfront.webp images/editorial/michigan-capitol-rotunda.webp images/editorial/michigan-stadium-aerial.webp
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Import three licensed Michigan editorial photographs"
+          git push origin HEAD:refs/heads/editorial-photos-2026-12-09
