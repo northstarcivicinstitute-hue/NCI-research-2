@@ -139,3 +139,19 @@ window.NCI_LINKS = window.NCI_LINKS || {
   hidden and visitors are offered **Arrange a gift by email**.
 
 Paste the two links, commit, and both features switch on everywhere.
+
+
+## Analytics and release checks
+
+All NCI content pages load only the deferred first-party `/nci-tracking.js` controller. Never insert an inline Google tag. Redirects, the 404 page and the LSG disclosure page are excluded. Research pages, including all archives, have `data-nci-research` on the body. The controller loads GA4 only after affirmative consent; it offers a persistent settings control and suppresses advertising consent.
+
+Run both checks before requesting release:
+
+```
+python3 .github/scripts/check_site.py
+node --test .github/scripts/test_analytics.cjs
+```
+
+Events: page_view, brief_engaged (75% of main or 60 cumulative visible seconds), email_click, briefing_request_click, briefing_info_click, newsletter_intent_click and donation_intent_click. None of these is proof of a completed conversion. Keep confirmed inquiries, subscriptions, gifts and institutional use in separate organizational records. Never treat LSG referrals as NCI leads.
+
+Before publishing, inspect the candidate in a real browser (no requests to Google before opt-in; one page_view after opt-in; no collection after withdrawal and reload; no personal form data or URL queries in analytics requests). Test keyboard and mobile settings controls. In GA4, verify property ownership, retention, enhanced measurement (especially outbound links and forms), URL/email redaction, Google Signals and Ads links. Disable automatic outbound/form capture if it could transmit sensitive URLs. Remove the legacy generate_lead event from key events and Google Ads bidding until confirmed conversions are implemented. These are administrative tasks, not accomplished by source changes. Consent reduces attributable traffic; do not compare pre/post counts as if the measurement rules were unchanged. 

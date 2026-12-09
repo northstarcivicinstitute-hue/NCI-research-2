@@ -65,6 +65,8 @@ jobs:
           git fetch --depth=1 origin main
           git show origin/main:.github/scripts/check_site.py > /tmp/check_site.py
           python3 /tmp/check_site.py
+          git show origin/main:.github/scripts/test_analytics.cjs > /tmp/nci-test-analytics.cjs
+          NCI_ANALYTICS_SOURCE="$PWD/nci-tracking.js" node --test /tmp/nci-test-analytics.cjs
       - name: Merge and publish
         env:
           GH_TOKEN: ${{ github.token }}

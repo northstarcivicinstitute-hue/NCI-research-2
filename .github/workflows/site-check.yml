@@ -21,3 +21,6 @@ jobs:
           python-version: '3.12'
       - name: Check pages, links, shared CSS/JS and sitemap
         run: python3 .github/scripts/check_site.py
+
+      - name: Test analytics behavior
+        run: node --test .github/scripts/test_analytics.cjs
