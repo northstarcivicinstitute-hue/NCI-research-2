@@ -186,6 +186,35 @@ for loc in re.findall(r'<loc>(.*?)</loc>', sitemap):
     elif parsed.get(path) and 'noindex' in parsed[path].meta.get('robots', ''):
         fail('sitemap.xml', f'lists a noindex page: {loc}')
 
+# ---------------------------------------------------------------- analytics
+# Keep the third-party tag behind the shared opt-in controller.
+excluded = redirects | {'404.html', 'ledger-strategy-group.html'}
+research_pages = {
+    'beyond-the-alert-gunshot-detection.html', 'brief-prediction-markets-risk-ownership.html',
+    'buildready.html', 'buy-outcomes-not-technology.html', 'civic-governance-atlas.html',
+    'federal-college-sports-michigan-s4668.html', 'film-room.html', 'growready.html',
+    'michigan-sports-opportunity.html', 'next-play.html', 'nfa-short-barreled-firearms-michigan.html',
+    'policy-watch.html', 'surveillance-pricing-michigan.html',
+    'youth-sports-gambling-exposure-michigan.html',
+}
+for f in pages:
+    source = open(os.path.join(ROOT, f), encoding='utf-8').read()
+    scripts = parsed[f].links.get('script', [])
+    count = sum(s.lstrip('/') == 'nci-tracking.js' for s in scripts)
+    if 'googletagmanager.com/gtag/js' in source or re.search(r"gtag\s*\(\s*['\"]config", source):
+        fail(f, 'direct Google tag bypasses opt-in analytics')
+    expected = 0 if f in excluded else 1
+    if count != expected:
+        fail(f, f'expected {expected} analytics controller(s), found {count}')
+    if f.startswith('archive-') or f in research_pages:
+        if not re.search(r'<body\b[^>]*\bdata-nci-research\b', source):
+            fail(f, 'research page missing data-nci-research')
+    if expected and not re.search(r'<script\b(?=[^>]*\bsrc=["\']/nci-tracking\.js["\'])(?=[^>]*\bdefer\b)', source):
+        fail(f, 'analytics controller must be deferred')
+privacy_source = open(os.path.join(ROOT, 'privacy.html'), encoding='utf-8').read()
+if 'data-nci-analytics-settings' not in privacy_source or 'does not use cookies, advertising or analytics tracking' in privacy_source:
+    fail('privacy.html', 'analytics privacy disclosure or settings missing')
+
 live = len(pages) - len(redirects)
 if errors:
     print(f'Site check failed with {len(errors)} problem(s):')
