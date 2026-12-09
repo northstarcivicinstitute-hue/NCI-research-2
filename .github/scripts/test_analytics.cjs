@@ -126,3 +126,36 @@ test('settings choice returns focus to the opening button without reload',()=>{
   a.buttons.find(b=>b.textContent==='Decline analytics').click();
   assert.equal(a.focused(),opener);assert.equal(a.reloads(),0);
 });
+
+const policyPDF='/NCI_Buy_Outcomes_Not_Technology_2026_Evidence_Update.pdf';
+const policyWord='/NCI_Buy_Outcomes_Not_Technology_2026_Evidence_Update.docx';
+const otherPDF='/NCI_Beyond_the_Alert_2026_Evidence_Update.pdf';
+test('research document access requires opt-in',()=>{
+  const a=setup({path:'/briefs.html',research:false});
+  a.click(policyPDF,'PDF');assert.equal(a.events().length,0);
+  a.buttons.find(b=>b.textContent==='Allow analytics').click();
+  a.click(policyPDF,'PDF');assert.deepEqual(a.events().map(x=>x[1]),['page_view','research_document_click']);
+});
+test('key documents count once per study and send no file details',()=>{
+  const a=setup({path:'/briefs.html',choice:'allow',research:false});
+  a.click(policyPDF,'PDF');a.click(policyWord,'Word');a.click(policyPDF,'PDF');a.click(otherPDF,'PDF');
+  assert.deepEqual(a.events().map(x=>x[1]),['page_view','research_document_click','research_document_click']);
+  assert.deepEqual(Object.keys(a.events()[1][2]).sort(),['page_location','page_path','page_referrer']);
+  assert.ok(!JSON.stringify(a.events()).includes('NCI_Buy_Outcomes'));
+});
+test('document access excludes external, non-curated, query and other page links',()=>{
+  const a=setup({path:'/briefs.html',choice:'allow',research:false});
+  a.click('https://example.org'+policyPDF,'PDF');a.click('/private.pdf','PDF');
+  a.click(policyPDF+'?email=private@example.org','PDF');a.click(policyPDF+'#section','PDF');
+  assert.deepEqual(a.events().map(x=>x[1]),['page_view']);
+  const b=setup({path:'/contact.html',choice:'allow',research:false});
+  b.click(policyPDF,'PDF');assert.deepEqual(b.events().map(x=>x[1]),['page_view']);
+});
+test('expired and withdrawn consent block research document access',()=>{
+  const a=setup({path:'/briefs.html',choice:'allow',ttl:1000,research:false});
+  a.elapse(1000);a.click(policyPDF,'PDF');assert.equal(a.reloads(),1);
+  assert.deepEqual(a.events().map(x=>x[1]),['page_view']);
+  const b=setup({path:'/briefs.html',choice:'allow',research:false});
+  b.buttons.find(x=>x.textContent==='Decline analytics').click();
+  b.click(policyPDF,'PDF');assert.deepEqual(b.events().map(x=>x[1]),['page_view']);
+});
