@@ -34,7 +34,7 @@ window.NCI_LINKS = window.NCI_LINKS || {
     if (root.classList.contains('nav-open') && !nav.contains(e.target) && !toggle.contains(e.target)) setOpen(false);
   });
   nav.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
-  var wide = window.matchMedia('(min-width: 900px)');
+  var wide = window.matchMedia('(min-width: 761px)');
   var onWide = function (e) { if (e.matches) setOpen(false); };
   if (wide.addEventListener) wide.addEventListener('change', onWide); else wide.addListener(onWide);
 })();
@@ -58,7 +58,7 @@ window.NCI_LINKS = window.NCI_LINKS || {
   var hero = document.querySelector('.brief-hero .container');
   if (!hero) return;
   var link = document.querySelector('link[rel="canonical"]');
-  var url = link ? link.href : location.href;
+  var url = link ? link.href : location.origin + location.pathname;
   var h1 = document.querySelector('h1');
   var title = h1 ? h1.textContent.trim() : document.title;
   var author = 'Northstar Civic Institute', updated = '';
@@ -86,9 +86,16 @@ window.NCI_LINKS = window.NCI_LINKS || {
   function fallback(text, done) {
     var ta = document.createElement('textarea');
     ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+    var previousFocus = document.activeElement;
     document.body.appendChild(ta); ta.select();
-    try { document.execCommand('copy'); say(done); } catch (e) { say('Copy failed. Press and hold to copy.'); }
-    document.body.removeChild(ta);
+    try {
+      if (document.execCommand('copy')) say(done);
+      else say('Copy failed. Use the browser address bar or share menu.');
+    } catch (e) { say('Copy failed. Use the browser address bar or share menu.'); }
+    finally {
+      document.body.removeChild(ta);
+      if (previousFocus && previousFocus.isConnected && previousFocus.focus) previousFocus.focus();
+    }
   }
   var tools = document.createElement('div');
   tools.className = 'brief-tools';
