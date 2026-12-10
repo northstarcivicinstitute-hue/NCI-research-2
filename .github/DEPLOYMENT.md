@@ -134,7 +134,7 @@ window.NCI_LINKS = window.NCI_LINKS || {
 ```
 
 - With `newsletterAction` empty, the signup forms open the visitor's email app
-  with a pre-written subscribe request to donavan@nciresearch.org.
+  with a pre-written subscribe request to info@nciresearch.org.
 - With `givingUrl` empty, the **Give online** button on the Support page stays
   hidden and visitors are offered **Arrange a gift by email**.
 

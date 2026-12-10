@@ -63,6 +63,10 @@ test('intent is not a lead, LSG referrals and unrelated links are excluded',()=>
   a.click('mailto:donavan@nciresearch.org?subject=briefing&body=private','Request an institutional briefing');
   a.click('mailto:donavan@nciresearch.org','Email NCI');
   assert.deepEqual(a.events().map(x=>x[1]),['page_view','briefing_request_click','email_click']);
+  for (const role of ['info','research','partnerships','grants','media']) a.click('mailto:'+role+'@nciresearch.org','Email');
+  a.click('mailto:other@nciresearch.org','Other');
+  a.click('mailto:info@example.org','External');
+  assert.equal(a.events().filter(x=>x[1]==='email_click').length,6);
   assert.ok(!JSON.stringify(a.events()).includes('private'));
 });
 test('withdrawal disables collection and requests reload',()=>{
