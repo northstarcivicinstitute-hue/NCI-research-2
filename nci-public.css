@@ -1995,3 +1995,23 @@ p, li, dd { text-wrap: pretty; }
 .nci-regional-visual { margin-top: clamp(18px, 3vw, 36px); margin-bottom: clamp(18px, 3vw, 36px); }
 .nci-regional-visual img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid #c5a55a; }
 @media print { .nci-regional-visual { display: none !important; } }
+
+/* Release QA: readable manual copy and robust narrow-width navigation. */
+.edition-note { font-size: .875rem; line-height: 1.5; }
+.manual-copy { display: grid; gap: 8px; margin-top: 12px; max-width: 46rem; }
+.manual-copy label { font-weight: 700; }
+.manual-copy textarea { display: block; width: 100%; box-sizing: border-box; min-height: 7rem; padding: 12px; resize: vertical; border: 2px solid #c5a55a; border-radius: 8px; color: #1b2a4a; background: #fff; font: inherit; }
+.manual-copy textarea:focus-visible { outline: 3px solid #c5a55a; outline-offset: 3px; }
+.manual-copy .button { justify-self: start; min-height: 44px; }
+@media (min-width: 761px) and (max-width: 940px) {
+  .site-header__inner .brand { flex: 0 0 160px; max-width: 36%; }
+  .site-header__inner .nav { flex: 1 1 auto; min-width: 0; flex-wrap: wrap; justify-content: flex-end; }
+}
+@media (max-width: 760px) {
+  .js .nav a { white-space: normal; overflow-wrap: anywhere; }
+  html:not(.js) .site-header { position: static; }
+  html:not(.js) .site-header__inner { flex-wrap: wrap; }
+  html:not(.js) .nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; overflow: visible; }
+  html:not(.js) .nav a { white-space: normal; overflow-wrap: anywhere; min-height: 44px; }
+}
+@media print { .manual-copy { display: none !important; } }

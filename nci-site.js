@@ -35,7 +35,18 @@ window.NCI_LINKS = window.NCI_LINKS || {
   });
   nav.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
   var wide = window.matchMedia('(min-width: 761px)');
-  var onWide = function (e) { if (e.matches) setOpen(false); };
+  document.addEventListener('focusin', function (e) {
+    if (root.classList.contains('nav-open') && !nav.contains(e.target) && !toggle.contains(e.target)) setOpen(false);
+  });
+  var onWide = function (e) {
+    var focused = document.activeElement;
+    if (e.matches) {
+      setOpen(false);
+      if (focused === toggle) { var first = nav.querySelector('a'); if (first) first.focus(); }
+    } else if (nav.contains(focused)) {
+      setOpen(false); toggle.focus();
+    }
+  };
   if (wide.addEventListener) wide.addEventListener('change', onWide); else wide.addListener(onWide);
 })();
 
@@ -58,17 +69,22 @@ window.NCI_LINKS = window.NCI_LINKS || {
   var hero = document.querySelector('.brief-hero .container');
   if (!hero) return;
   var link = document.querySelector('link[rel="canonical"]');
-  var url = link ? link.href : location.origin + location.pathname;
+  var canonical = new URL(link ? link.href : location.origin + location.pathname);
+  canonical.search = ''; canonical.hash = '';
+  var url = canonical.href;
   var h1 = document.querySelector('h1');
   var title = h1 ? h1.textContent.trim() : document.title;
-  var author = 'Northstar Civic Institute', updated = '';
-  document.querySelectorAll('.meta-row span').forEach(function (s) {
-    var t = s.textContent.trim();
-    if (/^Author/.test(t)) author = t.replace(/^Author\s*/, '');
-    if (/^Updated/.test(t)) updated = t.replace(/^Updated\s*/, '');
-    if (!updated && /^Published/.test(t)) updated = t.replace(/^Published\s*/, '');
+  var author = 'Northstar Civic Institute', published = '', updated = '';
+  document.querySelectorAll('.meta-row > span').forEach(function (s) {
+    var match = s.textContent.trim().match(/^(Author|Byline|Updated|Published)(?:\s*:\s*|\s+)(.+)$/i);
+    if (!match) return;
+    var label = match[1].toLowerCase(), value = match[2].trim();
+    if (label === 'author' || label === 'byline') author = value.replace(/,\s*Executive Director$/i, '');
+    if (label === 'published') published = value;
+    if (label === 'updated') updated = value;
   });
-  var citation = author + '. \u201C' + title + '.\u201D Northstar Civic Institute' + (updated ? ', updated ' + updated : '') + '. ' + url;
+  var date = updated ? ', updated ' + updated : published ? ', published ' + published : '';
+  var citation = author + '. “' + title + (/[.?!]$/.test(title) ? '' : '.') + '” Northstar Civic Institute' + date + '. ' + url;
 
   var toast = document.createElement('p');
   toast.className = 'copy-toast'; toast.setAttribute('role', 'status'); toast.setAttribute('aria-live', 'polite');
@@ -78,24 +94,45 @@ window.NCI_LINKS = window.NCI_LINKS || {
     toast.textContent = msg; toast.classList.add('is-visible');
     clearTimeout(timer); timer = setTimeout(function () { toast.classList.remove('is-visible'); }, 2400);
   }
+  var manual = document.createElement('div');
+  manual.className = 'manual-copy'; manual.hidden = true;
+  var manualLabel = document.createElement('label');
+  manualLabel.htmlFor = 'nci-manual-copy'; manualLabel.textContent = 'Copy text manually';
+  var manualText = document.createElement('textarea');
+  manualText.id = 'nci-manual-copy'; manualText.readOnly = true; manualText.rows = 4;
+  var manualClose = document.createElement('button');
+  manualClose.type = 'button'; manualClose.className = 'button button--secondary button--small'; manualClose.textContent = 'Close manual copy';
+  manual.append(manualLabel, manualText, manualClose);
+  var copyTrigger;
+  manualClose.addEventListener('click', function () {
+    manual.hidden = true;
+    if (copyTrigger && copyTrigger.isConnected) copyTrigger.focus();
+  });
+  function showManual(text) {
+    manualText.value = text; manual.hidden = false;
+    manualText.focus(); manualText.select();
+    say('Automatic copy failed. Select and copy the text in the field.');
+  }
   function copy(text, done) {
+    copyTrigger = document.activeElement;
+    manual.hidden = true;
     if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(text).then(function () { say(done); }, function () { fallback(text, done); });
+      try { navigator.clipboard.writeText(text).then(function () { say(done); }, function () { fallback(text, done); }); }
+      catch (e) { fallback(text, done); }
     } else { fallback(text, done); }
   }
   function fallback(text, done) {
     var ta = document.createElement('textarea');
-    ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
-    var previousFocus = document.activeElement;
-    document.body.appendChild(ta); ta.select();
-    try {
-      if (document.execCommand('copy')) say(done);
-      else say('Copy failed. Use the browser address bar or share menu.');
-    } catch (e) { say('Copy failed. Use the browser address bar or share menu.'); }
+    ta.value = text; ta.readOnly = true; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    var previousFocus = document.activeElement, copied = false;
+    document.body.appendChild(ta);
+    try { ta.focus(); ta.select(); ta.setSelectionRange(0, ta.value.length); copied = document.execCommand('copy'); }
+    catch (e) { copied = false; }
     finally {
-      document.body.removeChild(ta);
-      if (previousFocus && previousFocus.isConnected && previousFocus.focus) previousFocus.focus();
+      ta.remove();
+      if (copied && previousFocus && previousFocus.isConnected && previousFocus.focus) previousFocus.focus();
     }
+    if (copied) say(done); else showManual(text);
   }
   var tools = document.createElement('div');
   tools.className = 'brief-tools';
@@ -115,6 +152,7 @@ window.NCI_LINKS = window.NCI_LINKS || {
   tool('button', 'Cite this brief', { type: 'button', 'data-tool': 'cite' });
   var actions = hero.querySelector('.brief-actions');
   if (actions) actions.insertAdjacentElement('afterend', tools); else hero.appendChild(tools);
+  tools.insertAdjacentElement('afterend', manual);
   tools.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
     if (b.dataset.tool === 'share') {
