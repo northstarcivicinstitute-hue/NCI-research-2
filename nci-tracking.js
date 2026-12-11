@@ -127,7 +127,7 @@
     }
     if (a.hasAttribute('data-give-link') && !a.hidden) { fire('donation_intent_click'); return; }
     if (dest.protocol === 'mailto:') {
-      if (dest.pathname.toLowerCase() !== 'donavan@nciresearch.org') return;
+      if (['donavan','info','research','partnerships','grants','media'].map(function (name) { return name + '@nciresearch.org'; }).indexOf(dest.pathname.toLowerCase()) === -1) return;
       var subject = dest.searchParams.get('subject') || '';
       if (/subscribe/i.test(subject)) fire('newsletter_intent_click');
       else if (/gift|donat|support/i.test(text+' '+subject) && page === '/support.html') fire('donation_intent_click');

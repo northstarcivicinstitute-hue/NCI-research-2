@@ -34,20 +34,31 @@ window.NCI_LINKS = window.NCI_LINKS || {
     if (root.classList.contains('nav-open') && !nav.contains(e.target) && !toggle.contains(e.target)) setOpen(false);
   });
   nav.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
-  var wide = window.matchMedia('(min-width: 761px)');
+  // Match the CSS query exactly, including fractional viewport widths.
+  var narrow = window.matchMedia('(max-width: 760px)');
+  // Hiding a focused control can reset activeElement to body before the
+  // media-query callback. Remember only the last meaningful nav focus.
+  var lastNavFocus = '';
   document.addEventListener('focusin', function (e) {
+    if (nav.contains(e.target)) lastNavFocus = 'nav';
+    else if (toggle.contains(e.target)) lastNavFocus = 'toggle';
+    else if (e.target !== document.body && e.target !== root) lastNavFocus = '';
     if (root.classList.contains('nav-open') && !nav.contains(e.target) && !toggle.contains(e.target)) setOpen(false);
   });
-  var onWide = function (e) {
+  document.addEventListener('pointerdown', function (e) {
+    if (!nav.contains(e.target) && !toggle.contains(e.target)) lastNavFocus = '';
+  });
+  var onNarrow = function (e) {
     var focused = document.activeElement;
-    if (e.matches) {
-      setOpen(false);
-      if (focused === toggle) { var first = nav.querySelector('a'); if (first) first.focus(); }
-    } else if (nav.contains(focused)) {
-      setOpen(false); toggle.focus();
-    }
+    var lost = focused === document.body || focused === root;
+    var wasToggle = focused === toggle || (lost && lastNavFocus === 'toggle');
+    var wasNav = nav.contains(focused) || (lost && lastNavFocus === 'nav');
+    setOpen(false);
+    if (!document.hasFocus()) return;
+    if (!e.matches && wasToggle) { var first = nav.querySelector('a'); if (first) first.focus(); }
+    else if (e.matches && wasNav) toggle.focus();
   };
-  if (wide.addEventListener) wide.addEventListener('change', onWide); else wide.addListener(onWide);
+  if (narrow.addEventListener) narrow.addEventListener('change', onNarrow); else narrow.addListener(onNarrow);
 })();
 
 /* Brief tools: reading progress, share and cite (brief pages only) */
@@ -178,14 +189,14 @@ window.NCI_LINKS = window.NCI_LINKS || {
       e.preventDefault();
       if (!input.checkValidity()) { input.reportValidity(); return; }
       var body = 'Please add ' + input.value.trim() + ' to the NCI Policy Watch and research updates list.';
-      window.location.href = 'mailto:donavan@nciresearch.org?subject=' + encodeURIComponent('Subscribe to NCI updates') + '&body=' + encodeURIComponent(body);
+      window.location.href = 'mailto:info@nciresearch.org?subject=' + encodeURIComponent('Subscribe to NCI updates') + '&body=' + encodeURIComponent(body);
       var note = form.querySelector('.subscribe-form__note');
       if (note) {
         note.setAttribute('role', 'status');
         note.textContent = 'Your email app should open with the request ready. Tap send to finish subscribing. If nothing opened, email ';
         var mail = document.createElement('a');
-        mail.href = 'mailto:donavan@nciresearch.org?subject=' + encodeURIComponent('Subscribe to NCI updates');
-        mail.textContent = 'donavan@nciresearch.org';
+        mail.href = 'mailto:info@nciresearch.org?subject=' + encodeURIComponent('Subscribe to NCI updates');
+        mail.textContent = 'info@nciresearch.org';
         note.appendChild(mail);
         note.appendChild(document.createTextNode(' with the subject \u201CSubscribe to NCI updates.\u201D'));
       }
