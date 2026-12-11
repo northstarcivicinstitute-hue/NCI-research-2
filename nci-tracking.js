@@ -10,7 +10,7 @@
   var keyDocuments = [
     '/NCI_Buy_Outcomes_Not_Technology_2026_Evidence_Update',
     '/NCI_The_Price_Should_Not_Know_Who_You_Are_2026_Evidence_Update',
-    '/NCI_Federal_College_Sports_Framework_2026-09-30',
+    '/NCI_Federal_College_Sports_Framework_2026-12-10_Rev2',
     '/NCI_Protecting_Youth_Sports_in_the_Sports_Betting_Era_2026',
     '/NCI_Beyond_the_Alert_2026_Evidence_Update'
   ], clickedDocuments = Object.create(null);
