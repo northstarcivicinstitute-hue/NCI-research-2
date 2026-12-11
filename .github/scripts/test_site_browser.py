@@ -1,0 +1,182 @@
+"""Candidate-only UI regression checks. All external requests are blocked."""
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
+import mimetypes
+from playwright.sync_api import sync_playwright, expect
+
+ROOT = Path(__file__).resolve().parents[2]
+ORIGIN = "https://nciresearch.org"
+LINKS = ("Work", "Briefs", "Policy Watch", "Civic Governance Atlas", "About", "Contact", "Support")
+
+def context_for(browser, width=390, javascript=True):
+    context = browser.new_context(viewport={"width":width,"height":900},
+                                  java_script_enabled=javascript, service_workers="block")
+    missing = []
+    def intercept(route):
+        u = urlsplit(route.request.url)
+        if u.hostname != "nciresearch.org":
+            route.abort()
+            return
+        path = (ROOT / unquote(u.path).lstrip("/")).resolve()
+        if not path.is_relative_to(ROOT):
+            route.fulfill(status=403)
+        elif path == ROOT:
+            route.fulfill(path=str(ROOT / "index.html"), content_type="text/html")
+        elif path.is_file():
+            route.fulfill(path=str(path), content_type=mimetypes.guess_type(str(path))[0] or "application/octet-stream")
+        else:
+            missing.append(u.path)
+            route.fulfill(status=404)
+    context.route("**/*", intercept)
+    if javascript:
+        context.add_init_script("localStorage.setItem('nci.analytics.v1', JSON.stringify({choice:'decline',until:Date.now()+86400000}))")
+    return context, missing
+
+def open_page(page, path):
+    page.goto(ORIGIN + path, wait_until="load")
+    page.evaluate("document.fonts.ready")
+
+def in_viewport(locator, width):
+    rect = locator.bounding_box()
+    assert rect and rect["x"] >= -1 and rect["x"] + rect["width"] <= width + 1, (width, rect)
+
+def check_nav(page, width):
+    toggle = page.locator(".nav-toggle")
+    nav = page.get_by_role("navigation", name="Primary navigation")
+    if width <= 760:
+        expect(toggle).to_be_visible()
+        expect(nav).to_be_hidden()
+        toggle.focus()
+        page.keyboard.press("Enter")
+        expect(toggle).to_have_attribute("aria-expanded", "true")
+        expect(nav).to_be_visible()
+    else:
+        expect(toggle).to_be_hidden()
+        expect(nav).to_be_visible()
+    assert nav.get_by_role("link").all_text_contents() == list(LINKS)
+    for name in LINKS:
+        link = nav.get_by_role("link", name=name, exact=True)
+        expect(link).to_be_visible()
+        in_viewport(link, width)
+        if width <= 760:
+            assert link.bounding_box()["height"] >= 44
+    in_viewport(page.locator(".brand"), width)
+    if width <= 760:
+        page.keyboard.press("Tab")
+        expect(nav.get_by_role("link", name="Work", exact=True)).to_be_focused()
+        page.keyboard.press("Escape")
+        expect(toggle).to_be_focused()
+        expect(toggle).to_have_attribute("aria-expanded", "false")
+        expect(nav).to_be_hidden()
+        toggle.click()
+        expect(nav).to_be_visible()
+        toggle.focus()
+        first = nav.get_by_role("link", name="Work", exact=True)
+        page.set_viewport_size({"width":761,"height":900})
+        expect(toggle).to_have_attribute("aria-expanded", "false")
+        expect(toggle).to_be_hidden()
+        expect(first).to_be_focused()
+        first.focus()
+        page.set_viewport_size({"width":width,"height":900})
+        expect(nav).to_be_hidden()
+        expect(toggle).to_be_focused()
+        outside = page.locator("main")
+        outside.evaluate("(el) => { el.setAttribute('tabindex','-1'); el.focus(); }")
+        page.set_viewport_size({"width":761,"height":900})
+        expect(outside).to_be_focused()
+        page.set_viewport_size({"width":width,"height":900})
+        expect(outside).to_be_focused()
+        toggle.click()
+        expect(nav).to_be_visible()
+        page.locator("main").evaluate("(el) => el.dispatchEvent(new MouseEvent('click',{bubbles:true}))")
+        expect(nav).to_be_hidden()
+
+def check_image(page, src):
+    img = page.locator('img[src="' + src + '"]')
+    expect(img).to_be_visible()
+    assert img.evaluate("(el) => el.complete && el.naturalWidth === 1440 && el.naturalHeight === 440")
+    assert img.get_attribute("alt")
+    assert img.bounding_box()["width"] <= page.viewport_size["width"]
+
+def check_copy(browser):
+    context, missing = context_for(browser)
+    context.grant_permissions(["clipboard-read","clipboard-write"], origin=ORIGIN)
+    page = context.new_page()
+    for path, date, author in (("/miui-transition-first-month.html","published December 9, 2026","Northstar Civic Institute"),
+                               ("/federal-college-sports-michigan-s4668.html","updated December 10, 2026","Donavan Norman")):
+        open_page(page,path+"?tracking=synthetic#test")
+        button = page.get_by_role("button",name="Cite this brief")
+        button.focus()
+        page.keyboard.press("Enter")
+        expect(page.get_by_role("status").filter(has_text="Citation copied")).to_be_visible()
+        value = page.evaluate("navigator.clipboard.readText()")
+        assert value.startswith(author+".") and date in value, value
+        assert value.endswith(ORIGIN+path) and "synthetic" not in value and "#test" not in value
+        expect(button).to_be_focused()
+        page.evaluate("""() => {
+            Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:()=>Promise.reject(new Error('denied'))}});
+            document.execCommand=()=>false;
+        }""")
+        button.click()
+        field=page.get_by_role("textbox",name="Copy text manually")
+        expect(field).to_be_visible()
+        expect(field).to_be_focused()
+        expect(field).to_have_value(value)
+        page.get_by_role("button",name="Close manual copy").click()
+        expect(field).to_be_hidden()
+        expect(button).to_be_focused()
+    assert not missing, missing
+    context.close()
+
+def main(browser):
+    for width in (320,390,760,761,768,1280):
+        context, missing = context_for(browser,width)
+        page=context.new_page()
+        open_page(page,"/")
+        check_nav(page,width)
+        expect(page.locator(".hero").get_by_role("link",name="Explore the Civic Governance Atlas")).to_be_visible()
+        assert page.evaluate("""() => {
+            const a=document.querySelector('#atlas'),w=document.querySelector('#work'),p=document.querySelector('#policy-watch-home');
+            return !!(a.compareDocumentPosition(w)&Node.DOCUMENT_POSITION_FOLLOWING)
+                && !!(a.compareDocumentPosition(p)&Node.DOCUMENT_POSITION_FOLLOWING);
+        }""")
+        expect(page.locator("#atlas").get_by_role("link",name="Open the scorecard method")).to_be_visible()
+        expect(page.locator("#briefs .brief-card--feature").get_by_role("link",name="Read Michigan's MiUI Transition: What the First Month Establishes online")).to_be_visible()
+        for name in ("DM Sans","Source Serif 4"):
+            assert page.evaluate("""name => [...document.fonts].some(f=>f.family.replace(/['"]/g,'')===name && f.status==='loaded')""",name),name
+        check_image(page,"/nci-great-lakes-illustration.svg")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"),width
+        open_page(page,"/michigan-sports-opportunity.html")
+        check_nav(page,width)
+        check_image(page,"/nci-community-athletics-illustration.svg")
+        if width in (390,768):
+            for path in ("/about.html","/directory.html"):
+                open_page(page,path)
+                check_nav(page,width)
+                if path == "/directory.html":
+                    directory = page.locator("main").inner_text()
+                    assert all(name in directory for name in ("Donavan Norman","Julie Bark","Karen Brodnex","Angelo Kapp","Seneca Bryant"))
+                    assert "julieb@nciresearch.org" not in page.content().lower()
+        assert not missing,missing
+        context.close()
+        print(f"PASS branding, navigation, fonts and images at {width}px")
+    context,missing=context_for(browser,320,javascript=False)
+    page=context.new_page()
+    page.goto(ORIGIN+"/",wait_until="load")
+    nav=page.get_by_role("navigation",name="Primary navigation")
+    for name in LINKS:
+        link=nav.get_by_role("link",name=name,exact=True)
+        expect(link).to_be_visible()
+        in_viewport(link,320)
+    assert not missing,missing
+    context.close()
+    check_copy(browser)
+    print("PASS no-JS navigation, native clipboard, citation dates, clean URLs and manual fallback")
+
+if __name__=="__main__":
+    with sync_playwright() as p:
+        browser=p.chromium.launch()
+        try:
+            main(browser)
+        finally:
+            browser.close()
