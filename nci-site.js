@@ -133,14 +133,14 @@ window.NCI_LINKS = window.NCI_LINKS || {
       e.preventDefault();
       if (!input.checkValidity()) { input.reportValidity(); return; }
       var body = 'Please add ' + input.value.trim() + ' to the NCI Policy Watch and research updates list.';
-      window.location.href = 'mailto:donavan@nciresearch.org?subject=' + encodeURIComponent('Subscribe to NCI updates') + '&body=' + encodeURIComponent(body);
+      window.location.href = 'mailto:info@nciresearch.org?subject=' + encodeURIComponent('Subscribe to NCI updates') + '&body=' + encodeURIComponent(body);
       var note = form.querySelector('.subscribe-form__note');
       if (note) {
         note.setAttribute('role', 'status');
         note.textContent = 'Your email app should open with the request ready. Tap send to finish subscribing. If nothing opened, email ';
         var mail = document.createElement('a');
-        mail.href = 'mailto:donavan@nciresearch.org?subject=' + encodeURIComponent('Subscribe to NCI updates');
-        mail.textContent = 'donavan@nciresearch.org';
+        mail.href = 'mailto:info@nciresearch.org?subject=' + encodeURIComponent('Subscribe to NCI updates');
+        mail.textContent = 'info@nciresearch.org';
         note.appendChild(mail);
         note.appendChild(document.createTextNode(' with the subject \u201CSubscribe to NCI updates.\u201D'));
       }

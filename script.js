@@ -92,7 +92,7 @@
           'Inquiry type: ' + type + '\n\n' +
           message
         );
-        window.location.href = 'mailto:donavan@nciresearch.org?subject=' + subject + '&body=' + body;
+        window.location.href = 'mailto:info@nciresearch.org?subject=' + subject + '&body=' + body;
       });
     }
   });
