@@ -147,6 +147,14 @@ test('key documents count once per study and send no file details',()=>{
   assert.deepEqual(Object.keys(a.events()[1][2]).sort(),['page_location','page_path','page_referrer']);
   assert.ok(!JSON.stringify(a.events()).includes('NCI_Buy_Outcomes'));
 });
+test('current college sports PDF and Word count once per study, not per format',()=>{
+  const a=setup({path:'/briefs.html',choice:'allow',research:false});
+  a.click('/NCI_Federal_College_Sports_Framework_2026-12-10_Rev2.pdf','PDF');a.click('/NCI_Federal_College_Sports_Framework_2026-12-10_Rev2.docx','Word');
+  a.click('/NCI_Federal_College_Sports_Framework_2026-09-30.pdf','Historical PDF');
+  assert.deepEqual(a.events().map(x=>x[1]),['page_view','research_document_click']);
+  assert.deepEqual(Object.keys(a.events()[1][2]).sort(),['page_location','page_path','page_referrer']);
+  assert.ok(!JSON.stringify(a.events()).includes('NCI_Federal_College_Sports'));
+});
 test('document access excludes external, non-curated, query and other page links',()=>{
   const a=setup({path:'/briefs.html',choice:'allow',research:false});
   a.click('https://example.org'+policyPDF,'PDF');a.click('/private.pdf','PDF');

@@ -13,6 +13,7 @@ ORIGIN = "https://nciresearch.org"
 KEY = "nci.analytics.v1"
 ID = "G-TNP9QNW082"
 STUDY = "/NCI_Buy_Outcomes_Not_Technology_2026_Evidence_Update"
+COLLEGE_STUDY = "/NCI_Federal_College_Sports_Framework_2026-12-10_Rev2"
 
 def run(browser, mobile=False):
     context = browser.new_context(
@@ -79,15 +80,17 @@ def run(browser, mobile=False):
     assert "synthetic" not in str(events())
     # Prevent navigation, not the capture-phase analytics listener.
     page.evaluate("document.addEventListener('click', e => { if (e.target.closest('a')) e.preventDefault(); })")
-    for suffix in (".pdf", ".docx"):
-        link = page.locator('a[href="' + STUDY + suffix + '"]').first
-        expect(link).to_be_visible()
-        link.focus()
-        page.keyboard.press("Enter")
+    for study in (STUDY, COLLEGE_STUDY):
+        for suffix in (".pdf", ".docx"):
+            assert (ROOT / (study + suffix).lstrip("/")).is_file()
+            link = page.locator('a[href="' + study + suffix + '"]').first
+            expect(link).to_be_visible()
+            link.focus()
+            page.keyboard.press("Enter")
     docs = [x for x in events() if x["name"] == "research_document_click"]
-    assert len(docs) == 1
-    assert set(docs[0]["params"]) == {"page_location", "page_path", "page_referrer"}
-    assert STUDY not in str(docs)
+    assert len(docs) == 2
+    assert all(set(x["params"]) == {"page_location", "page_path", "page_referrer"} for x in docs)
+    assert STUDY not in str(docs) and COLLEGE_STUDY not in str(docs)
     # A preference change in another tab must shut down the original.
     other = context.new_page()
     other.goto(ORIGIN + "/privacy.html", wait_until="domcontentloaded")
