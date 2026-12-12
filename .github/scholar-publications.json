@@ -1,0 +1,399 @@
+{
+  "schema_version": 1,
+  "base_commit": "5f1e3a31b26538ab0ac4fca1016c9518099d6526",
+  "audit_date": "2026-12-11",
+  "purpose": "Internal publication evidence register. Not a claim of Google Scholar acceptance, impact, peer review or DOI registration. Work IDs are internal identifiers, not formal report numbers.",
+  "publications": [
+    {
+      "work_id": "nci:federal-college-sports-michigan-s4668",
+      "path": "federal-college-sports-michigan-s4668.html",
+      "canonical": "https://nciresearch.org/federal-college-sports-michigan-s4668.html",
+      "title": "A Federal College Sports Framework Moves to the House",
+      "authors": [
+        "Donavan Norman"
+      ],
+      "institution": "Northstar Civic Institute",
+      "citation_publication_date": "2026/9/17",
+      "original_publication": "2026-09-17",
+      "research_revision": "2026-12-10",
+      "report_number": null,
+      "status": "scholarly candidate; indexing and peer review not established",
+      "equivalent_pdf": null,
+      "existing_downloads": [
+        "NCI_Federal_College_Sports_Framework_2026-09-30.docx",
+        "NCI_Federal_College_Sports_Framework_2026-09-30.pdf",
+        "NCI_Federal_College_Sports_Framework_2026-12-10_Rev2.docx",
+        "NCI_Federal_College_Sports_Framework_2026-12-10_Rev2.pdf"
+      ],
+      "download_edition": "2026-12-10",
+      "edition_status": "alternate institutional synthesis; title differs"
+    },
+    {
+      "work_id": "nci:youth-sports-gambling-exposure-michigan",
+      "path": "youth-sports-gambling-exposure-michigan.html",
+      "canonical": "https://nciresearch.org/youth-sports-gambling-exposure-michigan.html",
+      "title": "Protecting Youth Sports in the Sports-Betting Era",
+      "authors": [
+        "Donavan Norman"
+      ],
+      "institution": "Northstar Civic Institute",
+      "citation_publication_date": "2026/9/19",
+      "original_publication": "2026-09-19",
+      "research_revision": "2026-11-17",
+      "report_number": null,
+      "status": "scholarly candidate; indexing and peer review not established",
+      "equivalent_pdf": null,
+      "existing_downloads": [
+        "NCI_Protecting_Youth_Sports_in_the_Sports_Betting_Era.docx",
+        "NCI_Protecting_Youth_Sports_in_the_Sports_Betting_Era.pdf",
+        "NCI_Protecting_Youth_Sports_in_the_Sports_Betting_Era_2026.docx",
+        "NCI_Protecting_Youth_Sports_in_the_Sports_Betting_Era_2026.pdf"
+      ],
+      "download_edition": "2026-09-28",
+      "edition_status": "earlier edition"
+    },
+    {
+      "work_id": "nci:brief-prediction-markets-risk-ownership",
+      "path": "brief-prediction-markets-risk-ownership.html",
+      "canonical": "https://nciresearch.org/brief-prediction-markets-risk-ownership.html",
+      "title": "Who Owns the Risk? Sports Event Contracts in Michigan",
+      "authors": [
+        "Donavan Norman"
+      ],
+      "institution": "Northstar Civic Institute",
+      "citation_publication_date": "2026/10/21",
+      "original_publication": "2026-10-21",
+      "research_revision": "2026-12-10",
+      "report_number": null,
+      "status": "scholarly candidate; indexing and peer review not established",
+      "equivalent_pdf": null,
+      "existing_downloads": [],
+      "download_edition": null,
+      "edition_status": "no PDF identified"
+    },
+    {
+      "work_id": "nci:surveillance-pricing-michigan",
+      "path": "surveillance-pricing-michigan.html",
+      "canonical": "https://nciresearch.org/surveillance-pricing-michigan.html",
+      "title": "The Price Should Not Know Who You Are",
+      "authors": [
+        "Donavan Norman"
+      ],
+      "institution": "Northstar Civic Institute",
+      "citation_publication_date": "2026",
+      "original_publication": "2026-09",
+      "research_revision": "2026-11-18",
+      "report_number": null,
+      "status": "scholarly candidate; indexing and peer review not established",
+      "equivalent_pdf": null,
+      "existing_downloads": [
+        "NCI_The_Price_Should_Not_Know_Who_You_Are.docx",
+        "NCI_The_Price_Should_Not_Know_Who_You_Are.pdf",
+        "NCI_The_Price_Should_Not_Know_Who_You_Are_2026_Evidence_Update.docx",
+        "NCI_The_Price_Should_Not_Know_Who_You_Are_2026_Evidence_Update.pdf"
+      ],
+      "download_edition": "2026-09-19",
+      "edition_status": "earlier edition; two filename pairs have identical bytes"
+    },
+    {
+      "work_id": "nci:buy-outcomes-not-technology",
+      "path": "buy-outcomes-not-technology.html",
+      "canonical": "https://nciresearch.org/buy-outcomes-not-technology.html",
+      "title": "Buy Outcomes, Not Technology",
+      "authors": [
+        "Donavan Norman"
+      ],
+      "institution": "Northstar Civic Institute",
+      "citation_publication_date": "2026",
+      "original_publication": "2026-09",
+      "research_revision": "2026-11-17",
+      "report_number": "Surveillance Governance Series, Brief 03",
+      "status": "scholarly candidate; indexing and peer review not established",
+      "equivalent_pdf": null,
+      "existing_downloads": [
+        "NCI_Buy_Outcomes_Not_Technology.docx",
+        "NCI_Buy_Outcomes_Not_Technology.pdf",
+        "NCI_Buy_Outcomes_Not_Technology_2026_Evidence_Update.docx",
+        "NCI_Buy_Outcomes_Not_Technology_2026_Evidence_Update.pdf"
+      ],
+      "download_edition": "2026-09-30",
+      "edition_status": "earlier edition"
+    },
+    {
+      "work_id": "nci:beyond-the-alert-gunshot-detection",
+      "path": "beyond-the-alert-gunshot-detection.html",
+      "canonical": "https://nciresearch.org/beyond-the-alert-gunshot-detection.html",
+      "title": "Beyond the Alert",
+      "authors": [
+        "Donavan Norman"
+      ],
+      "institution": "Northstar Civic Institute",
+      "citation_publication_date": "2026",
+      "original_publication": "2026-09",
+      "research_revision": "2026-11-17",
+      "report_number": "Surveillance Governance Series, Brief 02",
+      "status": "scholarly candidate; indexing and peer review not established",
+      "equivalent_pdf": null,
+      "existing_downloads": [
+        "NCI_Beyond_the_Alert.docx",
+        "NCI_Beyond_the_Alert.pdf",
+        "NCI_Beyond_the_Alert_2026_Evidence_Update.docx",
+        "NCI_Beyond_the_Alert_2026_Evidence_Update.pdf"
+      ],
+      "download_edition": "2026-09-19",
+      "edition_status": "earlier edition; two filename pairs have identical bytes"
+    },
+    {
+      "work_id": "nci:miui-transition-first-month",
+      "path": "miui-transition-first-month.html",
+      "canonical": "https://nciresearch.org/miui-transition-first-month.html",
+      "title": "Michigan's MiUI Transition: What the First Month Establishes",
+      "authors": [
+        "Northstar Civic Institute"
+      ],
+      "institution": "Northstar Civic Institute",
+      "citation_publication_date": "2026/12/9",
+      "original_publication": "2026-12-09",
+      "research_revision": "2026-12-09",
+      "report_number": null,
+      "status": "scholarly candidate; indexing and peer review not established",
+      "equivalent_pdf": null,
+      "existing_downloads": [],
+      "download_edition": null,
+      "edition_status": "no PDF identified"
+    }
+  ],
+  "preserved_assets": [
+    {
+      "path": "NCI_Beyond_the_Alert.docx",
+      "git_blob_sha1": "d40d0be579c75e1964f85db4f4c4eac0947f31d5",
+      "bytes": 82494
+    },
+    {
+      "path": "NCI_Beyond_the_Alert.pdf",
+      "git_blob_sha1": "0b6792cf78c45f213b21140def2dcfaa169c24f1",
+      "bytes": 151350
+    },
+    {
+      "path": "NCI_Beyond_the_Alert_2026_Evidence_Update.docx",
+      "git_blob_sha1": "d40d0be579c75e1964f85db4f4c4eac0947f31d5",
+      "bytes": 82494
+    },
+    {
+      "path": "NCI_Beyond_the_Alert_2026_Evidence_Update.pdf",
+      "git_blob_sha1": "0b6792cf78c45f213b21140def2dcfaa169c24f1",
+      "bytes": 151350
+    },
+    {
+      "path": "NCI_Buy_Outcomes_Not_Technology.docx",
+      "git_blob_sha1": "a7a7accd891180146b31b8fc23d18e5878cea1c7",
+      "bytes": 86038
+    },
+    {
+      "path": "NCI_Buy_Outcomes_Not_Technology.pdf",
+      "git_blob_sha1": "95d2d35564e377707eec43579dd955855cc9fecb",
+      "bytes": 187611
+    },
+    {
+      "path": "NCI_Buy_Outcomes_Not_Technology_2026_Evidence_Update.docx",
+      "git_blob_sha1": "ca19bb98fa8df8b7ff00d0deb162f12f00ff8e19",
+      "bytes": 87674
+    },
+    {
+      "path": "NCI_Buy_Outcomes_Not_Technology_2026_Evidence_Update.pdf",
+      "git_blob_sha1": "e1bb6a0b1006434bde673e38ce19fdf272d22f18",
+      "bytes": 204537
+    },
+    {
+      "path": "NCI_Federal_College_Sports_Framework_2026-09-30.docx",
+      "git_blob_sha1": "23ca2233f08c56fafa61e44742e43aedc67d9ae6",
+      "bytes": 140429
+    },
+    {
+      "path": "NCI_Federal_College_Sports_Framework_2026-09-30.pdf",
+      "git_blob_sha1": "c2df2c1b940cb3e66fb2b39881620f0bcb500304",
+      "bytes": 146500
+    },
+    {
+      "path": "NCI_Federal_College_Sports_Framework_2026-12-10_Rev2.docx",
+      "git_blob_sha1": "720763e82d2350330cbfbdc7cbfe36caed7b422d",
+      "bytes": 48530
+    },
+    {
+      "path": "NCI_Federal_College_Sports_Framework_2026-12-10_Rev2.pdf",
+      "git_blob_sha1": "65717b56ce74e9f785bc3409d58ae06afc730359",
+      "bytes": 140476
+    },
+    {
+      "path": "NCI_Protecting_Youth_Sports_in_the_Sports_Betting_Era.docx",
+      "git_blob_sha1": "49bd7e45ded7671f9f14d054b323791e5975b0d3",
+      "bytes": 144144
+    },
+    {
+      "path": "NCI_Protecting_Youth_Sports_in_the_Sports_Betting_Era.pdf",
+      "git_blob_sha1": "f2cc7090c5872dc177079b0957390aa5e2ac4b94",
+      "bytes": 195129
+    },
+    {
+      "path": "NCI_Protecting_Youth_Sports_in_the_Sports_Betting_Era_2026.docx",
+      "git_blob_sha1": "ac1758f864a66e5770fbf62048c2594fd5782796",
+      "bytes": 144160
+    },
+    {
+      "path": "NCI_Protecting_Youth_Sports_in_the_Sports_Betting_Era_2026.pdf",
+      "git_blob_sha1": "6401b77dcb687f11adf11905aeb1a857c848a2de",
+      "bytes": 220526
+    },
+    {
+      "path": "NCI_The_Price_Should_Not_Know_Who_You_Are.docx",
+      "git_blob_sha1": "36c99e6b7fcf43bda2c9e3ced6cd234ebc4ed1ec",
+      "bytes": 82159
+    },
+    {
+      "path": "NCI_The_Price_Should_Not_Know_Who_You_Are.pdf",
+      "git_blob_sha1": "ae7d1096639cdfef4f1b20357255c90d3775a982",
+      "bytes": 134643
+    },
+    {
+      "path": "NCI_The_Price_Should_Not_Know_Who_You_Are_2026_Evidence_Update.docx",
+      "git_blob_sha1": "36c99e6b7fcf43bda2c9e3ced6cd234ebc4ed1ec",
+      "bytes": 82159
+    },
+    {
+      "path": "NCI_The_Price_Should_Not_Know_Who_You_Are_2026_Evidence_Update.pdf",
+      "git_blob_sha1": "ae7d1096639cdfef4f1b20357255c90d3775a982",
+      "bytes": 134643
+    },
+    {
+      "path": "alpr-municipal-data-governance-2026-03.pdf",
+      "git_blob_sha1": "ed9b2132450e7ac52a23d1b4128719b0db5791cd",
+      "bytes": 114220
+    },
+    {
+      "path": "athletic-trainer-gap-2026-05.pdf",
+      "git_blob_sha1": "ad74875e82d2e9cccd869fe1325fa0d69777ef27",
+      "bytes": 104977
+    },
+    {
+      "path": "auto-lending-transparency-2026-04.pdf",
+      "git_blob_sha1": "b20de210096a94e04b0223a813130d1c2ce175e1",
+      "bytes": 124420
+    },
+    {
+      "path": "nil-access-equity-michigan-2026-05.pdf",
+      "git_blob_sha1": "1e32bbe679af73d0e23cc45c58a149eef4f91a05",
+      "bytes": 156120
+    },
+    {
+      "path": "nil-pba-financial-literacy-2026-03.pdf",
+      "git_blob_sha1": "062371b505f5a4a54d64637548ba68c2f77e8971",
+      "bytes": 95563
+    },
+    {
+      "path": "playstrong-research-brief-2026-03.pdf",
+      "git_blob_sha1": "6081cdc479154aa41efcfba8be8aee37a4142a6d",
+      "bytes": 147345
+    },
+    {
+      "path": "sports-literacy-mental-health-survey-2026-04.pdf",
+      "git_blob_sha1": "995fe44622dbf123677369327702cb68fecd6172",
+      "bytes": 98584
+    },
+    {
+      "path": "surveillance-technologies-municipal-governance-2026-04.pdf",
+      "git_blob_sha1": "a6f62affc2c578eb0f2bac25143dabef206cde2b",
+      "bytes": 131097
+    }
+  ],
+  "held_archives": [
+    {
+      "path": "alpr-municipal-data-governance-2026-03.pdf",
+      "cover_title": "Automatic License Plate Readers and Municipal Data Governance in Michigan",
+      "cover_date": "2026-04",
+      "cover_report_number": "2026-03",
+      "cover_credited_authors": [],
+      "status": "retain original; not promoted as a new scholarly record",
+      "review_note": "Publisher shown; actual author not established by cover.",
+      "source": "https://nciresearch.org/alpr-municipal-data-governance-2026-03.pdf"
+    },
+    {
+      "path": "athletic-trainer-gap-2026-05.pdf",
+      "cover_title": "The Athletic Trainer Gap: Youth Health and Safety in Michigan's Rural School Districts",
+      "cover_date": "2026-05",
+      "cover_report_number": "2026-05",
+      "cover_credited_authors": [],
+      "status": "retain original; not promoted as a new scholarly record",
+      "review_note": "Publisher shown; actual author not established by cover.",
+      "source": "https://nciresearch.org/athletic-trainer-gap-2026-05.pdf"
+    },
+    {
+      "path": "auto-lending-transparency-2026-04.pdf",
+      "cover_title": "Auto Lending Transparency and First-Time Buyer Protections in Michigan",
+      "cover_date": "2026-03",
+      "cover_report_number": "2026-04",
+      "cover_credited_authors": [],
+      "status": "retain original; not promoted as a new scholarly record",
+      "review_note": "Publisher shown; actual author not established by cover. Report number shared with another original PDF.",
+      "source": "https://nciresearch.org/auto-lending-transparency-2026-04.pdf"
+    },
+    {
+      "path": "nil-access-equity-michigan-2026-05.pdf",
+      "cover_title": "NIL Access & Equity in Michigan: Sports Participation, Health Outcomes, Financial Literacy, and the Path Forward",
+      "cover_date": "2026-05",
+      "cover_report_number": null,
+      "cover_credited_authors": [
+        "Northstar Civic Institute"
+      ],
+      "status": "retain original; not promoted as a new scholarly record",
+      "review_note": "Institutional credit printed on cover; review rights, references and edition status before promoting.",
+      "source": "https://nciresearch.org/nil-access-equity-michigan-2026-05.pdf"
+    },
+    {
+      "path": "nil-pba-financial-literacy-2026-03.pdf",
+      "cover_title": "NIL/PBA Financial Literacy for Student-Athletes",
+      "cover_date": "2026-03",
+      "cover_report_number": null,
+      "cover_credited_authors": [
+        "Donavan Norman",
+        "Julie Bark"
+      ],
+      "status": "retain original; not promoted as a new scholarly record",
+      "review_note": "Both credited authors must be preserved. Review rights, references and edition status before promoting.",
+      "source": "https://nciresearch.org/nil-pba-financial-literacy-2026-03.pdf"
+    },
+    {
+      "path": "playstrong-research-brief-2026-03.pdf",
+      "cover_title": "PlayStrong: Sport-Integrated Behavioral Health Referral Infrastructure for Underserved Youth in Michigan",
+      "cover_date": "2026-03",
+      "cover_report_number": null,
+      "cover_credited_authors": [
+        "Donavan Norman",
+        "Julie Bark"
+      ],
+      "status": "retain original; not promoted as a new scholarly record",
+      "review_note": "Historic implementation and revenue-path claims and manuscript status require separate review; no LSG or consulting benefits assumed.",
+      "source": "https://nciresearch.org/playstrong-research-brief-2026-03.pdf"
+    },
+    {
+      "path": "sports-literacy-mental-health-survey-2026-04.pdf",
+      "cover_title": "Linking Sports, Literacy & Mental Health",
+      "cover_date": "2026-04",
+      "cover_report_number": null,
+      "cover_credited_authors": [],
+      "status": "retain original; not promoted as a new scholarly record",
+      "review_note": "Concept brief, not verified original study. Author and reference eligibility not established.",
+      "source": "https://nciresearch.org/sports-literacy-mental-health-survey-2026-04.pdf"
+    },
+    {
+      "path": "surveillance-technologies-municipal-governance-2026-04.pdf",
+      "cover_title": "Emerging Surveillance Technologies and Municipal Governance in Michigan",
+      "cover_date": "2026-05",
+      "cover_report_number": "2026-04",
+      "cover_credited_authors": [],
+      "status": "retain original; not promoted as a new scholarly record",
+      "review_note": "Publisher shown; author not established by cover. Report number shared with auto lending brief.",
+      "source": "https://nciresearch.org/surveillance-technologies-municipal-governance-2026-04.pdf"
+    }
+  ],
+  "other_hold": "Six legacy HTML archive pages remain unchanged. General informational pages and the firearms implementation article are not promoted without a separate scholarly-content review."
+}
