@@ -215,6 +215,168 @@ privacy_source = open(os.path.join(ROOT, 'privacy.html'), encoding='utf-8').read
 if 'data-nci-analytics-settings' not in privacy_source or 'does not use cookies, advertising or analytics tracking' in privacy_source:
     fail('privacy.html', 'analytics privacy disclosure or settings missing')
 
+# NCI scholarly publication guard. Added to existing site check; standard library.
+def check_scholar_registry(root, report_failure):
+    import hashlib
+    import json
+    import re
+    from datetime import date
+    from html import unescape
+    from html.parser import HTMLParser
+    from pathlib import Path
+    from urllib.parse import urlsplit
+    from xml.etree import ElementTree as ET
+
+    root = Path(root)
+    registry_path = root / '.github/scholar-publications.json'
+    def fail_record(path, why):
+        report_failure(str(path), 'Scholar publication guard: ' + why)
+
+    class ScholarPage(HTMLParser):
+        def __init__(self):
+            super().__init__(convert_charrefs=True)
+            self.in_head = False
+            self.h1_depth = 0
+            self.titles = []
+            self.citations = {}
+            self.canonicals = []
+            self.robots = []
+            self.links = []
+            self.ids = set()
+            self.active_marker = None
+            self.marker_text = {}
+            self.marker_invalid = set()
+            self.marker_depth = 0
+        def handle_starttag(self, tag, attrs):
+            a = dict(attrs)
+            if tag == 'head': self.in_head = True
+            if tag == 'h1': self.h1_depth += 1; self.titles.append('')
+            if tag == 'meta':
+                name = a.get('name','').lower()
+                if name.startswith('citation_'):
+                    self.citations.setdefault(name,[]).append((a.get('content',''),self.in_head))
+                if name in ('robots','googlebot'): self.robots.append(a.get('content','').lower())
+            if tag == 'link' and 'canonical' in a.get('rel','').lower().split():
+                self.canonicals.append(a.get('href',''))
+            if tag == 'a': self.links.append(a.get('href',''))
+            ident=a.get('id')
+            if ident in ('scholarly-abstract','scholarly-citation'):
+                if ident in self.ids: self.marker_invalid.add(ident)
+                self.ids.add(ident)
+                self.active_marker=ident
+                self.marker_text[ident]=''
+                self.marker_depth=1
+                if tag!='p' or 'hidden' in a or a.get('aria-hidden','').lower()=='true' or re.search(r'display\s*:\s*none|visibility\s*:\s*hidden',a.get('style',''),re.I):
+                    self.marker_invalid.add(ident)
+            elif self.active_marker and tag not in ('br','img','meta','link','input','hr','wbr','source'):
+                self.marker_depth+=1
+        def handle_endtag(self, tag):
+            if tag=='head': self.in_head=False
+            if tag=='h1' and self.h1_depth: self.h1_depth-=1
+            if self.active_marker and tag not in ('br','img','meta','link','input','hr','wbr','source'):
+                self.marker_depth-=1
+                if self.marker_depth<=0: self.active_marker=None
+        def handle_data(self,data):
+            if self.h1_depth and self.titles: self.titles[-1]+=data
+            if self.active_marker: self.marker_text[self.active_marker]+=data
+
+    try:
+        registry=json.loads(registry_path.read_text(encoding='utf-8'))
+        if registry.get('schema_version')!=1: raise ValueError('unsupported registry version')
+        records=registry['publications']
+        if not isinstance(records,list) or not records: raise ValueError('empty publication registry')
+        ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9'}
+        sitemap=ET.parse(root/'sitemap.xml')
+        dates={}
+        for node in sitemap.findall('s:url',ns):
+            loc=node.findtext('s:loc',namespaces=ns)
+            if loc in dates: fail_record('sitemap.xml','duplicate URL: '+str(loc))
+            dates[loc]=node.findtext('s:lastmod',namespaces=ns)
+    except (OSError, ValueError, KeyError, TypeError, ET.ParseError) as e:
+        fail_record(registry_path,str(e)); return
+
+    seen_ids=set(); seen_titles=set(); seen_paths=set(); seen_pdfs=set()
+    pages={}
+    for path in root.glob('*.html'):
+        try:
+            source=path.read_text(encoding='utf-8')
+            parser=ScholarPage(); parser.feed(source); parser.close()
+            pages[path.name]=(source,parser)
+        except (OSError,UnicodeError,ValueError) as e:
+            fail_record(path,str(e))
+    for r in records:
+        try:
+            path=r['path']; canonical=r['canonical']; title=r['title']; authors=r['authors']; pubdate=r['citation_publication_date']; work=r['work_id']
+            normalized=' '.join(title.casefold().split())
+            if work in seen_ids or path in seen_paths or normalized in seen_titles:
+                fail_record(path,'duplicate work ID, canonical path or normalized title')
+            seen_ids.add(work); seen_paths.add(path); seen_titles.add(normalized)
+            if canonical!='https://nciresearch.org/'+path or '/' in path or not path.endswith('.html'):
+                fail_record(path,'canonical must be the registered root HTML path')
+            if path not in pages: fail_record(path,'registered page missing'); continue
+            source,p=pages[path]
+            expected={'citation_title':[title],'citation_author':authors,'citation_publication_date':[pubdate],'citation_technical_report_institution':[r['institution']]}
+            if r.get('report_number'): expected['citation_technical_report_number']=[r['report_number']]
+            if not authors or not all(isinstance(a,str) and a.strip() for a in authors): fail_record(path,'no credited author')
+            if re.fullmatch(r'\d{4}',pubdate):
+                if int(pubdate)>date.today().year: fail_record(path,'publication year in future')
+            elif re.fullmatch(r'\d{4}/\d{1,2}/\d{1,2}',pubdate):
+                if date(*map(int,pubdate.split('/')))>date.today(): fail_record(path,'publication date in future')
+            else: fail_record(path,'invalid citation publication date')
+            approved_pdf=r.get('equivalent_pdf')
+            if approved_pdf is not None:
+                url=approved_pdf['url']; u=urlsplit(url); target=root/u.path.lstrip('/')
+                if u.scheme!='https' or u.netloc!='nciresearch.org' or u.query or u.fragment or not re.fullmatch(r'/[^/]+\.pdf',u.path) or url in seen_pdfs:
+                    fail_record(path,'invalid or duplicated equivalent PDF URL')
+                seen_pdfs.add(url)
+                if approved_pdf.get('verified_fulltext') is not True or approved_pdf.get('title')!=title or approved_pdf.get('authors')!=authors or approved_pdf.get('research_revision')!=r['research_revision']:
+                    fail_record(path,'PDF identity or revision not verified in registry')
+                elif target.is_file():
+                    data=target.read_bytes()
+                    if not data.startswith(b'%PDF-') or len(data)>5_000_000 or hashlib.sha256(data).hexdigest()!=approved_pdf.get('sha256'):
+                        fail_record(path,'PDF header, size or approved hash does not match')
+                else: fail_record(path,'approved equivalent PDF missing')
+                if url not in p.links and u.path not in p.links and u.path.lstrip('/') not in p.links:
+                    fail_record(path,'equivalent PDF has no direct HTML link')
+                expected['citation_pdf_url']=[url]
+            for name,values in expected.items():
+                got=p.citations.get(name,[])
+                if [v for v,_ in got]!=values or not all(in_head for _,in_head in got):
+                    fail_record(path,'missing, duplicated or inconsistent '+name)
+            for name in ('citation_pdf_url','citation_technical_report_number'):
+                if name in p.citations and name not in expected: fail_record(path,'unapproved '+name)
+            if any(not inside for values in p.citations.values() for _,inside in values): fail_record(path,'citation metadata outside head')
+            if p.canonicals!=[canonical] or p.titles!=[title]: fail_record(path,'canonical or visible title mismatch')
+            if any(re.search(r'\b(noindex|nofollow|none)\b',v) for v in p.robots): fail_record(path,'crawler blocked by page metadata')
+            for ident,label in [('scholarly-abstract','Abstract.'),('scholarly-citation','Suggested citation.')]:
+                if ident in p.marker_invalid or not p.marker_text.get(ident,'').strip().startswith(label) or len(p.marker_text.get(ident,'').strip())<len(label)+35:
+                    fail_record(path,'missing, hidden or incomplete '+ident)
+            if not re.search(r'<section\b[^>]*\bid="sources"[^>]*>[\s\S]*?<h2>References</h2>[\s\S]*?<ol\b[^>]*>[\s\S]*?<li\b',source,re.I):
+                fail_record(path,'standard References heading and ordered list required')
+            byline=re.search(r'<div class="meta-row">([\s\S]*?)</div>',source)
+            byline_text=unescape(re.sub(r'<[^>]+>',' ',byline[1])) if byline else ''
+            if not all(a in byline_text for a in authors): fail_record(path,'credited authors absent from visible byline')
+            day=dates.get(canonical)
+            if not day: fail_record(path,'canonical missing sitemap date')
+            elif not (date.fromisoformat(r['research_revision'])<=date.fromisoformat(day)<=date.today()): fail_record(path,'sitemap date precedes research revision or is in future')
+        except (KeyError,TypeError,ValueError,OSError) as e:
+            fail_record(r.get('path','registry') if isinstance(r,dict) else 'registry',str(e))
+    for path,(_,p) in pages.items():
+        if p.citations and path not in seen_paths: fail_record(path,'citation metadata on unregistered work')
+    for asset in registry.get('preserved_assets',[]):
+        try:
+            p=asset['path']
+            if not re.fullmatch(r'[^/]+\.(?:pdf|docx)',p): raise ValueError('invalid archive path')
+            target=root/p
+            data=target.read_bytes()
+            sha=hashlib.sha1(f'blob {len(data)}\0'.encode()+data).hexdigest()
+            if len(data)!=asset['bytes'] or sha!=asset['git_blob_sha1']:
+                fail_record(p,'preserved edition changed; retain original and use a new versioned filename')
+        except (KeyError,TypeError,ValueError,OSError) as e:
+            fail_record('preserved_assets',str(e))
+
+check_scholar_registry(ROOT, fail)
+
 live = len(pages) - len(redirects)
 if errors:
     print(f'Site check failed with {len(errors)} problem(s):')

@@ -79,6 +79,8 @@ sentence after a date instead, add `data-expired-text="Text to show afterwards."
 a line to `sitemap.xml`, and (if it is current) a card to the "Latest research"
 section of `index.html`.
 
+**Institutional identity.** The organization LinkedIn page is https://www.linkedin.com/company/northstar-civic-institute/ and Donavan Norman's verified researcher identifier is https://orcid.org/0009-0008-5704-6006. Keep the organization and Person identifiers distinct. Update the homepage and Research Directory structured identity records together. Do not add unissued ROR, ISNI, DOI or Candid identifiers. Research archive editions must preserve credited authors, original publication and research revision dates. Only set citation_pdf_url to a matching verified PDF. Preserve all historical downloads. The scholarly register is the source of record for formal report numbers; draft pilot identifiers are not public report numbers.
+
 **Social links.** NCI's X account (`https://x.com/CivicNorthstar`) and Donavan
 Norman's LinkedIn (`https://www.linkedin.com/in/donavannorman`) appear in the footer of
 every page (`.footer-bottom`: "Founder on LinkedIn" and "NCI on X") and in the
