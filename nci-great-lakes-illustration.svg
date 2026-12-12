@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 440" width="1440" height="440" role="img" aria-labelledby="title desc">
+<title id="title">Great Lakes shoreline illustration</title><desc id="desc">An original stylized lakeshore, open blue water, distant forest and quiet sand. Not a depiction of a particular location.</desc>
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#b8c8cf"/><stop offset="1" stop-color="#e1e5da"/></linearGradient><linearGradient id="water" x2=".2" y2="1"><stop stop-color="#638b99"/><stop offset="1" stop-color="#21495d"/></linearGradient><linearGradient id="sand" x2="0" y2="1"><stop stop-color="#d5c5a0"/><stop offset="1" stop-color="#a38c63"/></linearGradient><pattern id="ripples" width="147" height="38" patternUnits="userSpaceOnUse"><path d="M7 7h49m25 16h40M16 32h87" fill="none" stroke="#dae6e4" stroke-opacity=".16" stroke-width="1.6" stroke-linecap="round"/></pattern></defs>
+<rect width="1440" height="440" fill="url(#sky)"/>
+<path d="M0 139Q86 125 176 148T367 147Q420 131 485 150T650 152Q801 142 940 154T1440 160V194H0Z" fill="#577377" opacity=".53"/>
+<path d="M0 161Q160 145 310 164T661 165L832 172 1440 174V204H0Z" fill="#304f57"/>
+<path d="M0 185H1440V440H0Z" fill="url(#water)"/><path d="M0 185H1440V440H0Z" fill="url(#ripples)"/>
+<path d="M0 235Q100 249 186 280T365 335Q510 383 745 440H0Z" fill="#496967" opacity=".6"/>
+<path d="M0 263Q76 265 169 310Q246 345 327 357Q408 369 517 418L562 440H0Z" fill="url(#sand)"/>
+<path d="M0 263Q76 265 169 310Q246 345 327 357Q408 369 517 418" fill="none" stroke="#dce1d4" stroke-width="4" opacity=".8"/>
+<path d="M0 244Q62 249 151 286M177 304Q259 339 332 344M393 365Q461 389 505 407" fill="none" stroke="#e6eeea" stroke-width="2" opacity=".65"/>
+<path d="M0 54Q113 83 192 158Q232 195 269 222Q152 202 0 235Z" fill="#314c43"/>
+<path d="M0 84Q102 106 161 164Q195 190 219 206Q125 194 0 218Z" fill="#233e39"/>
+<g fill="#1c3433"><path d="M19 224 19 36 0 82 0 224ZM23 212 59 42 94 212ZM66 211 118 64 155 211ZM126 212 166 104 197 212ZM181 219 211 150 244 222Z"/></g>
+<g fill="#55726a" opacity=".75"><path d="M48 209 78 100 108 209ZM96 209 125 115 155 209ZM152 214 180 144 205 214Z"/></g>
+<path d="M1056 112q41-20 80 0m-112 21q26-14 51 0M1143 125q19-9 38 0" stroke="#425e68" stroke-width="2" stroke-linecap="round" fill="none" opacity=".5"/>
+<g fill="#344c4e" opacity=".7"><ellipse cx="94" cy="356" rx="20" ry="7"/><ellipse cx="133" cy="365" rx="11" ry="4"/><ellipse cx="209" cy="399" rx="24" ry="8"/><ellipse cx="260" cy="416" rx="9" ry="3"/></g>
+<path d="M669 236h252m-135 38h183m42-56h201m-85 99h190M638 352h156" stroke="#dce7df" stroke-opacity=".4" stroke-width="2" stroke-linecap="round"/>
+<rect x="0" y="435" width="1440" height="5" fill="#c5a55a"/>
+</svg>
