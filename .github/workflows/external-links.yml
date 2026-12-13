@@ -1,0 +1,24 @@
+name: Outside link check
+
+# Every Monday, follow each link that leaves nciresearch.org (official records,
+# dockets, news stories) and list any that are gone. A red X means at least one
+# link returns "not found"; open the run's Summary to see which page it is on.
+# Sites that refuse automated checks are listed separately and never cause a red X.
+on:
+  schedule:
+    - cron: '17 11 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check outside links
+        run: python3 .github/scripts/check_external_links.py
