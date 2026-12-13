@@ -5,7 +5,7 @@ The site check (check_site.py) covers links between NCI pages. This script follo
 the links that leave the site: official records, court dockets, news stories.
 
   Broken          404 / 410, or the website's name no longer exists. Fails the run.
-  Could not check 401 / 403 / 429 / 5xx or a timeout. Many government and news sites
+  Could not check 401 / 403 / 429 / 5xx or a timeout (after one slower retry). Many government and news sites
                   turn away automated checks, so these are listed but do not fail the
                   run. Open them in a browser if the same one appears week after week.
 
@@ -17,6 +17,7 @@ import os
 import re
 import socket
 import sys
+import time
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -32,6 +33,7 @@ SKIP_HOSTS = {'nciresearch.org', 'www.nciresearch.org', 'schema.org', 'www.sitem
 HEADERS = {'User-Agent': 'Mozilla/5.0 (compatible; NCI-link-check/1.0)',
            'Accept': 'text/html,application/pdf,*/*;q=0.8'}
 DEAD = {404, 410}
+PAUSE = 1.5  # seconds between two requests to the same website, so it does not throttle the check
 
 
 class Links(HTMLParser):
@@ -62,13 +64,13 @@ def collect():
     return found
 
 
-def check(url):
+def fetch(url, timeout):
     """Return ('ok' | 'broken' | 'unknown', detail)."""
     last = None
     for method in ('HEAD', 'GET'):
         req = urllib.request.Request(url, headers=HEADERS, method=method)
         try:
-            with urllib.request.urlopen(req, timeout=25) as r:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
                 return 'ok', str(r.status)
         except urllib.error.HTTPError as e:
             last = e.code
@@ -84,10 +86,34 @@ def check(url):
     return ('broken' if last in DEAD else 'unknown'), f'HTTP {last}'
 
 
+def check(url):
+    result = fetch(url, 25)
+    if result[0] == 'unknown' and not result[1].startswith('HTTP 4'):
+        time.sleep(PAUSE * 4)  # timeouts and refused connections: one slower retry
+        result = fetch(url, 60)
+    return result
+
+
+def check_site(urls):
+    """Check one website's links one at a time, pausing between requests."""
+    out = {}
+    for i, url in enumerate(urls):
+        if i:
+            time.sleep(PAUSE)
+        out[url] = check(url)
+    return out
+
+
 def main():
     links = collect()
+    by_site = {}
+    for url in links:
+        by_site.setdefault(urlparse(url).netloc.lower(), []).append(url)
+    results = {}
+    # Different websites run side by side; each website sees one request at a time.
     with ThreadPoolExecutor(max_workers=12) as pool:
-        results = dict(zip(links, pool.map(check, links)))
+        for done in pool.map(check_site, by_site.values()):
+            results.update(done)
     broken = sorted(u for u, (s, _) in results.items() if s == 'broken')
     unknown = sorted(u for u, (s, _) in results.items() if s == 'unknown')
 
