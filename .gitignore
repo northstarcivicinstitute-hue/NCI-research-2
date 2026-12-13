@@ -2,3 +2,6 @@
 # Not part of the published site. nci-tracking.js (once added) is published
 # and is intentionally NOT excluded here.
 /ad-grants/
+
+# Python bytecode from running the check scripts locally.
+__pycache__/
