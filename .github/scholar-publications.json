@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "base_commit": "5f1e3a31b26538ab0ac4fca1016c9518099d6526",
-  "audit_date": "2026-12-11",
+  "base_commit": "7eb31563f249269629966197b8e5e64423f38370",
+  "audit_date": "2026-12-12",
   "purpose": "Internal publication evidence register. Not a claim of Google Scholar acceptance, impact, peer review or DOI registration. Work IDs are internal identifiers, not formal report numbers. Draft pilot identifiers are retained for internal reconciliation only, not assigned formal report numbers.",
   "publications": [
     {
@@ -18,16 +18,32 @@
       "research_revision": "2026-12-10",
       "report_number": null,
       "status": "scholarly candidate; indexing and peer review not established",
-      "equivalent_pdf": null,
+      "equivalent_pdf": {
+        "url": "https://nciresearch.org/federal-college-sports-michigan-s4668-2026-12-10.pdf",
+        "verified_fulltext": true,
+        "title": "A Federal College Sports Framework Moves to the House",
+        "authors": [
+          "Donavan Norman"
+        ],
+        "research_revision": "2026-12-10",
+        "sha256": "b159d09d067ecf6d1755b018723b9fc3372aca05979cd9ad366fae96dc5ff921"
+      },
       "existing_downloads": [
         "NCI_Federal_College_Sports_Framework_2026-09-30.docx",
         "NCI_Federal_College_Sports_Framework_2026-09-30.pdf",
         "NCI_Federal_College_Sports_Framework_2026-12-10_Rev2.docx",
-        "NCI_Federal_College_Sports_Framework_2026-12-10_Rev2.pdf"
+        "NCI_Federal_College_Sports_Framework_2026-12-10_Rev2.pdf",
+        "federal-college-sports-michigan-s4668-2026-12-10.pdf",
+        "federal-college-sports-michigan-s4668-2026-12-10.docx"
       ],
       "download_edition": "2026-12-10",
-      "edition_status": "alternate institutional synthesis; title differs",
-      "draft_pilot_identifier": "NCI-RR-2026-003"
+      "edition_status": "Matching PDF and Word editions verified in review against the canonical article at the review base commit; publication requires separate release approval. Earlier downloads retained.",
+      "draft_pilot_identifier": "NCI-RR-2026-003",
+      "equivalent_docx": {
+        "path": "federal-college-sports-michigan-s4668-2026-12-10.docx",
+        "sha256": "003bec06d3087736dadad7741c9562edf857f707d8baf6438c420a23376ffdeb",
+        "research_revision": "2026-12-10"
+      }
     },
     {
       "work_id": "nci:youth-sports-gambling-exposure-michigan",
@@ -43,15 +59,31 @@
       "research_revision": "2026-11-17",
       "report_number": null,
       "status": "scholarly candidate; indexing and peer review not established",
-      "equivalent_pdf": null,
+      "equivalent_pdf": {
+        "url": "https://nciresearch.org/youth-sports-gambling-exposure-michigan-2026-11-17.pdf",
+        "verified_fulltext": true,
+        "title": "Protecting Youth Sports in the Sports-Betting Era",
+        "authors": [
+          "Donavan Norman"
+        ],
+        "research_revision": "2026-11-17",
+        "sha256": "f03e95e0473876c0bb916d173c4e7c7a8e2f9f48031fb8d0653edd959b10c27f"
+      },
       "existing_downloads": [
         "NCI_Protecting_Youth_Sports_in_the_Sports_Betting_Era.docx",
         "NCI_Protecting_Youth_Sports_in_the_Sports_Betting_Era.pdf",
         "NCI_Protecting_Youth_Sports_in_the_Sports_Betting_Era_2026.docx",
-        "NCI_Protecting_Youth_Sports_in_the_Sports_Betting_Era_2026.pdf"
+        "NCI_Protecting_Youth_Sports_in_the_Sports_Betting_Era_2026.pdf",
+        "youth-sports-gambling-exposure-michigan-2026-11-17.pdf",
+        "youth-sports-gambling-exposure-michigan-2026-11-17.docx"
       ],
-      "download_edition": "2026-09-28",
-      "edition_status": "earlier edition"
+      "download_edition": "2026-11-17",
+      "edition_status": "Matching PDF and Word editions verified in review against the canonical article at the review base commit; publication requires separate release approval. Earlier downloads retained.",
+      "equivalent_docx": {
+        "path": "youth-sports-gambling-exposure-michigan-2026-11-17.docx",
+        "sha256": "32e45b4053057fdd03f17a0d2b5e7e597896443352191846a4d04c0a4581e229",
+        "research_revision": "2026-11-17"
+      }
     },
     {
       "work_id": "nci:brief-prediction-markets-risk-ownership",
@@ -104,15 +136,31 @@
       "research_revision": "2026-11-18",
       "report_number": null,
       "status": "scholarly candidate; indexing and peer review not established",
-      "equivalent_pdf": null,
+      "equivalent_pdf": {
+        "url": "https://nciresearch.org/surveillance-pricing-michigan-2026-11-18.pdf",
+        "verified_fulltext": true,
+        "title": "The Price Should Not Know Who You Are",
+        "authors": [
+          "Donavan Norman"
+        ],
+        "research_revision": "2026-11-18",
+        "sha256": "bad96e2d3cec70b6909379b39adc113a65bc85431211b8342634c65a2da5065f"
+      },
       "existing_downloads": [
         "NCI_The_Price_Should_Not_Know_Who_You_Are.docx",
         "NCI_The_Price_Should_Not_Know_Who_You_Are.pdf",
         "NCI_The_Price_Should_Not_Know_Who_You_Are_2026_Evidence_Update.docx",
-        "NCI_The_Price_Should_Not_Know_Who_You_Are_2026_Evidence_Update.pdf"
+        "NCI_The_Price_Should_Not_Know_Who_You_Are_2026_Evidence_Update.pdf",
+        "surveillance-pricing-michigan-2026-11-18.pdf",
+        "surveillance-pricing-michigan-2026-11-18.docx"
       ],
-      "download_edition": "2026-09-19",
-      "edition_status": "earlier edition; two filename pairs have identical bytes"
+      "download_edition": "2026-11-18",
+      "edition_status": "Matching PDF and Word editions verified in review against the canonical article at the review base commit; publication requires separate release approval. Earlier downloads retained.",
+      "equivalent_docx": {
+        "path": "surveillance-pricing-michigan-2026-11-18.docx",
+        "sha256": "70c8c03589c27ce9316dfef2e45562824261baad2f945d0a01c4785c267e63d0",
+        "research_revision": "2026-11-18"
+      }
     },
     {
       "work_id": "nci:buy-outcomes-not-technology",
@@ -128,15 +176,31 @@
       "research_revision": "2026-11-17",
       "report_number": "Surveillance Governance Series, Brief 03",
       "status": "scholarly candidate; indexing and peer review not established",
-      "equivalent_pdf": null,
+      "equivalent_pdf": {
+        "url": "https://nciresearch.org/buy-outcomes-not-technology-2026-11-17.pdf",
+        "verified_fulltext": true,
+        "title": "Buy Outcomes, Not Technology",
+        "authors": [
+          "Donavan Norman"
+        ],
+        "research_revision": "2026-11-17",
+        "sha256": "a19f06c09e382d8352a7f6e9afea395f4b7d8d8f829bf709d9f72dfcfbb9591d"
+      },
       "existing_downloads": [
         "NCI_Buy_Outcomes_Not_Technology.docx",
         "NCI_Buy_Outcomes_Not_Technology.pdf",
         "NCI_Buy_Outcomes_Not_Technology_2026_Evidence_Update.docx",
-        "NCI_Buy_Outcomes_Not_Technology_2026_Evidence_Update.pdf"
+        "NCI_Buy_Outcomes_Not_Technology_2026_Evidence_Update.pdf",
+        "buy-outcomes-not-technology-2026-11-17.pdf",
+        "buy-outcomes-not-technology-2026-11-17.docx"
       ],
-      "download_edition": "2026-09-30",
-      "edition_status": "earlier edition"
+      "download_edition": "2026-11-17",
+      "edition_status": "Matching PDF and Word editions verified in review against the canonical article at the review base commit; publication requires separate release approval. Earlier downloads retained.",
+      "equivalent_docx": {
+        "path": "buy-outcomes-not-technology-2026-11-17.docx",
+        "sha256": "7fd77368603d7cd6123aa9c7176ad0df0ac6919960f0b8f2c8d3e5c698f5690d",
+        "research_revision": "2026-11-17"
+      }
     },
     {
       "work_id": "nci:beyond-the-alert-gunshot-detection",
@@ -152,15 +216,31 @@
       "research_revision": "2026-11-17",
       "report_number": "Surveillance Governance Series, Brief 02",
       "status": "scholarly candidate; indexing and peer review not established",
-      "equivalent_pdf": null,
+      "equivalent_pdf": {
+        "url": "https://nciresearch.org/beyond-the-alert-gunshot-detection-2026-11-17.pdf",
+        "verified_fulltext": true,
+        "title": "Beyond the Alert",
+        "authors": [
+          "Donavan Norman"
+        ],
+        "research_revision": "2026-11-17",
+        "sha256": "6de8d4c99781aca00a7e97fa273890ba9cb407c97f858f860c8d3e886cda0a51"
+      },
       "existing_downloads": [
         "NCI_Beyond_the_Alert.docx",
         "NCI_Beyond_the_Alert.pdf",
         "NCI_Beyond_the_Alert_2026_Evidence_Update.docx",
-        "NCI_Beyond_the_Alert_2026_Evidence_Update.pdf"
+        "NCI_Beyond_the_Alert_2026_Evidence_Update.pdf",
+        "beyond-the-alert-gunshot-detection-2026-11-17.pdf",
+        "beyond-the-alert-gunshot-detection-2026-11-17.docx"
       ],
-      "download_edition": "2026-09-19",
-      "edition_status": "earlier edition; two filename pairs have identical bytes"
+      "download_edition": "2026-11-17",
+      "edition_status": "Matching PDF and Word editions verified in review against the canonical article at the review base commit; publication requires separate release approval. Earlier downloads retained.",
+      "equivalent_docx": {
+        "path": "beyond-the-alert-gunshot-detection-2026-11-17.docx",
+        "sha256": "d1c08dd8c905beb3d844fc2f679a266563592db117c94820587c147b01e3b741",
+        "research_revision": "2026-11-17"
+      }
     },
     {
       "work_id": "nci:miui-transition-first-month",
