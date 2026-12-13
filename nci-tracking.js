@@ -8,11 +8,11 @@
   // Curated public research documents, not general navigation or private material.
   // PDF and Word versions of the same study count once per page load.
   var keyDocuments = [
-    '/NCI_Buy_Outcomes_Not_Technology_2026_Evidence_Update',
-    '/NCI_The_Price_Should_Not_Know_Who_You_Are_2026_Evidence_Update',
-    '/NCI_Federal_College_Sports_Framework_2026-12-10_Rev2',
-    '/NCI_Protecting_Youth_Sports_in_the_Sports_Betting_Era_2026',
-    '/NCI_Beyond_the_Alert_2026_Evidence_Update'
+    '/buy-outcomes-not-technology-2026-11-17',
+    '/surveillance-pricing-michigan-2026-11-18',
+    '/federal-college-sports-michigan-s4668-2026-12-10',
+    '/youth-sports-gambling-exposure-michigan-2026-11-17',
+    '/beyond-the-alert-gunshot-detection-2026-11-17'
   ], clickedDocuments = Object.create(null);
   var page = location.pathname, canonical = document.querySelector('link[rel="canonical"]');
   var safePage = location.origin + page;

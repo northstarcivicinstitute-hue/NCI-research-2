@@ -12,8 +12,8 @@ ROOT = Path(__file__).resolve().parents[2]
 ORIGIN = "https://nciresearch.org"
 KEY = "nci.analytics.v1"
 ID = "G-TNP9QNW082"
-STUDY = "/NCI_Buy_Outcomes_Not_Technology_2026_Evidence_Update"
-COLLEGE_STUDY = "/NCI_Federal_College_Sports_Framework_2026-12-10_Rev2"
+STUDY = "/buy-outcomes-not-technology-2026-11-17"
+COLLEGE_STUDY = "/federal-college-sports-michigan-s4668-2026-12-10"
 
 def run(browser, mobile=False):
     context = browser.new_context(

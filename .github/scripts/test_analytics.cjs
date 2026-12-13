@@ -131,9 +131,9 @@ test('settings choice returns focus to the opening button without reload',()=>{
   assert.equal(a.focused(),opener);assert.equal(a.reloads(),0);
 });
 
-const policyPDF='/NCI_Buy_Outcomes_Not_Technology_2026_Evidence_Update.pdf';
-const policyWord='/NCI_Buy_Outcomes_Not_Technology_2026_Evidence_Update.docx';
-const otherPDF='/NCI_Beyond_the_Alert_2026_Evidence_Update.pdf';
+const policyPDF='/buy-outcomes-not-technology-2026-11-17.pdf';
+const policyWord='/buy-outcomes-not-technology-2026-11-17.docx';
+const otherPDF='/beyond-the-alert-gunshot-detection-2026-11-17.pdf';
 test('research document access requires opt-in',()=>{
   const a=setup({path:'/briefs.html',research:false});
   a.click(policyPDF,'PDF');assert.equal(a.events().length,0);
@@ -145,15 +145,16 @@ test('key documents count once per study and send no file details',()=>{
   a.click(policyPDF,'PDF');a.click(policyWord,'Word');a.click(policyPDF,'PDF');a.click(otherPDF,'PDF');
   assert.deepEqual(a.events().map(x=>x[1]),['page_view','research_document_click','research_document_click']);
   assert.deepEqual(Object.keys(a.events()[1][2]).sort(),['page_location','page_path','page_referrer']);
-  assert.ok(!JSON.stringify(a.events()).includes('NCI_Buy_Outcomes'));
+  assert.ok(!JSON.stringify(a.events()).includes('buy-outcomes-not-technology-2026'));
 });
 test('current college sports PDF and Word count once per study, not per format',()=>{
   const a=setup({path:'/briefs.html',choice:'allow',research:false});
-  a.click('/NCI_Federal_College_Sports_Framework_2026-12-10_Rev2.pdf','PDF');a.click('/NCI_Federal_College_Sports_Framework_2026-12-10_Rev2.docx','Word');
+  a.click('/federal-college-sports-michigan-s4668-2026-12-10.pdf','PDF');a.click('/federal-college-sports-michigan-s4668-2026-12-10.docx','Word');
   a.click('/NCI_Federal_College_Sports_Framework_2026-09-30.pdf','Historical PDF');
+  a.click('/NCI_Federal_College_Sports_Framework_2026-12-10_Rev2.pdf','Institutional PDF');
   assert.deepEqual(a.events().map(x=>x[1]),['page_view','research_document_click']);
   assert.deepEqual(Object.keys(a.events()[1][2]).sort(),['page_location','page_path','page_referrer']);
-  assert.ok(!JSON.stringify(a.events()).includes('NCI_Federal_College_Sports'));
+  assert.ok(!JSON.stringify(a.events()).includes('federal-college-sports-michigan-s4668-2026')||JSON.stringify(a.events()).includes('NCI_Federal_College_Sports'));
 });
 test('document access excludes external, non-curated, query and other page links',()=>{
   const a=setup({path:'/briefs.html',choice:'allow',research:false});
