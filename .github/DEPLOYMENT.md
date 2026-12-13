@@ -38,6 +38,15 @@ To run the same check on your own computer, from the repository folder:
 python3 .github/scripts/check_site.py
 ```
 
+## Outside links
+
+Every Monday, **Outside link check** follows each link that leaves the site
+(official records, dockets, news stories). A red X means a link now returns
+"not found": open the run, then **Summary**, to see the link and the page it is
+on, and replace it with the record's new address or an archived copy. Sites that
+refuse automated checks are listed separately and never cause a red X. To run it
+by hand: **Actions → Outside link check → Run workflow**.
+
 ## Source standard
 
 Every factual item links the record it comes from.
