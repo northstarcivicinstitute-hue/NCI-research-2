@@ -96,30 +96,32 @@
       "institution": "Northstar Civic Institute",
       "citation_publication_date": "2026/10/21",
       "original_publication": "2026-10-21",
-      "research_revision": "2026-12-10",
+      "research_revision": "2026-12-13",
       "report_number": null,
       "status": "scholarly candidate; indexing and peer review not established",
       "equivalent_pdf": {
-        "url": "https://nciresearch.org/brief-prediction-markets-risk-ownership-2026-12-10.pdf",
+        "url": "https://nciresearch.org/brief-prediction-markets-risk-ownership-2026-12-13.pdf",
         "verified_fulltext": true,
         "title": "Who Owns the Risk? Sports Event Contracts in Michigan",
         "authors": [
           "Donavan Norman"
         ],
-        "research_revision": "2026-12-10",
-        "sha256": "0247509406835247fb039a6d250677ca4501b8509fd84a644e1685325ee7fdbe"
+        "research_revision": "2026-12-13",
+        "sha256": "e275f8763034118cb551a1dea4dc7b35420d40bf7bafe406340ab051c2fa405e"
       },
       "existing_downloads": [
         "brief-prediction-markets-risk-ownership-2026-12-10.pdf",
-        "brief-prediction-markets-risk-ownership-2026-12-10.docx"
+        "brief-prediction-markets-risk-ownership-2026-12-10.docx",
+        "brief-prediction-markets-risk-ownership-2026-12-13.pdf",
+        "brief-prediction-markets-risk-ownership-2026-12-13.docx"
       ],
-      "download_edition": "2026-12-10",
-      "edition_status": "Matching PDF and Word editions verified in review; publication requires release approval.",
+      "download_edition": "2026-12-13",
+      "edition_status": "Matching PDF and Word editions (2026-12-13) verified in review against the canonical article at main 93e6af2 (PR #59) with the 2026-12-13 edition metadata patch; publication requires release approval. The 2026-12-10 editions are retained.",
       "draft_pilot_identifier": "NCI-RR-2026-002",
       "equivalent_docx": {
-        "path": "brief-prediction-markets-risk-ownership-2026-12-10.docx",
-        "sha256": "28ed4cefe59a7e586762e81086630c5a15e99897f722cdfc935d54cdd58adc02",
-        "research_revision": "2026-12-10"
+        "path": "brief-prediction-markets-risk-ownership-2026-12-13.docx",
+        "sha256": "f4e3ecf8b9b2dbedb51ac3c9d09032f77cbf133e95372a089c5aa72a50a50fe4",
+        "research_revision": "2026-12-13"
       }
     },
     {
@@ -173,18 +175,18 @@
       "institution": "Northstar Civic Institute",
       "citation_publication_date": "2026",
       "original_publication": "2026-09",
-      "research_revision": "2026-11-17",
+      "research_revision": "2026-12-13",
       "report_number": "Surveillance Governance Series, Brief 03",
       "status": "scholarly candidate; indexing and peer review not established",
       "equivalent_pdf": {
-        "url": "https://nciresearch.org/buy-outcomes-not-technology-2026-11-17.pdf",
+        "url": "https://nciresearch.org/buy-outcomes-not-technology-2026-12-13.pdf",
         "verified_fulltext": true,
         "title": "Buy Outcomes, Not Technology",
         "authors": [
           "Donavan Norman"
         ],
-        "research_revision": "2026-11-17",
-        "sha256": "a19f06c09e382d8352a7f6e9afea395f4b7d8d8f829bf709d9f72dfcfbb9591d"
+        "research_revision": "2026-12-13",
+        "sha256": "10906509f4d012ddc2cf57c08de7473154b2b35295d597a3170683b26e3316ff"
       },
       "existing_downloads": [
         "NCI_Buy_Outcomes_Not_Technology.docx",
@@ -192,14 +194,16 @@
         "NCI_Buy_Outcomes_Not_Technology_2026_Evidence_Update.docx",
         "NCI_Buy_Outcomes_Not_Technology_2026_Evidence_Update.pdf",
         "buy-outcomes-not-technology-2026-11-17.pdf",
-        "buy-outcomes-not-technology-2026-11-17.docx"
+        "buy-outcomes-not-technology-2026-11-17.docx",
+        "buy-outcomes-not-technology-2026-12-13.pdf",
+        "buy-outcomes-not-technology-2026-12-13.docx"
       ],
-      "download_edition": "2026-11-17",
-      "edition_status": "Matching PDF and Word editions verified in review against the canonical article at the review base commit; publication requires separate release approval. Earlier downloads retained.",
+      "download_edition": "2026-12-13",
+      "edition_status": "Matching PDF and Word editions (2026-12-13) verified in review against the canonical article at main 93e6af2 (PR #59) with the 2026-12-13 edition metadata patch; publication requires separate release approval. The 2026-11-17 editions and earlier downloads are retained.",
       "equivalent_docx": {
-        "path": "buy-outcomes-not-technology-2026-11-17.docx",
-        "sha256": "7fd77368603d7cd6123aa9c7176ad0df0ac6919960f0b8f2c8d3e5c698f5690d",
-        "research_revision": "2026-11-17"
+        "path": "buy-outcomes-not-technology-2026-12-13.docx",
+        "sha256": "dc8eaed5f005f64cccaf32c8c547597f730b73337c960fd4c8bda2f7f99f6981",
+        "research_revision": "2026-12-13"
       }
     },
     {
@@ -213,18 +217,18 @@
       "institution": "Northstar Civic Institute",
       "citation_publication_date": "2026",
       "original_publication": "2026-09",
-      "research_revision": "2026-11-17",
+      "research_revision": "2026-12-13",
       "report_number": "Surveillance Governance Series, Brief 02",
       "status": "scholarly candidate; indexing and peer review not established",
       "equivalent_pdf": {
-        "url": "https://nciresearch.org/beyond-the-alert-gunshot-detection-2026-11-17.pdf",
+        "url": "https://nciresearch.org/beyond-the-alert-gunshot-detection-2026-12-13.pdf",
         "verified_fulltext": true,
         "title": "Beyond the Alert",
         "authors": [
           "Donavan Norman"
         ],
-        "research_revision": "2026-11-17",
-        "sha256": "6de8d4c99781aca00a7e97fa273890ba9cb407c97f858f860c8d3e886cda0a51"
+        "research_revision": "2026-12-13",
+        "sha256": "b7f8427730debeaddbcebb961aa277c5ad94ecbcfb2c3acffcbd97b231f34fcc"
       },
       "existing_downloads": [
         "NCI_Beyond_the_Alert.docx",
@@ -232,14 +236,16 @@
         "NCI_Beyond_the_Alert_2026_Evidence_Update.docx",
         "NCI_Beyond_the_Alert_2026_Evidence_Update.pdf",
         "beyond-the-alert-gunshot-detection-2026-11-17.pdf",
-        "beyond-the-alert-gunshot-detection-2026-11-17.docx"
+        "beyond-the-alert-gunshot-detection-2026-11-17.docx",
+        "beyond-the-alert-gunshot-detection-2026-12-13.pdf",
+        "beyond-the-alert-gunshot-detection-2026-12-13.docx"
       ],
-      "download_edition": "2026-11-17",
-      "edition_status": "Matching PDF and Word editions verified in review against the canonical article at the review base commit; publication requires separate release approval. Earlier downloads retained.",
+      "download_edition": "2026-12-13",
+      "edition_status": "Matching PDF and Word editions (2026-12-13) verified in review against the canonical article at main 93e6af2 (PR #59) with the 2026-12-13 edition metadata patch; publication requires separate release approval. The 2026-11-17 editions and earlier downloads are retained.",
       "equivalent_docx": {
-        "path": "beyond-the-alert-gunshot-detection-2026-11-17.docx",
-        "sha256": "d1c08dd8c905beb3d844fc2f679a266563592db117c94820587c147b01e3b741",
-        "research_revision": "2026-11-17"
+        "path": "beyond-the-alert-gunshot-detection-2026-12-13.docx",
+        "sha256": "a34f9429c238b78c687ffeb3393342d529fb5b9970e9d7e240e62a5296bf3fcf",
+        "research_revision": "2026-12-13"
       }
     },
     {
@@ -420,6 +426,36 @@
       "path": "surveillance-technologies-municipal-governance-2026-04.pdf",
       "git_blob_sha1": "a6f62affc2c578eb0f2bac25143dabef206cde2b",
       "bytes": 131097
+    },
+    {
+      "path": "brief-prediction-markets-risk-ownership-2026-12-10.pdf",
+      "git_blob_sha1": "d7d5027df48d3ec1f7fd081191e71f3aaad79e70",
+      "bytes": 607626
+    },
+    {
+      "path": "brief-prediction-markets-risk-ownership-2026-12-10.docx",
+      "git_blob_sha1": "4bb6d18921d6845b00fe3893f4cc8fa3f65b3afc",
+      "bytes": 285675
+    },
+    {
+      "path": "buy-outcomes-not-technology-2026-11-17.pdf",
+      "git_blob_sha1": "3c72d6213a27ccb74b12844b8e52866a62e258a5",
+      "bytes": 242607
+    },
+    {
+      "path": "buy-outcomes-not-technology-2026-11-17.docx",
+      "git_blob_sha1": "2c682e9abd1a4fbf98648a12712f9ddf2c96c9fb",
+      "bytes": 54025
+    },
+    {
+      "path": "beyond-the-alert-gunshot-detection-2026-11-17.pdf",
+      "git_blob_sha1": "d54eccf8712eae5e9f2da4900d708bcf3b7c2245",
+      "bytes": 190226
+    },
+    {
+      "path": "beyond-the-alert-gunshot-detection-2026-11-17.docx",
+      "git_blob_sha1": "bebb6c86d9d0bffb3ffa918af897adcd2aea9395",
+      "bytes": 49403
     }
   ],
   "held_archives": [

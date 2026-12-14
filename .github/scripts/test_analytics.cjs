@@ -131,9 +131,9 @@ test('settings choice returns focus to the opening button without reload',()=>{
   assert.equal(a.focused(),opener);assert.equal(a.reloads(),0);
 });
 
-const policyPDF='/buy-outcomes-not-technology-2026-11-17.pdf';
-const policyWord='/buy-outcomes-not-technology-2026-11-17.docx';
-const otherPDF='/beyond-the-alert-gunshot-detection-2026-11-17.pdf';
+const policyPDF='/buy-outcomes-not-technology-2026-12-13.pdf';
+const policyWord='/buy-outcomes-not-technology-2026-12-13.docx';
+const otherPDF='/beyond-the-alert-gunshot-detection-2026-12-13.pdf';
 test('research document access requires opt-in',()=>{
   const a=setup({path:'/briefs.html',research:false});
   a.click(policyPDF,'PDF');assert.equal(a.events().length,0);
