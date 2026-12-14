@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 ORIGIN = "https://nciresearch.org"
 KEY = "nci.analytics.v1"
 ID = "G-TNP9QNW082"
-STUDY = "/buy-outcomes-not-technology-2026-11-17"
+STUDY = "/buy-outcomes-not-technology-2026-12-13"
 COLLEGE_STUDY = "/federal-college-sports-michigan-s4668-2026-12-10"
 
 def run(browser, mobile=False):

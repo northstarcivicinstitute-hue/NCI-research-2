@@ -8,11 +8,11 @@
   // Curated public research documents, not general navigation or private material.
   // PDF and Word versions of the same study count once per page load.
   var keyDocuments = [
-    '/buy-outcomes-not-technology-2026-11-17',
+    '/buy-outcomes-not-technology-2026-12-13',
     '/surveillance-pricing-michigan-2026-11-18',
     '/federal-college-sports-michigan-s4668-2026-12-10',
     '/youth-sports-gambling-exposure-michigan-2026-11-17',
-    '/beyond-the-alert-gunshot-detection-2026-11-17'
+    '/beyond-the-alert-gunshot-detection-2026-12-13'
   ], clickedDocuments = Object.create(null);
   var page = location.pathname, canonical = document.querySelector('link[rel="canonical"]');
   var safePage = location.origin + page;
