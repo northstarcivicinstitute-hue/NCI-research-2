@@ -10,6 +10,7 @@ It fails (exit code 1) when an upload or edit:
   * lists a missing or redirect-only page in sitemap.xml.
 Standard library only, so it runs anywhere Python 3.8+ is installed.
 """
+import hashlib
 import os
 import re
 import sys
@@ -123,12 +124,20 @@ for needle, what in {'nav-toggle': 'mobile menu', 'data-subscribe': 'email signu
         fail('nci-site.js', f'missing "{needle}" ({what}). An older copy of the script may have been uploaded.')
 
 # ---------------------------------------------------------------- pages
+# Business Hub verification is a static ownership proof, not a public content page.
+VERIFICATION_FILE = 'openai-business-profile-907e8389f340a3962bb94183b34069e64e6a9a9c5c666656f2ebb22b16ffc0dd.html'
+VERIFICATION_SHA256 = 'e5c28bac8a288b4ccafb000a3105ed480be74b5a3fb7eab9212f26fbb66892b4'
 pages = sorted(f for f in os.listdir(ROOT) if f.endswith('.html'))
 parsed = {f: load(f) for f in pages}
 redirects = {f for f, p in parsed.items() if p.refresh is not None}
 
 for f in pages:
     p = parsed[f]
+    if f == VERIFICATION_FILE:
+        with open(os.path.join(ROOT, f), 'rb') as verification_file:
+            if hashlib.sha256(verification_file.read()).hexdigest() != VERIFICATION_SHA256:
+                fail(f, 'verification file differs from the original upload')
+        continue
     if f in redirects:
         target = re.sub(r'^\s*\d+\s*;\s*url=', '', p.refresh, flags=re.I).strip()
         hit = resolve(f, target)
@@ -181,6 +190,8 @@ for loc in re.findall(r'<loc>(.*?)</loc>', sitemap):
     path = urlparse(loc).path.lstrip('/') or 'index.html'
     if not os.path.exists(os.path.join(ROOT, path)):
         fail('sitemap.xml', f'lists a missing page: {loc}')
+    elif path == VERIFICATION_FILE:
+        fail('sitemap.xml', f'lists a verification file: {loc}')
     elif path in redirects:
         fail('sitemap.xml', f'lists a redirect page: {loc}')
     elif parsed.get(path) and 'noindex' in parsed[path].meta.get('robots', ''):
@@ -188,7 +199,7 @@ for loc in re.findall(r'<loc>(.*?)</loc>', sitemap):
 
 # ---------------------------------------------------------------- analytics
 # Keep the third-party tag behind the shared opt-in controller.
-excluded = redirects | {'404.html', 'ledger-strategy-group.html'}
+excluded = redirects | {'404.html', 'ledger-strategy-group.html', VERIFICATION_FILE}
 research_pages = {
     'beyond-the-alert-gunshot-detection.html', 'brief-prediction-markets-risk-ownership.html',
     'buildready.html', 'buy-outcomes-not-technology.html', 'civic-governance-atlas.html',
@@ -381,7 +392,7 @@ check_scholar_registry(ROOT, fail)
 from check_edition_integrity import check_edition_integrity
 check_edition_integrity(ROOT, fail, previous_commit=os.environ.get('NCI_EDITION_PREVIOUS_COMMIT') or None)
 
-live = len(pages) - len(redirects)
+live = len(pages) - len(redirects | ({VERIFICATION_FILE} & set(pages)))
 if errors:
     print(f'Site check failed with {len(errors)} problem(s):')
     for e in errors:
