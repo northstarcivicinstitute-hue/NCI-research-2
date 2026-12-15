@@ -25,7 +25,7 @@ function setup({choice='',path='/archive-stadium-subsidies.html',research=true,t
   const window={innerHeight:800,addEventListener(n,f){winListeners[n]=f;},setInterval(f){intervals.push(f);}};
   vm.runInNewContext(source,{window,document,location,URL,Date:ClockDate,JSON,performance:{now:()=>now},localStorage:{getItem:k=>{if(storageFails)throw Error('blocked');return stored.get(k);},setItem:(k,v)=>{if(storageFails)throw Error('blocked');stored.set(k,v);}}});
   const events=()=>Array.from(window.dataLayer||[],x=>Array.from(x)).filter(x=>x[0]==='event');
-  const click=(href,text)=>listeners.click({target:{closest:()=>({getAttribute:()=>href,textContent:text,hasAttribute:()=>false,closest:()=>null})}});
+  const click=(href,text,{inMain=true,excluded=false}={})=>listeners.click({target:{closest:()=>({getAttribute:()=>href,textContent:text,hasAttribute:()=>false,closest:s=>s==='main'?(inMain?main:null):(excluded?{}:null)})}});
   const advance=ms=>{now+=ms;wall+=ms;intervals.forEach(f=>f());};
   return {window,document,tags,buttons,events,click,advance,elapse:ms=>{wall+=ms;},setStored,listeners,winListeners,main,focused:()=>focused,reloads:()=>reloaded};
 }
@@ -171,4 +171,77 @@ test('expired and withdrawn consent block research document access',()=>{
   const b=setup({path:'/briefs.html',choice:'allow',research:false});
   b.buttons.find(x=>x.textContent==='Decline analytics').click();
   b.click(policyPDF,'PDF');assert.deepEqual(b.events().map(x=>x[1]),['page_view']);
+});
+
+const currentEditions = [
+  [
+    "/buy-outcomes-not-technology-2026-12-13",
+    "/buy-outcomes-not-technology.html"
+  ],
+  [
+    "/surveillance-pricing-michigan-2026-11-18",
+    "/surveillance-pricing-michigan.html"
+  ],
+  [
+    "/federal-college-sports-michigan-s4668-2026-12-10",
+    "/federal-college-sports-michigan-s4668.html"
+  ],
+  [
+    "/youth-sports-gambling-exposure-michigan-2026-11-17",
+    "/youth-sports-gambling-exposure-michigan.html"
+  ],
+  [
+    "/beyond-the-alert-gunshot-detection-2026-12-13",
+    "/beyond-the-alert-gunshot-detection.html"
+  ],
+  [
+    "/miui-transition-first-month-2026-12-09",
+    "/miui-transition-first-month.html"
+  ],
+  [
+    "/brief-prediction-markets-risk-ownership-2026-12-13",
+    "/brief-prediction-markets-risk-ownership.html"
+  ]
+];
+
+for (const [stem,path] of currentEditions) {
+  test('current edition on library and matching article: '+path,()=>{
+    for (const sourcePath of ['/briefs.html',path]) {
+      const a=setup({choice:'allow',path:sourcePath,research:sourcePath!=='/briefs.html'});
+      a.click(stem+'.docx','Word');a.click(stem+'.pdf','PDF');
+      const docs=a.events().filter(x=>x[1]==='research_document_click');
+      assert.equal(docs.length,1);
+      assert.deepEqual(Object.keys(docs[0][2]).sort(),['page_location','page_path','page_referrer']);
+      assert.equal(docs[0][2].page_path,sourcePath);
+      assert.ok(!JSON.stringify(docs).includes(stem));
+    }
+  });
+  test('wrong article and missing research marker exclude '+path,()=>{
+    const a=setup({choice:'allow',path:'/other.html'});
+    a.click(stem+'.pdf','PDF');assert.deepEqual(a.events().map(x=>x[1]),['page_view']);
+    const b=setup({choice:'allow',path,research:false});
+    b.click(stem+'.pdf','PDF');assert.deepEqual(b.events().map(x=>x[1]),['page_view']);
+  });
+}
+test('library records distinct current works without file identifiers',()=>{
+  const a=setup({choice:'allow',path:'/briefs.html',research:false});
+  for(const [stem] of currentEditions){a.click(stem+'.pdf','PDF');a.click(stem+'.docx','Word');}
+  assert.equal(a.events().filter(x=>x[1]==='research_document_click').length,7);
+});
+test('direct article document access excludes historical and hidden links and checks consent',()=>{
+  const [stem,path]=currentEditions[0];
+  const a=setup({choice:'allow',path});
+  a.click(stem+'.pdf','PDF',{inMain:false});
+  a.click(stem+'.pdf','PDF',{excluded:true});
+  a.click(stem+'.pdf','Contact LSG');
+  a.click(stem+'.pdf?secret=synthetic','PDF');
+  a.click(stem+'.pdf#section','PDF');
+  a.click('https://example.org'+stem+'.pdf','PDF');
+  a.click('/buy-outcomes-not-technology-2026-11-17.pdf','Historical PDF');
+  assert.deepEqual(a.events().map(x=>x[1]),['page_view']);
+  const b=setup({path});b.click(stem+'.pdf','PDF');assert.equal(b.events().length,0);
+  const c=setup({choice:'allow',path,ttl:1000});
+  c.elapse(1000);c.click(stem+'.pdf','PDF');assert.deepEqual(c.events().map(x=>x[1]),['page_view']);
+  const d=setup({choice:'allow',path});d.buttons.find(x=>x.textContent==='Decline analytics').click();
+  d.click(stem+'.pdf','PDF');assert.deepEqual(d.events().map(x=>x[1]),['page_view']);
 });

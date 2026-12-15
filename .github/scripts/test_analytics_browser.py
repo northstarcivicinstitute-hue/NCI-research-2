@@ -14,6 +14,15 @@ KEY = "nci.analytics.v1"
 ID = "G-TNP9QNW082"
 STUDY = "/buy-outcomes-not-technology-2026-12-13"
 COLLEGE_STUDY = "/federal-college-sports-michigan-s4668-2026-12-10"
+CURRENT_EDITIONS = (
+    ("/buy-outcomes-not-technology-2026-12-13", "/buy-outcomes-not-technology.html"),
+    ("/surveillance-pricing-michigan-2026-11-18", "/surveillance-pricing-michigan.html"),
+    ("/federal-college-sports-michigan-s4668-2026-12-10", "/federal-college-sports-michigan-s4668.html"),
+    ("/youth-sports-gambling-exposure-michigan-2026-11-17", "/youth-sports-gambling-exposure-michigan.html"),
+    ("/beyond-the-alert-gunshot-detection-2026-12-13", "/beyond-the-alert-gunshot-detection.html"),
+    ("/miui-transition-first-month-2026-12-09", "/miui-transition-first-month.html"),
+    ("/brief-prediction-markets-risk-ownership-2026-12-13", "/brief-prediction-markets-risk-ownership.html"),
+)
 
 def run(browser, mobile=False):
     context = browser.new_context(
@@ -80,7 +89,7 @@ def run(browser, mobile=False):
     assert "synthetic" not in str(events())
     # Prevent navigation, not the capture-phase analytics listener.
     page.evaluate("document.addEventListener('click', e => { if (e.target.closest('a')) e.preventDefault(); })")
-    for study in (STUDY, COLLEGE_STUDY):
+    for study, _ in CURRENT_EDITIONS:
         for suffix in (".pdf", ".docx"):
             assert (ROOT / (study + suffix).lstrip("/")).is_file()
             link = page.locator('a[href="' + study + suffix + '"]').first
@@ -88,9 +97,29 @@ def run(browser, mobile=False):
             link.focus()
             page.keyboard.press("Enter")
     docs = [x for x in events() if x["name"] == "research_document_click"]
-    assert len(docs) == 2
+    assert len(docs) == len(CURRENT_EDITIONS)
     assert all(set(x["params"]) == {"page_location", "page_path", "page_referrer"} for x in docs)
     assert STUDY not in str(docs) and COLLEGE_STUDY not in str(docs)
+
+    assert all(study not in str(docs) for study, _ in CURRENT_EDITIONS)
+    # Exercise actual direct-entry research pages and their current PDF/Word links.
+    for study, article in CURRENT_EDITIONS:
+        page.goto(ORIGIN + article + "?synthetic=private#test", wait_until="domcontentloaded")
+        ready()
+        assert page.locator("body[data-nci-research]").count() == 1
+        page.evaluate("document.addEventListener('click', e => { if (e.target.closest('a')) e.preventDefault(); })")
+        for suffix in (".pdf", ".docx"):
+            link = page.locator('a[href="' + study + suffix + '"]').first
+            expect(link).to_be_visible()
+            link.focus()
+            page.keyboard.press("Enter")
+        article_docs = [x for x in events() if x["name"] == "research_document_click"]
+        assert len(article_docs) == 1, article
+        assert set(article_docs[0]["params"]) == {"page_location", "page_path", "page_referrer"}
+        assert article_docs[0]["params"]["page_location"] == ORIGIN + article
+        assert study not in str(article_docs) and "synthetic" not in str(article_docs)
+    # Continue the existing cross-tab withdrawal checks from the library.
+    open_page()
     # A preference change in another tab must shut down the original.
     other = context.new_page()
     other.goto(ORIGIN + "/privacy.html", wait_until="domcontentloaded")

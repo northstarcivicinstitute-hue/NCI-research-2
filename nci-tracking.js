@@ -5,15 +5,17 @@
   var ID = 'G-TNP9QNW082', KEY = 'nci.analytics.v1', TTL = 180 * 86400000;
   var enabled = false, started = false, choice = '', engaged = false, visibleMs = 0, since = null;
   var consentUntil = 0, persisted = false, returnFocus = null;
-  // Curated public research documents, not general navigation or private material.
+  // Current public editions from the publication register; no historical or private links.
   // PDF and Word versions of the same study count once per page load.
-  var keyDocuments = [
-    '/buy-outcomes-not-technology-2026-12-13',
-    '/surveillance-pricing-michigan-2026-11-18',
-    '/federal-college-sports-michigan-s4668-2026-12-10',
-    '/youth-sports-gambling-exposure-michigan-2026-11-17',
-    '/beyond-the-alert-gunshot-detection-2026-12-13'
-  ], clickedDocuments = Object.create(null);
+  var keyDocuments = {
+    '/buy-outcomes-not-technology-2026-12-13': '/buy-outcomes-not-technology.html',
+    '/surveillance-pricing-michigan-2026-11-18': '/surveillance-pricing-michigan.html',
+    '/federal-college-sports-michigan-s4668-2026-12-10': '/federal-college-sports-michigan-s4668.html',
+    '/youth-sports-gambling-exposure-michigan-2026-11-17': '/youth-sports-gambling-exposure-michigan.html',
+    '/beyond-the-alert-gunshot-detection-2026-12-13': '/beyond-the-alert-gunshot-detection.html',
+    '/miui-transition-first-month-2026-12-09': '/miui-transition-first-month.html',
+    '/brief-prediction-markets-risk-ownership-2026-12-13': '/brief-prediction-markets-risk-ownership.html'
+  }, clickedDocuments = Object.create(null);
   var page = location.pathname, canonical = document.querySelector('link[rel="canonical"]');
   var safePage = location.origin + page;
   if (canonical) {
@@ -114,10 +116,13 @@
     var dest;
     try { dest = new URL(href,location.href); } catch (_) { return; }
     if (/ledger-strategy-group|contact lsg/i.test(dest.pathname+' '+text)) return;
-    if (page === '/briefs.html' && dest.origin === location.origin && !dest.search && !dest.hash &&
-        /\.(pdf|docx)$/.test(dest.pathname) && !a.closest('header,footer,nav') && !a.hidden) {
+    if (dest.origin === location.origin && !dest.search && !dest.hash &&
+        /\.(pdf|docx)$/.test(dest.pathname) && a.closest('main') &&
+        !a.closest('header,footer,nav,[hidden],[aria-hidden="true"]')) {
       var study = dest.pathname.replace(/\.(pdf|docx)$/, '');
-      if (keyDocuments.indexOf(study) !== -1) {
+      var article = keyDocuments[study];
+      if (article && (page === '/briefs.html' ||
+          (page === article && document.body.hasAttribute('data-nci-research')))) {
         if (currentConsent() && !clickedDocuments[study]) {
           clickedDocuments[study] = true;
           fire('research_document_click'); // Access intent only; no filename, link URL or download-success claim.
