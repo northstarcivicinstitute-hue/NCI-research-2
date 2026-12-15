@@ -34,6 +34,26 @@ in a figure file, reference destination, or punctuation is intentionally treated
 conservatively as review-worthy. Exclusions are reserved for existing page
 furniture; do not place research claims inside them.
 
+### December 15, 2026 editorial reconciliation
+
+PR #62 (`02bf0f98461e9e91938224c7ac314b5db2b3d160`) changed the public
+citation wording in all seven registered works, and the version-description
+paragraphs in the prediction markets and MiUI briefs. The reviewed PR #60
+research bodies, metadata, link destinations, register and edition files were
+unchanged. Only those nine exact parsed paragraphs are recognized as equivalent
+presentations of the original reviewed edition, and only for the original PR #60
+source commit. The PR #62 commit must be reachable from the checked head.
+
+The guard validates the actual PDF/Word links and hashes before mapping an exact
+reviewed paragraph to its PR #60 form in memory. It does not change displayed
+text, dates, register records, edition files or source commits. Future research
+editions compare against their own source commit. There is no generic citation
+exemption, fuzzy comparison, or prefix-only version-note exemption. The two
+scholarly-summary version notes remain protected; ordinary download-button
+labels remain furniture. Further edits inside the nine exact paragraph subtrees
+require review even if they only change markup. Other ordinary layout changes
+retain the existing policy.
+
 This is a source/edition drift guard, not an adversarial security boundary or a
 browser accessibility audit. It does not infer visual equivalence of rewritten
 figures, evaluate external evidence, detect arbitrary CSS-based concealment,

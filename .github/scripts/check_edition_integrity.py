@@ -15,6 +15,21 @@ from xml.etree import ElementTree as ET
 from zipfile import BadZipFile, ZipFile
 
 BASE_COMMIT = 'd1043072d35c1dce731f10c1939d3acdcfafe60b'  # merged PR #60
+# One reviewed, immutable presentation change. This is NOT an edition source.
+PR62_EDITORIAL_COMMIT = '02bf0f98461e9e91938224c7ac314b5db2b3d160'
+PR62_PAGES = {
+    'federal-college-sports-michigan-s4668.html',
+    'youth-sports-gambling-exposure-michigan.html',
+    'brief-prediction-markets-risk-ownership.html',
+    'surveillance-pricing-michigan.html',
+    'buy-outcomes-not-technology.html',
+    'beyond-the-alert-gunshot-detection.html',
+    'miui-transition-first-month.html',
+}
+PR62_NOTE_PAGES = {
+    'brief-prediction-markets-risk-ownership.html',
+    'miui-transition-first-month.html',
+}
 REGISTER = '.github/scholar-publications.json'
 ORIGIN = 'https://nciresearch.org/'
 VOID = set('area base br col embed hr img input link meta param source track wbr'.split())
@@ -192,6 +207,68 @@ def direct_download(main, page, path):
     return visit(main)
 
 
+def _editorial_node_signature(node):
+    """Exact parsed subtree, including attributes and decoded character references."""
+    return (node.tag, tuple(sorted(node.attrs.items())), tuple(
+        _editorial_node_signature(c) if isinstance(c, Node) else c
+        for c in node.children))
+
+
+def reconcile_pr62_editorial(main, approved_main, editorial_main, page):
+    """Map only the reviewed citation and two version-note renderings to PR #60.
+
+    Compare the complete candidate subtree to the pinned PR #62 subtree. Never
+    skip a citation, accept a prefix as an alias, or normalize arbitrary dates.
+    The actual document links are checked before this in-memory substitution.
+    """
+    if page not in PR62_PAGES:
+        return
+
+    def summary(tree):
+        matches = [n for n in walk(tree) if 'scholarly-summary' in n.classes]
+        if len(matches) != 1:
+            raise ValueError('expected one scholarly summary for PR #62 editorial review')
+        return matches[0]
+
+    def select(parent, predicate):
+        matches = [n for n in parent.children if isinstance(n, Node) and predicate(n)]
+        if len(matches) != 1:
+            raise ValueError('pinned editorial or edition paragraph missing or ambiguous')
+        return matches[0]
+
+    def citation(n):
+        return n.tag == 'p' and n.attrs.get('id') == 'scholarly-citation'
+
+    def note(prefix):
+        return lambda n: (n.tag == 'p' and not n.attrs.get('id')
+                          and norm(plain(n)).startswith(prefix))
+
+    current, approved, editorial = map(summary, (main, approved_main, editorial_main))
+    selectors = [(citation, citation)]
+    if page in PR62_NOTE_PAGES:
+        selectors.append((note('Matching document editions ('),
+                          note('Current PDF and Word files (')))
+    for old_selector, new_selector in selectors:
+        old = select(approved, old_selector)
+        new = select(editorial, new_selector)
+        signature = _editorial_node_signature(new)
+        matches = [i for i, n in enumerate(current.children)
+                   if isinstance(n, Node) and _editorial_node_signature(n) == signature]
+        if len(matches) > 1:
+            raise ValueError('duplicate PR #62 editorial paragraph')
+        if matches:
+            current.children[matches[0]] = old
+
+
+def apply_pr62_editorial(root, main, approved_main, page, source_commit):
+    # Later editions must be compared against their own reviewed source, not PR #62.
+    if source_commit != BASE_COMMIT or page not in PR62_PAGES:
+        return
+    git(root, 'merge-base', '--is-ancestor', PR62_EDITORIAL_COMMIT, 'HEAD')
+    editorial = parse_main(committed(root, PR62_EDITORIAL_COMMIT, page).decode('utf-8'))
+    reconcile_pr62_editorial(main, approved_main, editorial, page)
+
+
 def content(main, page, read_asset):
     """Text, citation targets, table semantics and local figure bytes.
 
@@ -208,17 +285,11 @@ def content(main, page, read_asset):
 
     def visit(node, parent=None):
         tag, a = node.tag, node.attrs
-        # Only the existing download-note paragraph in the scholarly summary is
-        # furniture. Never exclude an arbitrary muted paragraph or source link.
         if tag in ('script', 'style', 'template'):
             raise ValueError('dynamic or non-rendered markup inside protected main')
         if (node.classes & FURNITURE or 'edition-note' in node.classes):
             return
-        if (parent is not None and 'scholarly-summary' in parent.classes
-                and tag == 'p' and not a.get('id')
-                and norm(plain(node)).startswith('Matching document editions (')
-                and any(n.tag == 'a' and n.attrs.get('href') for n in walk(node))):
-            return
+        # Version-note paragraphs in the scholarly summary are protected.
         # Reading-time and cosmetic Updated date can change independently of
         # research_revision. Keep published date, author, standards and byline.
         if parent is not None and 'meta-row' in parent.classes and tag == 'span':
@@ -421,6 +492,7 @@ def check_edition_integrity(root, report_failure, *, initial_commit=BASE_COMMIT,
                     raise ValueError('invalid approved PDF')
                 if not direct_download(main, path, name):
                     raise ValueError('approved ' + suffix + ' has no visible direct article link')
+            apply_pr62_editorial(root, main, old_main, path, commit)
             old = content(old_main, path, lambda p: committed(root, commit, p))
             new = content(main, path, lambda p: read_local(root, p))
             changes = [key for key in old if old[key] != new[key]]

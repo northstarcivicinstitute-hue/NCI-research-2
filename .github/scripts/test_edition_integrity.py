@@ -9,7 +9,8 @@ from pathlib import Path
 from zipfile import ZipFile
 
 from check_edition_integrity import (CONTENT_NS, WORD_NS, REGISTER, check_edition_integrity,
-                                     content, parse_main, validate_docx)
+                                     content, parse_main, validate_docx,
+                                     reconcile_pr62_editorial, apply_pr62_editorial)
 
 PAGE = 'study.html'
 WORK = 'nci:study'
@@ -148,7 +149,8 @@ class Fixture(unittest.TestCase):
         self.edit('>Findings</a></aside>', '>Read findings</a></aside>')
         self.edit('10 min', '12 min')
         self.edit('<strong>Updated</strong> December 13, 2026', '<strong>Updated</strong> December 14, 2026')
-        self.edit('href="/study-2026-12-13.docx">Word', 'href="study-2026-12-13.docx">Editable file')
+        self.edit('href="/study-2026-12-13.docx">Word</a><a href="/briefs.html">',
+                  'href="study-2026-12-13.docx">Editable file</a><a href="/briefs.html">')
         self.assertEqual(self.problems(), '')
 
     def test_04_css_and_same_origin_link_spelling_pass(self):
@@ -315,9 +317,9 @@ class Fixture(unittest.TestCase):
         self.record['edition_source_commit'] = 'f' * 40; self.save()
         self.reject('Git history unavailable')
 
-    def test_36_actual_registry_layout_download_note_is_ignored(self):
+    def test_36_scholarly_version_note_is_protected(self):
         self.edit('Matching document editions (research revision 2026-12-13):', 'Matching document editions (research revision 2026-12-13): download files')
-        self.assertEqual(self.problems(), '')
+        self.reject('research text')
 
     def test_37_addition_outside_body_but_inside_main_fails(self):
         self.edit('<div class="brief-layout">', '<p>New research conclusion.</p><div class="brief-layout">')
@@ -334,6 +336,106 @@ class Fixture(unittest.TestCase):
     def test_40_nested_main_fails(self):
         self.edit('<div class="brief-layout">', '<main><div class="brief-layout">')
         self.reject('nested main')
+
+
+class PR62EditorialTests(unittest.TestCase):
+    # Representative literal citation and version-note formats from PR #62.
+    PAGE = 'brief-prediction-markets-risk-ownership.html'
+    OLD_CITATION = ('<p id="scholarly-citation" class="muted"><strong>Suggested citation.</strong> '
+                    'Norman, D. (2026). <em>Who Owns the Risk? Sports Event Contracts in Michigan</em>. '
+                    'Northstar Civic Institute. <a href="https://nciresearch.org/' + PAGE + '">'
+                    'Canonical web edition</a>. Original publication: 2026-10-21. '
+                    'Research revision: 2026-12-13.</p>')
+    NEW_CITATION = OLD_CITATION.replace('Canonical web edition', 'Online edition').replace(
+        'Original publication: 2026-10-21. Research revision: 2026-12-13.',
+        'First published October 21, 2026; updated December 13, 2026.')
+    OLD_NOTE = ('<p class="muted">Matching document editions (research revision 2026-12-13): '
+                '<a href="/brief-prediction-markets-risk-ownership-2026-12-13.pdf">PDF</a> '
+                '\u00b7 <a href="/brief-prediction-markets-risk-ownership-2026-12-13.docx">Word</a>. '
+                'Earlier editions (research revision 2026-12-10, before the December 13 corrections and updates): '
+                '<a href="/brief-prediction-markets-risk-ownership-2026-12-10.pdf">PDF</a> '
+                '\u00b7 <a href="/brief-prediction-markets-risk-ownership-2026-12-10.docx">Word</a>.</p>')
+    NEW_NOTE = OLD_NOTE.replace('Matching document editions (research revision 2026-12-13):',
+                                'Current PDF and Word files (updated December 13, 2026):').replace(
+        'Earlier editions (research revision 2026-12-10, before', 'Earlier files (December 10, 2026, before')
+
+    def fixture(self, citation, note):
+        return ('<main><h1>Study</h1><div class="scholarly-summary">'
+                '<p id="scholarly-abstract">Evidence is preliminary.</p>' + citation + note +
+                '</div><article class="brief-body"><p>Finding: 46%.</p>'
+                '<p>Not causal. <a href="https://example.org/record">Source</a></p>'
+                '</article></main>')
+
+    def setUp(self):
+        self.approved = self.fixture(self.OLD_CITATION, self.OLD_NOTE)
+        self.editorial = self.fixture(self.NEW_CITATION, self.NEW_NOTE)
+
+    def signature(self, source, page=None, reconcile=True):
+        page = page or self.PAGE
+        main = parse_main(source)
+        if reconcile:
+            reconcile_pr62_editorial(main, parse_main(self.approved), parse_main(self.editorial), page)
+        return content(main, page, lambda _: b'')
+
+    def assert_drift(self, source):
+        self.assertNotEqual(self.signature(self.approved, reconcile=False), self.signature(source))
+
+    def test_exact_aliases_pass(self):
+        self.assertNotEqual(self.signature(self.approved, reconcile=False),
+                            self.signature(self.editorial, reconcile=False))
+        self.assertEqual(self.signature(self.approved, reconcile=False), self.signature(self.editorial))
+
+    def test_original_rendering_still_passes(self):
+        self.assertEqual(self.signature(self.approved, reconcile=False), self.signature(self.approved))
+
+    def test_surrounding_layout_still_passes(self):
+        self.assertEqual(self.signature(self.approved, reconcile=False), self.signature(
+            self.editorial.replace('<h1>', '<h1 class="new-style">').replace('Finding: 46%.', 'Finding:   46%.')))
+
+    def test_mutated_dates_title_author_and_link_rejected(self):
+        for old, new in (
+            ('October 21, 2026', 'October 22, 2026'),
+            ('updated December 13, 2026', 'updated December 14, 2026'),
+            ('Norman, D.', 'Different, A.'),
+            ('Who Owns the Risk?', 'A Different Report'),
+            ('https://nciresearch.org/' + self.PAGE, 'https://example.org/wrong.html'),
+            ('Online edition', 'Corrected edition'),
+        ):
+            with self.subTest(old=old):
+                self.assert_drift(self.editorial.replace(old, new, 1))
+
+    def test_substantive_edits_rejected(self):
+        for old, new in (('46%', '47%'), ('Not causal.', 'Causal.'),
+                         ('Evidence is preliminary.', 'Evidence is conclusive.'),
+                         ('https://example.org/record', 'https://example.org/other')):
+            with self.subTest(old=old):
+                self.assert_drift(self.editorial.replace(old, new))
+
+    def test_version_note_mutations_rejected(self):
+        for old, new in (('Earlier files', 'Current files'),
+                         ('-2026-12-10.docx', '-2026-12-11.docx'),
+                         ('December 10, 2026', 'December 11, 2026'),
+                         ('Current PDF and Word files', 'Matching document editions (unreviewed)')):
+            with self.subTest(old=old):
+                self.assert_drift(self.editorial.replace(old, new, 1))
+
+    def test_hidden_citation_rejected(self):
+        with self.assertRaisesRegex(ValueError, 'hidden markup'):
+            self.signature(self.editorial.replace('id="scholarly-citation"', 'id="scholarly-citation" hidden'))
+
+    def test_duplicate_alias_rejected(self):
+        with self.assertRaisesRegex(ValueError, 'duplicate PR #62'):
+            self.signature(self.editorial.replace(self.NEW_NOTE, self.NEW_NOTE * 2))
+
+    def test_unlisted_page_not_aliased(self):
+        self.assertNotEqual(self.signature(self.approved, page='other.html', reconcile=False),
+                            self.signature(self.editorial, page='other.html'))
+
+    def test_later_edition_not_aliased(self):
+        main = parse_main(self.editorial)
+        # No repo access should be attempted for a different reviewed edition SHA.
+        apply_pr62_editorial(Path('/nonexistent'), main, parse_main(self.approved), self.PAGE, 'f' * 40)
+        self.assertEqual(content(main, self.PAGE, lambda _: b''), self.signature(self.editorial, reconcile=False))
 
 
 if __name__ == '__main__':
