@@ -63,11 +63,73 @@ made and no article text or private data is sent or logged by this module.
    and deployment approval. Use a merge commit, not squash/rebase, for edition
    updates so the reviewed source commit remains reachable from main.
 
-The new safeguard also runs in the daily final check from main, using the main
-version of both guard scripts and the prior register. A daily branch must include
-current main; the checked head SHA is supplied to `gh pr merge`. This does not
-replace repository branch protection or owner review. A concurrent change to main
-still needs the repository's normal up-to-date/required-check policy.
+## Daily publication: prepare, review, release
+
+The daily workflow opens a pull request for review without changing repository contents.
+`/publish`, `/approve` and approving reviews no longer merge or publish it.
+GitHub may require a maintainer to approve CI runs for workflow-created PRs.
+Permission to run CI is not permission to merge or deploy.
+
+The Site check job validates the exact daily candidate, requires current main
+in its ancestry, and rejects changes under `.github` except the publication
+register. The existing site, edition and analytics scripts therefore match main
+for daily updates. Publishing-control changes belong in a separate review PR.
+This check is not an adversarial security boundary. Inspect the diff, including
+any new files outside `.github`, before approving. Browser checks are required
+for browser-facing changes; record applicable inherited evidence otherwise.
+
+### Required release gate
+
+Before releasing, confirm active main protection: PRs required, the GitHub
+Actions `check` job required with strict up-to-date checks, no bypass (including
+administrators), no force pushes or deletion. Keep merge commits enabled and
+linear history disabled. Do not use squash, rebase, auto-merge or admin bypass.
+Settings changes require separate owner approval. If protection is unavailable,
+do not release under this process. Do not make direct pushes to main.
+
+1. Review the final diff, Site check run and applicable browser evidence.
+   For a registered research revision, complete the two-commit edition process.
+2. Record the PR number, full head SHA, current main SHA, evidence links, and
+   explicit owner approval for this exact merge and its Pages deployment.
+   If either SHA changes, stop, update from main without rewriting reviewed
+   edition commits, wait for the new checks and obtain fresh approval.
+3. With a human-authenticated GitHub session (not the workflow GITHUB_TOKEN),
+   verify the PR is open, ready, targets main, belongs to this repository and is
+   mergeable. Verify both approved SHAs and required checks immediately before
+   the merge. The following is an example for an already approved release;
+   substitute only the exact reviewed values. Stop on any error.
+
+   ```bash
+   set -euo pipefail
+   REPO=northstarcivicinstitute-hue/NCI-research-2
+   PR=APPROVED_PR_NUMBER
+   HEAD_SHA=APPROVED_FULL_HEAD_SHA
+   BASE_SHA=APPROVED_FULL_MAIN_SHA
+   [[ "$PR" =~ ^[0-9]+$ && "$HEAD_SHA" =~ ^[0-9a-f]{40}$ && "$BASE_SHA" =~ ^[0-9a-f]{40}$ ]]
+   [ "$(gh api "repos/$REPO/pulls/$PR" --jq '.state == "open" and (.draft | not) and .mergeable == true and .base.ref == "main" and .head.repo.full_name == .base.repo.full_name')" = true ]
+   [ "$(gh api "repos/$REPO/pulls/$PR" --jq .head.sha)" = "$HEAD_SHA" ]
+   [ "$(gh api "repos/$REPO/branches/main" --jq .commit.sha)" = "$BASE_SHA" ]
+   [ "$(gh api "repos/$REPO/compare/$BASE_SHA...$HEAD_SHA" --jq .behind_by)" = 0 ]
+   gh pr checks "$PR" --repo "$REPO" --required
+   # Only with confirmed strict branch protection and exact owner approval:
+   gh pr merge "$PR" --repo "$REPO" --merge --match-head-commit "$HEAD_SHA"
+   ```
+
+   The head check binds the merge to the approved candidate. Strict required
+   checks protect against a concurrent main update; the preliminary SHA read
+   alone is not atomic. Never override a failed check or queue auto-merge.
+4. Read the PR again and record `merged`, `merged_at` and `merge_commit_sha`.
+   Confirm the merge commit contains the approved head and reviewed edition
+   source commits in its ancestry. Report **merged; deployment pending** until
+   a successful GitHub Pages build/deployment is identified for that exact merge
+   SHA. A workflow GITHUB_TOKEN merge cannot be relied on to trigger Pages.
+5. Verify the actual public URLs at nciresearch.org against the approved change
+   (changed text or version labels and, where applicable, the downloaded PDF and
+   DOCX SHA-256 values). Record the Pages run URL, checked URLs and timestamp.
+   For an infrastructure-only release, verify the expected unchanged public
+   pages and downloads plus the exact Pages run. Only then report **published**.
+   A failed, missing or superseded deployment is not verified publication of
+   this release. Investigate and obtain approval before a corrective action.
 
 ## Offline regression tests
 

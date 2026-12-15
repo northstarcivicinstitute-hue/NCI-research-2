@@ -21,6 +21,25 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Verify daily candidate is current and uses unchanged publishing controls
+        if: startsWith(github.head_ref, 'daily-update-') || startsWith(github.ref, 'refs/heads/daily-update-')
+        env:
+          REVIEW_BASE: ${{ github.event.pull_request.base.sha || '' }}
+          REVIEW_BASE_REF: ${{ github.event.pull_request.base.ref || 'main' }}
+          REVIEW_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+          REVIEW_HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
+        run: |
+          set -euo pipefail
+          [ "$REVIEW_BASE_REF" = main ] && [ "$REVIEW_HEAD_REPO" = "$GITHUB_REPOSITORY" ] || { echo "Daily updates must target main from this repository"; exit 1; }
+          git fetch origin main:refs/remotes/origin/main
+          base=$(git rev-parse origin/main)
+          [ "${REVIEW_BASE:-$base}" = "$base" ] || { echo "Main changed; update branch and review again"; exit 1; }
+          git merge-base --is-ancestor "$base" "$REVIEW_HEAD" || { echo "Daily branch must contain current main"; exit 1; }
+          git diff --quiet "$REVIEW_HEAD" HEAD -- || { echo "Checked-out tree differs from daily head"; exit 1; }
+          # Daily branches may update the publication register but not the guards,
+          # tests, workflow definitions or other repository controls under .github.
+          git diff --quiet "$base" "$REVIEW_HEAD" -- .github ':(exclude).github/scholar-publications.json' || { echo "Publishing control changes require a separate review PR"; exit 1; }
+
       - name: Check pages, links, shared CSS/JS and sitemap
         env:
           NCI_EDITION_PREVIOUS_COMMIT: ${{ github.event.pull_request.base.sha || (github.ref == 'refs/heads/main' && github.event.before) || '' }}
