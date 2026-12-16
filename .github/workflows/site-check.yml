@@ -16,11 +16,44 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # reviewed edition commits must remain available
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Verify daily candidate is current and uses unchanged publishing controls
+        if: startsWith(github.head_ref, 'daily-update-') || startsWith(github.ref, 'refs/heads/daily-update-')
+        env:
+          REVIEW_BASE: ${{ github.event.pull_request.base.sha || '' }}
+          REVIEW_BASE_REF: ${{ github.event.pull_request.base.ref || 'main' }}
+          REVIEW_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+          REVIEW_HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
+        run: |
+          set -euo pipefail
+          [ "$REVIEW_BASE_REF" = main ] && [ "$REVIEW_HEAD_REPO" = "$GITHUB_REPOSITORY" ] || { echo "Daily updates must target main from this repository"; exit 1; }
+          git fetch origin main:refs/remotes/origin/main
+          base=$(git rev-parse origin/main)
+          [ "${REVIEW_BASE:-$base}" = "$base" ] || { echo "Main changed; update branch and review again"; exit 1; }
+          git merge-base --is-ancestor "$base" "$REVIEW_HEAD" || { echo "Daily branch must contain current main"; exit 1; }
+          git diff --quiet "$REVIEW_HEAD" HEAD -- || { echo "Checked-out tree differs from daily head"; exit 1; }
+          # Daily branches may update the publication register but not the guards,
+          # tests, workflow definitions or other repository controls under .github.
+          git diff --quiet "$base" "$REVIEW_HEAD" -- .github ':(exclude).github/scholar-publications.json' || { echo "Publishing control changes require a separate review PR"; exit 1; }
+
       - name: Check pages, links, shared CSS/JS and sitemap
-        run: python3 .github/scripts/check_site.py
+        env:
+          NCI_EDITION_PREVIOUS_COMMIT: ${{ github.event.pull_request.base.sha || (github.ref == 'refs/heads/main' && github.event.before) || '' }}
+        run: |
+          if [ "$NCI_EDITION_PREVIOUS_COMMIT" = "0000000000000000000000000000000000000000" ]; then
+            unset NCI_EDITION_PREVIOUS_COMMIT
+          fi
+          if [ -z "${NCI_EDITION_PREVIOUS_COMMIT:-}" ]; then
+            export NCI_EDITION_PREVIOUS_COMMIT="$(git rev-parse origin/main)"
+          fi
+          python3 .github/scripts/check_site.py
+
+      - name: Test edition integrity regression cases
+        run: python3 .github/scripts/test_edition_integrity.py
 
       - name: Test analytics behavior
         run: node --test .github/scripts/test_analytics.cjs

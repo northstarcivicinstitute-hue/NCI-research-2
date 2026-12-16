@@ -388,6 +388,10 @@ def check_scholar_registry(root, report_failure):
 
 check_scholar_registry(ROOT, fail)
 
+# Compare current research independently against the reviewed edition snapshot.
+from check_edition_integrity import check_edition_integrity
+check_edition_integrity(ROOT, fail, previous_commit=os.environ.get('NCI_EDITION_PREVIOUS_COMMIT') or None)
+
 live = len(pages) - len(redirects | ({VERIFICATION_FILE} & set(pages)))
 if errors:
     print(f'Site check failed with {len(errors)} problem(s):')
