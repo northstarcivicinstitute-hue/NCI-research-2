@@ -45,7 +45,8 @@
         "path": "federal-college-sports-michigan-s4668-2026-12-16.docx",
         "sha256": "8f07ad0f22814a2f2d5836de1406c81f5c9edd46c670ce4cbd7f7c815d1e397a",
         "research_revision": "2026-12-16"
-      }
+      },
+      "edition_source_commit": "f1f6db7e2e465be751b82396f347e95773e660e3"
     },
     {
       "work_id": "nci:youth-sports-gambling-exposure-michigan",
@@ -87,7 +88,8 @@
         "path": "youth-sports-gambling-exposure-michigan-2026-12-16.docx",
         "sha256": "982542d5caa12c2321f353a6792a5dfbe4114d02e048ff01005220baf14a4b03",
         "research_revision": "2026-12-16"
-      }
+      },
+      "edition_source_commit": "f1f6db7e2e465be751b82396f347e95773e660e3"
     },
     {
       "work_id": "nci:brief-prediction-markets-risk-ownership",
@@ -210,7 +212,8 @@
         "path": "buy-outcomes-not-technology-2026-12-16.docx",
         "sha256": "952a5c932a987a2176d511497576b24d6e0cf6a3d565b0e3501bf904e75a675c",
         "research_revision": "2026-12-16"
-      }
+      },
+      "edition_source_commit": "f1f6db7e2e465be751b82396f347e95773e660e3"
     },
     {
       "work_id": "nci:beyond-the-alert-gunshot-detection",
