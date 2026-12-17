@@ -8,6 +8,8 @@ ROOT = Path(__file__).resolve().parents[2]
 ORIGIN = "https://nciresearch.org"
 LINKS = ("Work", "Briefs", "Policy Watch", "Civic Governance Atlas", "About", "Contact", "Support")
 
+HOME_LINKS = tuple("Research" if item == "Briefs" else item for item in LINKS)
+
 def context_for(browser, width=390, javascript=True):
     context = browser.new_context(viewport={"width":width,"height":900},
                                   java_script_enabled=javascript, service_workers="block")
@@ -53,8 +55,9 @@ def check_nav(page, width):
     else:
         expect(toggle).to_be_hidden()
         expect(nav).to_be_visible()
-    assert nav.get_by_role("link").all_text_contents() == list(LINKS)
-    for name in LINKS:
+    links = HOME_LINKS if page.url == ORIGIN + "/" else LINKS
+    assert nav.get_by_role("link").all_text_contents() == list(links)
+    for name in links:
         link = nav.get_by_role("link", name=name, exact=True)
         expect(link).to_be_visible()
         in_viewport(link, width)
@@ -136,17 +139,26 @@ def main(browser):
         page=context.new_page()
         open_page(page,"/")
         check_nav(page,width)
-        expect(page.locator(".hero").get_by_role("link",name="Explore the Civic Governance Atlas")).to_be_visible()
-        assert page.evaluate("""() => {
-            const a=document.querySelector('#atlas'),w=document.querySelector('#work'),p=document.querySelector('#policy-watch-home');
-            return !!(a.compareDocumentPosition(w)&Node.DOCUMENT_POSITION_FOLLOWING)
-                && !!(a.compareDocumentPosition(p)&Node.DOCUMENT_POSITION_FOLLOWING);
-        }""")
-        expect(page.locator("#atlas").get_by_role("link",name="Open the scorecard method")).to_be_visible()
-        expect(page.locator("#briefs .brief-card--feature").get_by_role("link",name="Read Michigan's MiUI Transition: What the First Month Establishes online")).to_be_visible()
+        assert page.locator("main > section").evaluate_all("(els) => els.map(e => e.id)") == [
+            "hero", "work", "briefs", "follow-research"]
+        expect(page.locator("#hero .go")).to_have_attribute("href", "#briefs")
+        expect(page.locator("#atlas a")).to_be_visible()
+        expect(page.locator('a[href="/civic-governance-atlas.html"]')).to_have_count(2)
+        expect(page.locator("#work .lane")).to_have_count(3)
+        assert len(set(page.locator(".lane svg").evaluate_all("(els) => els.map(e => e.innerHTML)"))) == 3
+        for lane, children in [("community-equity-lab", ["buildready","growready"]),
+                               ("michigan-sports-opportunity", ["next-play","film-room"])]:
+            section = page.locator(f'.lane:has(h3 a[href="/{lane}.html"])')
+            for child in children:
+                expect(section.locator(f'a[href="/{child}.html"]')).to_be_visible()
+        expect(page.locator("#briefs .brief h3 a")).to_have_count(3)
+        for article in page.locator("#briefs .brief h3 a").all():
+            expect(article).to_be_visible()
+            assert (ROOT / article.get_attribute("href").lstrip("/")).is_file()
+        expect(page.locator('#follow-research a[href^="mailto:info@nciresearch.org?"]')).to_be_visible()
         for name in ("DM Sans","Source Serif 4"):
             assert page.evaluate("""name => [...document.fonts].some(f=>f.family.replace(/['"]/g,'')===name && f.status==='loaded')""",name),name
-        check_image(page,"/nci-great-lakes-illustration.svg")
+        expect(page.locator("#hero svg.compass")).to_be_visible()
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"),width
         open_page(page,"/michigan-sports-opportunity.html")
         check_nav(page,width)
@@ -166,7 +178,7 @@ def main(browser):
     page=context.new_page()
     page.goto(ORIGIN+"/",wait_until="load")
     nav=page.get_by_role("navigation",name="Primary navigation")
-    for name in LINKS:
+    for name in HOME_LINKS:
         link=nav.get_by_role("link",name=name,exact=True)
         expect(link).to_be_visible()
         in_viewport(link,320)
