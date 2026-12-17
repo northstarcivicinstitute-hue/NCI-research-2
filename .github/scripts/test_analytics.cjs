@@ -131,8 +131,8 @@ test('settings choice returns focus to the opening button without reload',()=>{
   assert.equal(a.focused(),opener);assert.equal(a.reloads(),0);
 });
 
-const policyPDF='/buy-outcomes-not-technology-2026-12-13.pdf';
-const policyWord='/buy-outcomes-not-technology-2026-12-13.docx';
+const policyPDF='/buy-outcomes-not-technology-2026-12-16.pdf';
+const policyWord='/buy-outcomes-not-technology-2026-12-16.docx';
 const otherPDF='/beyond-the-alert-gunshot-detection-2026-12-13.pdf';
 test('research document access requires opt-in',()=>{
   const a=setup({path:'/briefs.html',research:false});
@@ -149,7 +149,7 @@ test('key documents count once per study and send no file details',()=>{
 });
 test('current college sports PDF and Word count once per study, not per format',()=>{
   const a=setup({path:'/briefs.html',choice:'allow',research:false});
-  a.click('/federal-college-sports-michigan-s4668-2026-12-10.pdf','PDF');a.click('/federal-college-sports-michigan-s4668-2026-12-10.docx','Word');
+  a.click('/federal-college-sports-michigan-s4668-2026-12-16.pdf','PDF');a.click('/federal-college-sports-michigan-s4668-2026-12-16.docx','Word');
   a.click('/NCI_Federal_College_Sports_Framework_2026-09-30.pdf','Historical PDF');
   a.click('/NCI_Federal_College_Sports_Framework_2026-12-10_Rev2.pdf','Institutional PDF');
   assert.deepEqual(a.events().map(x=>x[1]),['page_view','research_document_click']);
@@ -175,7 +175,7 @@ test('expired and withdrawn consent block research document access',()=>{
 
 const currentEditions = [
   [
-    "/buy-outcomes-not-technology-2026-12-13",
+    "/buy-outcomes-not-technology-2026-12-16",
     "/buy-outcomes-not-technology.html"
   ],
   [
@@ -183,11 +183,11 @@ const currentEditions = [
     "/surveillance-pricing-michigan.html"
   ],
   [
-    "/federal-college-sports-michigan-s4668-2026-12-10",
+    "/federal-college-sports-michigan-s4668-2026-12-16",
     "/federal-college-sports-michigan-s4668.html"
   ],
   [
-    "/youth-sports-gambling-exposure-michigan-2026-11-17",
+    "/youth-sports-gambling-exposure-michigan-2026-12-16",
     "/youth-sports-gambling-exposure-michigan.html"
   ],
   [
@@ -244,4 +244,18 @@ test('direct article document access excludes historical and hidden links and ch
   c.elapse(1000);c.click(stem+'.pdf','PDF');assert.deepEqual(c.events().map(x=>x[1]),['page_view']);
   const d=setup({choice:'allow',path});d.buttons.find(x=>x.textContent==='Decline analytics').click();
   d.click(stem+'.pdf','PDF');assert.deepEqual(d.events().map(x=>x[1]),['page_view']);
+});
+test('retired December and November pairs stay excluded on each article and in the library',()=>{
+  for(const [oldStem,article] of [
+    ['/federal-college-sports-michigan-s4668-2026-12-10','/federal-college-sports-michigan-s4668.html'],
+    ['/youth-sports-gambling-exposure-michigan-2026-11-17','/youth-sports-gambling-exposure-michigan.html'],
+    ['/buy-outcomes-not-technology-2026-12-13','/buy-outcomes-not-technology.html'],
+  ]){
+    for(const path of ['/briefs.html',article]){
+      const a=setup({choice:'allow',path,research:path===article});
+      a.click(oldStem+'.pdf','Historical PDF');
+      a.click(oldStem+'.docx','Historical Word');
+      assert.deepEqual(a.events().map(x=>x[1]),['page_view']);
+    }
+  }
 });

@@ -8,10 +8,10 @@
   // Current public editions from the publication register; no historical or private links.
   // PDF and Word versions of the same study count once per page load.
   var keyDocuments = {
-    '/buy-outcomes-not-technology-2026-12-13': '/buy-outcomes-not-technology.html',
+    '/buy-outcomes-not-technology-2026-12-16': '/buy-outcomes-not-technology.html',
     '/surveillance-pricing-michigan-2026-11-18': '/surveillance-pricing-michigan.html',
-    '/federal-college-sports-michigan-s4668-2026-12-10': '/federal-college-sports-michigan-s4668.html',
-    '/youth-sports-gambling-exposure-michigan-2026-11-17': '/youth-sports-gambling-exposure-michigan.html',
+    '/federal-college-sports-michigan-s4668-2026-12-16': '/federal-college-sports-michigan-s4668.html',
+    '/youth-sports-gambling-exposure-michigan-2026-12-16': '/youth-sports-gambling-exposure-michigan.html',
     '/beyond-the-alert-gunshot-detection-2026-12-13': '/beyond-the-alert-gunshot-detection.html',
     '/miui-transition-first-month-2026-12-09': '/miui-transition-first-month.html',
     '/brief-prediction-markets-risk-ownership-2026-12-13': '/brief-prediction-markets-risk-ownership.html'
