@@ -164,9 +164,20 @@ def main(browser):
         search = page.locator("#study-filter")
         rows = page.locator("#study-list tr")
         total = rows.count()
-        assert total >= 10
+        assert total >= 24
+        scope = page.locator("#study-scope")
+        scope.select_option("archive")
+        expect(page.locator("#study-list tr:visible")).to_have_count(14)
+        search.fill("trainer gap")
+        expect(page.locator("#study-list tr:visible")).to_have_count(1)
+        expect(page.locator("#study-list tr:visible a")).to_have_attribute("href", "/athletic-trainer-gap-2026-05.pdf")
+        page.locator("#study-clear").click()
+        expect(search).to_be_focused()
+        expect(scope).to_have_value("all")
         search.fill("buy outcomes")
         expect(page.locator("#study-list tr:visible")).to_have_count(1)
+        page.locator("#study-list tr:visible summary").click()
+        expect(page.locator('#study-list a[href="/buy-outcomes-not-technology-2026-12-13.docx"]')).to_be_visible()
         search.fill("no-match-for-this-query")
         expect(page.locator("#study-count")).to_contain_text("No matches")
         search.fill("")
@@ -196,7 +207,7 @@ def main(browser):
         in_viewport(link,320)
     page.goto(ORIGIN+"/briefs.html",wait_until="load")
     expect(page.locator("#study-filter")).to_be_hidden()
-    assert page.locator("#study-list tr:visible").count() >= 10
+    assert page.locator("#study-list tr:visible").count() >= 24
     assert not missing,missing
     context.close()
     check_copy(browser)
