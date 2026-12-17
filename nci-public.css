@@ -2234,3 +2234,47 @@ p, li, dd { text-wrap: pretty; }
   #study-scope { flex: 1; }
   #study-count { width: 100%; }
 }
+
+/* Research discovery */
+.research-filter:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  padding: clamp(14px,2vw,24px);
+  background: #f2f5f8;
+  border-top: 2px solid #c5a55a;
+  gap: 10px 16px;
+}
+.research-filter label[for="study-filter"] { grid-column: 1 / -1; }
+.research-filter #study-filter { grid-column: 1 / -2; width: 100%; min-width: 0; }
+.research-filter .catalog-select { display: grid; gap: 5px; min-width: 0; font-size: .93rem; }
+.research-filter .catalog-select select {
+  width: 100%; min-width: 0; height: 46px; padding: 8px;
+  border: 1px solid #8493a6; background: white; color: #1b2a4a;
+  font: 450 .97rem "DM Sans",sans-serif; border-radius: 3px;
+}
+#study-clear { grid-column: -2 / -1; grid-row: 2; min-height: 46px; }
+#study-count { grid-column: 1 / -1; font-weight: 650; }
+#latest { scroll-margin-top: 110px; }
+#study-list .record-credit { color: #495a70; font-size: .91rem; margin: 7px 0; }
+#study-list .record-credit a {
+  display: inline-block; font: 600 .91rem/1.55 "DM Sans",sans-serif;
+  padding: 3px 0; color: #194d78;
+}
+.catalog-guide { line-height: 2; font-size: .98rem; }
+.profile-work { padding: 16px 0 0; margin-top: 18px; border-top: 1px solid #c5a55a; }
+.profile-work h4 { margin: 0; font: 600 1.35rem "Source Serif 4",serif; }
+.profile-work ul { padding-left: 20px; }
+.profile-work a, .catalog-guide a { color: #194d78; text-underline-offset: .2em; }
+.brief-hero .brief-tools { margin-block: 16px; }
+.brief-hero .brief-tools [data-tool="cite"] { color: #121f39; background: #dfc17f; }
+#scholarly-citation, #email-updates { scroll-margin-top: 110px; }
+#follow-research .email-intro { max-width: 65ch; }
+#follow-research .email-intro p + p { margin-top: 9px; }
+#follow-research .email-intro a { text-decoration: underline; color: #194d78; }
+@media (max-width: 940px) {
+  .research-filter:not([hidden]) { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 620px) {
+  .research-filter:not([hidden]) { grid-template-columns: minmax(0,1fr) auto; gap: 8px; }
+  .research-filter .catalog-select { grid-column: 1 / -1; }
+}
