@@ -6,9 +6,8 @@ from playwright.sync_api import sync_playwright, expect
 
 ROOT = Path(__file__).resolve().parents[2]
 ORIGIN = "https://nciresearch.org"
-LINKS = ("Work", "Briefs", "Policy Watch", "Civic Governance Atlas", "About", "Contact", "Support")
+LINKS = ("Work", "Research", "Policy Watch", "Civic Governance Atlas", "About", "Contact", "Support")
 
-HOME_LINKS = tuple("Research" if item == "Briefs" else item for item in LINKS)
 
 def context_for(browser, width=390, javascript=True):
     context = browser.new_context(viewport={"width":width,"height":900},
@@ -55,9 +54,8 @@ def check_nav(page, width):
     else:
         expect(toggle).to_be_hidden()
         expect(nav).to_be_visible()
-    links = HOME_LINKS if page.url == ORIGIN + "/" else LINKS
-    assert nav.get_by_role("link").all_text_contents() == list(links)
-    for name in links:
+    assert nav.get_by_role("link").all_text_contents() == list(LINKS)
+    for name in LINKS:
         link = nav.get_by_role("link", name=name, exact=True)
         expect(link).to_be_visible()
         in_viewport(link, width)
@@ -160,6 +158,20 @@ def main(browser):
             assert page.evaluate("""name => [...document.fonts].some(f=>f.family.replace(/['"]/g,'')===name && f.status==='loaded')""",name),name
         expect(page.locator("#hero svg.compass")).to_be_visible()
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"),width
+        open_page(page,"/briefs.html")
+        check_nav(page, width)
+        expect(page.locator("h1")).to_have_text("Research")
+        search = page.locator("#study-filter")
+        rows = page.locator("#study-list tr")
+        total = rows.count()
+        assert total >= 10
+        search.fill("buy outcomes")
+        expect(page.locator("#study-list tr:visible")).to_have_count(1)
+        search.fill("no-match-for-this-query")
+        expect(page.locator("#study-count")).to_contain_text("No matches")
+        search.fill("")
+        expect(page.locator("#study-list tr:visible")).to_have_count(total)
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
         open_page(page,"/michigan-sports-opportunity.html")
         check_nav(page,width)
         check_image(page,"/nci-community-athletics-illustration.svg")
@@ -178,10 +190,13 @@ def main(browser):
     page=context.new_page()
     page.goto(ORIGIN+"/",wait_until="load")
     nav=page.get_by_role("navigation",name="Primary navigation")
-    for name in HOME_LINKS:
+    for name in LINKS:
         link=nav.get_by_role("link",name=name,exact=True)
         expect(link).to_be_visible()
         in_viewport(link,320)
+    page.goto(ORIGIN+"/briefs.html",wait_until="load")
+    expect(page.locator("#study-filter")).to_be_hidden()
+    assert page.locator("#study-list tr:visible").count() >= 10
     assert not missing,missing
     context.close()
     check_copy(browser)
