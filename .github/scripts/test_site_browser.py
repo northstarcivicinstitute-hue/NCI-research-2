@@ -153,7 +153,7 @@ def main(browser):
         for article in page.locator("#briefs .brief h3 a").all():
             expect(article).to_be_visible()
             assert (ROOT / article.get_attribute("href").lstrip("/")).is_file()
-        expect(page.locator('#follow-research a[href^="mailto:info@nciresearch.org?"]')).to_be_visible()
+        expect(page.locator('#follow-research a.go[href^="mailto:info@nciresearch.org?"]')).to_be_visible()
         for name in ("DM Sans","Source Serif 4"):
             assert page.evaluate("""name => [...document.fonts].some(f=>f.family.replace(/['"]/g,'')===name && f.status==='loaded')""",name),name
         expect(page.locator("#hero svg.compass")).to_be_visible()
@@ -174,6 +174,15 @@ def main(browser):
         page.locator("#study-clear").click()
         expect(search).to_be_focused()
         expect(scope).to_have_value("all")
+        page.select_option("#study-year", "2026")
+        page.select_option("#study-author", "bark")
+        expect(page.locator("#study-list tr:visible")).to_have_count(2)
+        page.select_option("#study-topic", "Health")
+        expect(page.locator("#study-list tr:visible")).to_have_count(1)
+        expect(page.locator("#study-list tr:visible")).to_contain_text("PlayStrong")
+        scope.select_option("current")
+        expect(page.locator("#study-count")).to_contain_text("No matches")
+        page.locator("#study-clear").click()
         search.fill("buy outcomes")
         expect(page.locator("#study-list tr:visible")).to_have_count(1)
         page.locator("#study-list tr:visible summary").click()
@@ -183,6 +192,16 @@ def main(browser):
         search.fill("")
         expect(page.locator("#study-list tr:visible")).to_have_count(total)
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+        expect(page.locator(".record-credit a[href$='#scholarly-citation']")).to_have_count(7)
+        if width in (390,1280):
+            open_page(page,"/directory.html")
+            page.locator("#julie-bark .profile-work a[href$='#author-bark']").click()
+            expect(page.locator("#study-author")).to_have_value("bark")
+            expect(page.locator("#study-list tr:visible")).to_have_count(2)
+            for path in ("/", "/policy-watch.html"):
+                open_page(page, path)
+                expect(page.locator('a[href^="mailto:info@nciresearch.org?subject=Subscribe%20to"]')).to_have_count(1)
+                expect(page.locator('a[href^="mailto:info@nciresearch.org?subject=Unsubscribe"]')).to_have_count(1)
         open_page(page,"/michigan-sports-opportunity.html")
         check_nav(page,width)
         check_image(page,"/nci-community-athletics-illustration.svg")

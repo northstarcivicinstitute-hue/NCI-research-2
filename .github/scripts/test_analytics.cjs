@@ -259,3 +259,12 @@ test('retired December and November pairs stay excluded on each article and in t
     }
   }
 });
+
+test('newsletter requests are intent only and opt-outs send no event',()=>{
+  const a=setup({choice:'allow',path:'/briefs.html'});
+  a.click('mailto:info@nciresearch.org?subject=Unsubscribe%20from%20NCI%20updates','Unsubscribe');
+  assert.deepEqual(a.events().map(x=>x[1]),['page_view']);
+  a.click('mailto:info@nciresearch.org?subject=Subscribe%20to%20NCI%20updates&body=private','Request updates by email');
+  assert.deepEqual(a.events().map(x=>x[1]),['page_view','newsletter_intent_click']);
+  assert.ok(!JSON.stringify(a.events()).includes('private'));
+});
