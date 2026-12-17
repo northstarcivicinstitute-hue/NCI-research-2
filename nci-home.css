@@ -1,0 +1,81 @@
+:root{--navy:#1b2a4a;--deep:#121f39;--gold:#c5a55a;--white:#fff;--paper:#fbfaf6;--grey:#465875;--border:#d4dbe5;--link:#26567e}
+main a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #c78a15;outline-offset:5px}
+main a:hover{text-decoration:underline!important}
+.frame{width:min(1100px,89%);margin:auto}
+.row{display:flex;align-items:center;justify-content:space-between;gap:20px}
+main h1,main h2,main h3{font-family:"Source Serif 4",Georgia,serif;font-weight:590;letter-spacing:-.025em;line-height:1.13;margin:0}
+h1{font-size:clamp(42px,5.45vw,72px);max-width:760px;line-height:1.055}
+h1 em{font-weight:480;color:#ecd395}
+main h2{font-size:clamp(31px,3.3vw,44px)}
+h3{font-size:25px}
+main p{margin:0}
+.go,.brief h3 a,.lane h3 a{text-decoration:none}
+.eyebrow{color:var(--grey);font:700 12px/1.4 "DM Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.eyebrow:before{display:inline-block;content:"";width:24px;height:2px;background:var(--gold);vertical-align:middle;margin-right:10px}
+.mast{position:relative;isolation:isolate;overflow:hidden;background:var(--navy);color:white}
+.mast .frame{padding:clamp(46px,5vw,68px) 0}
+.mast p{max-width:600px;margin:22px 0 27px;color:#ecf2fb;font-size:clamp(17px,1.65vw,20px)}
+.mast .eyebrow{color:#e8ca83;margin-bottom:21px}
+.go{display:inline-flex;gap:14px;font:700 15px "DM Sans",Arial,sans-serif;align-items:center;justify-content:center;min-height:48px;background:#dfc17f;color:var(--deep);border:0;padding:14px 23px;border-radius:3px;cursor:pointer}
+.go:hover{background:#efd8a3}
+.compass{position:absolute;right:max(-5%,calc((100% - 1480px)/2));top:50%;transform:translateY(-50%);width:47%;max-width:660px;z-index:-1}
+#work{padding:50px 0 58px;background:var(--paper);border-bottom:1px solid #e9e5dc}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:30px}
+.lane{padding:21px 0 0;border-top:2px solid var(--gold);display:flex;flex-direction:column;align-items:flex-start}
+.lane svg{width:45px;height:45px;stroke:var(--navy);color:var(--gold);fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.lane p,.brief p{color:var(--grey);margin:12px 0 18px}
+.lane h3{margin-top:15px}
+.lane h3 a:after,.brief h3 a:after{content:' →';font:550 19px "DM Sans";color:var(--link)}
+.smalllinks{margin-top:auto;display:flex;gap:18px;font-size:15px;color:var(--link);font-weight:650}
+#briefs{padding:56px 0 64px}
+.brief{padding:20px 0 0;border-top:1px solid #b2c0ce}
+.brief h3{font-size:25px;line-height:1.18}
+.brief .eyebrow{margin-bottom:17px;color:#625124;font-size:11.5px;letter-spacing:.05em}
+.brief .eyebrow:before{display:none}
+.brief p{margin-bottom:0}
+#follow-research{background:#eaf0f5;padding:44px 0}
+#follow-research h2{font-size:32px;margin-bottom:8px}
+#follow-research p{font-size:15px;color:var(--grey)}
+@media(max-width:970px){
+.grid{gap:19px}
+.compass{right:-15%;opacity:.42}
+.mast p{max-width:63%}
+#follow-research .row{display:block}
+#follow-research .go{margin-top:22px}
+.lane h3,.brief h3{font-size:22px}
+}
+@media(max-width:735px){.frame{width:88%}
+.grid{grid-template-columns:1fr;gap:27px}
+.lane{position:relative;padding:22px 0 0 58px}
+.lane svg{width:39px;height:39px;position:absolute;left:0;top:22px}
+.lane h3{margin-top:0}
+.compass{right:-22%;top:20%;width:78%;opacity:.19}
+.mast p{max-width:none}
+.mast .frame{padding:39px 0 44px}
+#work,#briefs,#follow-research{padding:36px 0}
+.smalllinks{gap:14px;flex-wrap:wrap}
+#briefs>.row{flex-wrap:wrap;gap:8px}
+.brief h3{font-size:25px}
+.brief .eyebrow{margin-bottom:10px}
+}
+@media(max-width:430px){h1{font-size:clamp(32px,9.8vw,42px)}
+.lane{padding-left:0}
+.lane svg{position:static;margin-bottom:13px}
+.mast .eyebrow{font-size:11px}
+}
+main{font:16px/1.55 "DM Sans",Arial,sans-serif;color:var(--navy)}
+.mast h1{color:white}
+main h2,main h3{color:var(--navy)}
+#follow-research .go{background:var(--navy);color:white}
+#follow-research .go:hover{background:#304d7b}
+.lane h3 a:hover,.brief h3 a:hover{color:var(--link)}
+.mast .go:hover{color:var(--deep)}
+@media(min-width:971px) and (max-width:1240px){.compass{right:-9%;width:43%}
+}
+@media(max-width:735px){.mast br{display:none}
+.mast em{display:block}
+}
+.footer-bottom .button--secondary{color:white;border-color:#aabbd3}
+.footer-bottom .button--secondary:hover{color:var(--navy);background:white}
+section[aria-label="Analytics preferences"] p{margin:0 0 12px}
