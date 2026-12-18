@@ -78,4 +78,4 @@ main h2,main h3{color:var(--navy)}
 }
 .footer-bottom .button--secondary{color:white;border-color:#aabbd3}
 .footer-bottom .button--secondary:hover{color:var(--navy);background:white}
-section[aria-label="Analytics preferences"] p{margin:0 0 12px}
+

@@ -154,7 +154,7 @@
   }
   var panel = document.createElement('section');
   panel.setAttribute('aria-label','Analytics preferences');
-  panel.style.cssText='padding:1rem;border:1px solid #c5a55a;background:#fff;color:#1b2a4a;max-width:48rem;margin:1rem auto;';
+  panel.className='consent-panel';
   var message = document.createElement('p');
   message.textContent='Optional analytics helps NCI understand how its research is used. You can decline and still access everything.';
   panel.appendChild(message);
