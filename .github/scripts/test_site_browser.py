@@ -164,10 +164,10 @@ def main(browser):
         search = page.locator("#study-filter")
         rows = page.locator("#study-list tr")
         total = rows.count()
-        assert total >= 24
+        assert total >= 21
         scope = page.locator("#study-scope")
         scope.select_option("archive")
-        expect(page.locator("#study-list tr:visible")).to_have_count(14)
+        expect(page.locator("#study-list tr:visible")).to_have_count(11)
         search.fill("trainer gap")
         expect(page.locator("#study-list tr:visible")).to_have_count(1)
         expect(page.locator("#study-list tr:visible a")).to_have_attribute("href", "/athletic-trainer-gap-2026-05.pdf")
@@ -175,11 +175,11 @@ def main(browser):
         expect(search).to_be_focused()
         expect(scope).to_have_value("all")
         page.select_option("#study-year", "2026")
-        page.select_option("#study-author", "bark")
-        expect(page.locator("#study-list tr:visible")).to_have_count(2)
+        page.select_option("#study-author", "other")
+        expect(page.locator("#study-list tr:visible")).to_have_count(6)
         page.select_option("#study-topic", "Health")
         expect(page.locator("#study-list tr:visible")).to_have_count(1)
-        expect(page.locator("#study-list tr:visible")).to_contain_text("PlayStrong")
+        expect(page.locator("#study-list tr:visible")).to_contain_text("Athletic Trainer Gap")
         scope.select_option("current")
         expect(page.locator("#study-count")).to_contain_text("No matches")
         page.locator("#study-clear").click()
@@ -195,9 +195,9 @@ def main(browser):
         expect(page.locator(".record-credit a[href$='#scholarly-citation']")).to_have_count(7)
         if width in (390,1280):
             open_page(page,"/directory.html")
-            page.locator("#julie-bark .profile-work a[href$='#author-bark']").click()
-            expect(page.locator("#study-author")).to_have_value("bark")
-            expect(page.locator("#study-list tr:visible")).to_have_count(2)
+            page.locator("#donavan-norman .profile-work a[href$='#author-norman']").click()
+            expect(page.locator("#study-author")).to_have_value("norman")
+            expect(page.locator("#study-list tr:visible")).to_have_count(7)
             for path in ("/", "/policy-watch.html"):
                 open_page(page, path)
                 expect(page.locator('a[href^="mailto:info@nciresearch.org?subject=Subscribe%20to"]')).to_have_count(1)
@@ -226,7 +226,7 @@ def main(browser):
         in_viewport(link,320)
     page.goto(ORIGIN+"/briefs.html",wait_until="load")
     expect(page.locator("#study-filter")).to_be_hidden()
-    assert page.locator("#study-list tr:visible").count() >= 24
+    assert page.locator("#study-list tr:visible").count() >= 21
     assert not missing,missing
     context.close()
     check_copy(browser)
