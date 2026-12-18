@@ -1,0 +1,8 @@
+# GitHub Pages (Jekyll) build settings.
+# Files listed here stay in the repository, byte-identical, so the edition-integrity
+# record of preserved assets still holds, but they are not published on nciresearch.org.
+# Withdrawn from the public site December 18, 2026 at the founder's direction.
+exclude:
+  - playstrong-research-brief-2026-03.pdf
+  - sports-literacy-mental-health-survey-2026-04.pdf
+  - nil-pba-financial-literacy-2026-03.pdf
