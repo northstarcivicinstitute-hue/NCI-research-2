@@ -2,7 +2,7 @@
   --nci-navy-950: #101b30;
   --nci-navy-900: #1b2a4a;
   --nci-navy-800: #2a3b5b;
-  --nci-gold-500: #c9af6c;
+  --nci-gold-500: #c5a55a;
   --nci-gold-400: #dcc983;
   --nci-gold-text: #80631e;
   --nci-ink: #1a2638;
@@ -937,9 +937,9 @@ abbr[title] { text-decoration: underline dotted; text-underline-offset: 3px; cur
 :root {
   --nci-navy-975: #08162a;
   --nci-navy-950: #0d1d36;
-  --nci-navy-900: #172b4f;
+  --nci-navy-900: #1b2a4a; /* NCI brand navy */
   --nci-navy-800: #274066;
-  --nci-gold-500: #c9a85f;
+  --nci-gold-500: #c5a55a; /* NCI brand gold */
   --nci-gold-400: #e0c77f;
   --nci-gold-300: #ead9a6;
   --nci-gold-text: #725714;
