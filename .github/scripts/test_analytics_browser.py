@@ -21,7 +21,7 @@ CURRENT_EDITIONS = (
     ("/youth-sports-gambling-exposure-michigan-2026-12-16", "/youth-sports-gambling-exposure-michigan.html"),
     ("/beyond-the-alert-gunshot-detection-2026-12-13", "/beyond-the-alert-gunshot-detection.html"),
     ("/miui-transition-first-month-2026-12-09", "/miui-transition-first-month.html"),
-    ("/brief-prediction-markets-risk-ownership-2026-12-13", "/brief-prediction-markets-risk-ownership.html"),
+    ("/brief-prediction-markets-risk-ownership-2026-12-19", "/brief-prediction-markets-risk-ownership.html"),
 )
 
 def run(browser, mobile=False):
