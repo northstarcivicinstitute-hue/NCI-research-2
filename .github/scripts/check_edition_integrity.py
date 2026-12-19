@@ -91,6 +91,21 @@ def archives(reg):
     return result
 
 
+def withdrawn_assets(reg):
+    # Withdrawn editions leave the public repository but keep their exact
+    # identity here, so the byte-identical private copy can be verified later.
+    result = {}
+    for asset in reg.get('withdrawn_assets', []):
+        path = asset['path']
+        if not FILE.fullmatch(path) or path in result:
+            raise ValueError('invalid or duplicated withdrawn asset')
+        for key in ('git_blob_sha1', 'bytes', 'sha256', 'withdrawn', 'private_copy'):
+            if not asset.get(key):
+                raise ValueError('withdrawn asset record incomplete: ' + key)
+        result[path] = asset
+    return result
+
+
 class Node:
     def __init__(self, tag, attrs=()):
         self.tag = tag
@@ -426,8 +441,25 @@ def check_edition_integrity(root, report_failure, *, initial_commit=BASE_COMMIT,
             prior.append(read_registry(committed(root, previous_commit, REGISTER)))
         now = by_id(current)
         preserved = archives(current)
+        withdrawn = withdrawn_assets(current)
+        listed = set().union(*(set(r.get('existing_downloads', [])) for r in current['publications']))
+        for path in withdrawn:
+            if path in preserved:
+                fail(path, 'asset listed as both preserved and withdrawn')
+            if path in listed:
+                fail(path, 'withdrawn asset is still a registered download')
+            if (root / path).exists():
+                fail(path, 'withdrawn asset is still in the repository')
         for old_registry in prior:
+            for path, asset in withdrawn_assets(old_registry).items():
+                if withdrawn.get(path) != asset:
+                    fail(path, 'previous withdrawn asset record removed or changed')
             for path, asset in archives(old_registry).items():
+                if path in withdrawn:
+                    if (withdrawn[path].get('git_blob_sha1') != asset['git_blob_sha1']
+                            or withdrawn[path].get('bytes') != asset['bytes']):
+                        fail(path, 'withdrawn asset does not match its preserved record')
+                    continue
                 if preserved.get(path) != asset:
                     fail(path, 'previous preserved asset record removed or changed')
                 else:
