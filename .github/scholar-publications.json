@@ -420,21 +420,6 @@
       "bytes": 156120
     },
     {
-      "path": "nil-pba-financial-literacy-2026-03.pdf",
-      "git_blob_sha1": "062371b505f5a4a54d64637548ba68c2f77e8971",
-      "bytes": 95563
-    },
-    {
-      "path": "playstrong-research-brief-2026-03.pdf",
-      "git_blob_sha1": "6081cdc479154aa41efcfba8be8aee37a4142a6d",
-      "bytes": 147345
-    },
-    {
-      "path": "sports-literacy-mental-health-survey-2026-04.pdf",
-      "git_blob_sha1": "995fe44622dbf123677369327702cb68fecd6172",
-      "bytes": 98584
-    },
-    {
       "path": "surveillance-technologies-municipal-governance-2026-04.pdf",
       "git_blob_sha1": "a6f62affc2c578eb0f2bac25143dabef206cde2b",
       "bytes": 131097
@@ -554,42 +539,6 @@
       "source": "https://nciresearch.org/nil-access-equity-michigan-2026-05.pdf"
     },
     {
-      "path": "nil-pba-financial-literacy-2026-03.pdf",
-      "cover_title": "NIL/PBA Financial Literacy for Student-Athletes",
-      "cover_date": "2026-03",
-      "cover_report_number": null,
-      "cover_credited_authors": [
-        "Donavan Norman",
-        "Julie Bark"
-      ],
-      "status": "retain original in the repository; withdrawn from the public site December 18, 2026 at the founder's direction (excluded in _config.yml)",
-      "review_note": "Both credited authors must be preserved. Review rights, references and edition status before promoting.",
-      "source": "https://nciresearch.org/nil-pba-financial-literacy-2026-03.pdf"
-    },
-    {
-      "path": "playstrong-research-brief-2026-03.pdf",
-      "cover_title": "PlayStrong: Sport-Integrated Behavioral Health Referral Infrastructure for Underserved Youth in Michigan",
-      "cover_date": "2026-03",
-      "cover_report_number": null,
-      "cover_credited_authors": [
-        "Donavan Norman",
-        "Julie Bark"
-      ],
-      "status": "retain original in the repository; withdrawn from the public site December 18, 2026 at the founder's direction (excluded in _config.yml)",
-      "review_note": "Historic implementation and revenue-path claims and manuscript status require separate review; no LSG or consulting benefits assumed.",
-      "source": "https://nciresearch.org/playstrong-research-brief-2026-03.pdf"
-    },
-    {
-      "path": "sports-literacy-mental-health-survey-2026-04.pdf",
-      "cover_title": "Linking Sports, Literacy & Mental Health",
-      "cover_date": "2026-04",
-      "cover_report_number": null,
-      "cover_credited_authors": [],
-      "status": "retain original in the repository; withdrawn from the public site December 18, 2026 at the founder's direction (excluded in _config.yml)",
-      "review_note": "Concept brief, not verified original study. Author and reference eligibility not established.",
-      "source": "https://nciresearch.org/sports-literacy-mental-health-survey-2026-04.pdf"
-    },
-    {
       "path": "surveillance-technologies-municipal-governance-2026-04.pdf",
       "cover_title": "Emerging Surveillance Technologies and Municipal Governance in Michigan",
       "cover_date": "2026-05",
@@ -600,5 +549,31 @@
       "source": "https://nciresearch.org/surveillance-technologies-municipal-governance-2026-04.pdf"
     }
   ],
-  "other_hold": "Six legacy HTML archive pages remain unchanged. General informational pages and the firearms implementation article are not promoted without a separate scholarly-content review."
+  "other_hold": "Six legacy HTML archive pages remain unchanged. General informational pages and the firearms implementation article are not promoted without a separate scholarly-content review.",
+  "withdrawn_assets": [
+    {
+      "path": "nil-pba-financial-literacy-2026-03.pdf",
+      "git_blob_sha1": "062371b505f5a4a54d64637548ba68c2f77e8971",
+      "bytes": 95563,
+      "sha256": "9174faae9b9250a81f3b1e7e918b1d61ac28358fbe363c00423c623137c5c9e6",
+      "withdrawn": "2026-12-18",
+      "private_copy": "NCI private edition archive (byte-identical original)"
+    },
+    {
+      "path": "playstrong-research-brief-2026-03.pdf",
+      "git_blob_sha1": "6081cdc479154aa41efcfba8be8aee37a4142a6d",
+      "bytes": 147345,
+      "sha256": "37c3ec5b57d68c52f85950cfad358ac6b83066e5b3adfead73bf847c7585a546",
+      "withdrawn": "2026-12-18",
+      "private_copy": "NCI private edition archive (byte-identical original)"
+    },
+    {
+      "path": "sports-literacy-mental-health-survey-2026-04.pdf",
+      "git_blob_sha1": "995fe44622dbf123677369327702cb68fecd6172",
+      "bytes": 98584,
+      "sha256": "be05ae5714ab3f40dc90ee88fb32a76247b5d114e8493606905352e569eb5fe5",
+      "withdrawn": "2026-12-18",
+      "private_copy": "NCI private edition archive (byte-identical original)"
+    }
+  ]
 }
