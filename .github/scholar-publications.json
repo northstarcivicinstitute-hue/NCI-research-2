@@ -106,14 +106,14 @@
       "report_number": null,
       "status": "scholarly candidate; indexing and peer review not established",
       "equivalent_pdf": {
-        "url": "https://nciresearch.org/brief-prediction-markets-risk-ownership-2026-12-19.pdf",
+        "url": "https://nciresearch.org/brief-prediction-markets-risk-ownership-2026-12-19-corrected.pdf",
         "verified_fulltext": true,
         "title": "Who Owns the Risk? Sports Event Contracts in Michigan",
         "authors": [
           "Donavan Norman"
         ],
         "research_revision": "2026-12-19",
-        "sha256": "01ca4c5caed2a22320f62781dc7deb778d7158383350e8d27351610f7bbd31e2"
+        "sha256": "aa08eab1f57a5d6cc8f30b606196c0e51b68bbb3a26992ab979670d5338d8329"
       },
       "existing_downloads": [
         "brief-prediction-markets-risk-ownership-2026-12-10.pdf",
@@ -121,17 +121,18 @@
         "brief-prediction-markets-risk-ownership-2026-12-13.pdf",
         "brief-prediction-markets-risk-ownership-2026-12-13.docx",
         "brief-prediction-markets-risk-ownership-2026-12-19.pdf",
-        "brief-prediction-markets-risk-ownership-2026-12-19.docx"
+        "brief-prediction-markets-risk-ownership-2026-12-19.docx",
+        "brief-prediction-markets-risk-ownership-2026-12-19-corrected.pdf",
+        "brief-prediction-markets-risk-ownership-2026-12-19-corrected.docx"
       ],
       "download_edition": "2026-12-19",
-      "edition_status": "December 19, 2026 edition. The December 13 and December 10 PDF and Word files remain available under their original names. Release requires separate owner approval.",
+      "edition_status": "December 19, 2026 edition with two wording corrections made December 19. The uncorrected December 19 files and the December 13 and December 10 PDF and Word files remain available under their original names. Release requires separate owner approval.",
       "draft_pilot_identifier": "NCI-RR-2026-002",
       "equivalent_docx": {
-        "path": "brief-prediction-markets-risk-ownership-2026-12-19.docx",
-        "sha256": "bfa3719c5b2cf7eb285533a4f105c40f7bd98bf36c406a27814c9009327180e7",
+        "path": "brief-prediction-markets-risk-ownership-2026-12-19-corrected.docx",
+        "sha256": "4e09836be3d07eb437b3605426c425c373d1a4a4f28316ae88793e0c95d08dd2",
         "research_revision": "2026-12-19"
-      },
-      "edition_source_commit": "e79ae48bdffbab95bbfcd9a02469a9b5a6f09dbf"
+      }
     },
     {
       "work_id": "nci:surveillance-pricing-michigan",
@@ -458,6 +459,16 @@
       "path": "brief-prediction-markets-risk-ownership-2026-12-13.docx",
       "git_blob_sha1": "ce5b5024a9d60214f4e5c241916b142c2b0bb350",
       "bytes": 286914
+    },
+    {
+      "path": "brief-prediction-markets-risk-ownership-2026-12-19.pdf",
+      "git_blob_sha1": "5b868811934803a1f766dfc97731d7708443d8be",
+      "bytes": 613876
+    },
+    {
+      "path": "brief-prediction-markets-risk-ownership-2026-12-19.docx",
+      "git_blob_sha1": "5b3b1ac2c9e532a9db47410d5c1dc908397ed651",
+      "bytes": 290214
     },
     {
       "path": "buy-outcomes-not-technology-2026-11-17.pdf",
