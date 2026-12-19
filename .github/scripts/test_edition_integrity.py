@@ -244,6 +244,48 @@ class Fixture(unittest.TestCase):
         self.reg['preserved_assets'] = []; self.save()
         self.reject('previous preserved asset record removed')
 
+    def withdraw_fixture(self):
+        self.write('legacy.pdf', b'%PDF-1.4\nlegacy\n')
+        self.reg['preserved_assets'].append(self.archive('legacy.pdf')); self.save()
+        base = self.commit('legacy preserved')
+        record = dict(self.archive('legacy.pdf'), sha256=sha(self.read('legacy.pdf')),
+                      withdrawn='2026-12-18', private_copy='NCI private edition archive')
+        self.reg['preserved_assets'] = [a for a in self.reg['preserved_assets'] if a['path'] != 'legacy.pdf']
+        return base, record
+
+    def test_24a_withdrawn_asset_removed_with_matching_record_passes(self):
+        base, record = self.withdraw_fixture()
+        (self.root / 'legacy.pdf').unlink()
+        self.reg['withdrawn_assets'] = [record]; self.save()
+        self.assertEqual(self.problems(previous=base), '')
+
+    def test_24b_withdrawn_asset_still_present_fails(self):
+        base, record = self.withdraw_fixture()
+        self.reg['withdrawn_assets'] = [record]; self.save()
+        self.reject('withdrawn asset is still in the repository', previous=base)
+
+    def test_24c_withdrawn_asset_hash_mismatch_fails(self):
+        base, record = self.withdraw_fixture()
+        (self.root / 'legacy.pdf').unlink()
+        record['git_blob_sha1'] = '0' * 40
+        self.reg['withdrawn_assets'] = [record]; self.save()
+        self.reject('withdrawn asset does not match its preserved record', previous=base)
+
+    def test_24d_registered_download_cannot_be_withdrawn(self):
+        record = dict(self.archive('archive.pdf'), sha256=sha(self.read('archive.pdf')),
+                      withdrawn='2026-12-18', private_copy='NCI private edition archive')
+        (self.root / 'archive.pdf').unlink()
+        self.reg['preserved_assets'] = []; self.reg['withdrawn_assets'] = [record]; self.save()
+        self.reject('withdrawn asset is still a registered download')
+
+    def test_24e_withdrawn_record_cannot_be_dropped_later(self):
+        base, record = self.withdraw_fixture()
+        (self.root / 'legacy.pdf').unlink()
+        self.reg['withdrawn_assets'] = [record]; self.save()
+        later = self.commit('withdrawn')
+        self.reg['withdrawn_assets'] = []; self.save()
+        self.reject('previous withdrawn asset record removed or changed', previous=later)
+
     def test_25_registration_removed_fails(self):
         self.reg['publications'] = []; self.save()
         self.reject('previous registered work removed')
