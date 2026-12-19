@@ -132,7 +132,8 @@
         "path": "brief-prediction-markets-risk-ownership-2026-12-19-corrected.docx",
         "sha256": "4e09836be3d07eb437b3605426c425c373d1a4a4f28316ae88793e0c95d08dd2",
         "research_revision": "2026-12-19"
-      }
+      },
+      "edition_source_commit": "210478d84f2b26daeb9aa7d8627ded47626a4447"
     },
     {
       "work_id": "nci:surveillance-pricing-michigan",
