@@ -15,18 +15,18 @@
       "institution": "Northstar Civic Institute",
       "citation_publication_date": "2026/9/17",
       "original_publication": "2026-09-17",
-      "research_revision": "2026-12-16",
+      "research_revision": "2026-12-20",
       "report_number": null,
       "status": "scholarly candidate; indexing and peer review not established",
       "equivalent_pdf": {
-        "url": "https://nciresearch.org/federal-college-sports-michigan-s4668-2026-12-16.pdf",
+        "url": "https://nciresearch.org/federal-college-sports-michigan-s4668-2026-12-20.pdf",
         "verified_fulltext": true,
         "title": "A Federal College Sports Framework Moves to the House",
         "authors": [
           "Donavan Norman"
         ],
-        "research_revision": "2026-12-16",
-        "sha256": "b1b8305e6f2628431bf5b0551547d4dcfd22985aeaf94c30e4604caf844cc4e4"
+        "research_revision": "2026-12-20",
+        "sha256": "02eb1c0ca77fe1b5fab8d11f7984de8409bb8a77031032aa26b0e7158f1df011"
       },
       "existing_downloads": [
         "NCI_Federal_College_Sports_Framework_2026-09-30.docx",
@@ -36,17 +36,19 @@
         "federal-college-sports-michigan-s4668-2026-12-10.pdf",
         "federal-college-sports-michigan-s4668-2026-12-10.docx",
         "federal-college-sports-michigan-s4668-2026-12-16.pdf",
-        "federal-college-sports-michigan-s4668-2026-12-16.docx"
+        "federal-college-sports-michigan-s4668-2026-12-16.docx",
+        "federal-college-sports-michigan-s4668-2026-12-20.pdf",
+        "federal-college-sports-michigan-s4668-2026-12-20.docx"
       ],
-      "download_edition": "2026-12-16",
-      "edition_status": "December 16, 2026 edition. The prior PDF and Word files remain available under their original names. Release requires separate owner approval.",
+      "download_edition": "2026-12-20",
+      "edition_status": "December 20, 2026 edition with the Senate's December 20 passage. The December 16 and earlier PDF and Word files remain available under their original names. Release requires separate owner approval.",
       "draft_pilot_identifier": "NCI-RR-2026-003",
       "equivalent_docx": {
-        "path": "federal-college-sports-michigan-s4668-2026-12-16.docx",
-        "sha256": "8f07ad0f22814a2f2d5836de1406c81f5c9edd46c670ce4cbd7f7c815d1e397a",
-        "research_revision": "2026-12-16"
+        "path": "federal-college-sports-michigan-s4668-2026-12-20.docx",
+        "sha256": "ce4dcd10f3ef2727a7bb4b091155455706f997e9aef1e67fce2072714bdbb62e",
+        "research_revision": "2026-12-20"
       },
-      "edition_source_commit": "f1f6db7e2e465be751b82396f347e95773e660e3"
+      "edition_source_commit": "5a5a9d41b2e45397fabc7c54f479d88fea814ee8"
     },
     {
       "work_id": "nci:youth-sports-gambling-exposure-michigan",
@@ -102,18 +104,18 @@
       "institution": "Northstar Civic Institute",
       "citation_publication_date": "2026/10/21",
       "original_publication": "2026-10-21",
-      "research_revision": "2026-12-19",
+      "research_revision": "2026-12-20",
       "report_number": null,
       "status": "scholarly candidate; indexing and peer review not established",
       "equivalent_pdf": {
-        "url": "https://nciresearch.org/brief-prediction-markets-risk-ownership-2026-12-19-corrected.pdf",
+        "url": "https://nciresearch.org/brief-prediction-markets-risk-ownership-2026-12-20.pdf",
         "verified_fulltext": true,
         "title": "Who Owns the Risk? Sports Event Contracts in Michigan",
         "authors": [
           "Donavan Norman"
         ],
-        "research_revision": "2026-12-19",
-        "sha256": "aa08eab1f57a5d6cc8f30b606196c0e51b68bbb3a26992ab979670d5338d8329"
+        "research_revision": "2026-12-20",
+        "sha256": "cef8776c20d4df4aac079be450b00eefaac72446fbbff77e98a6fd85859cbbba"
       },
       "existing_downloads": [
         "brief-prediction-markets-risk-ownership-2026-12-10.pdf",
@@ -123,17 +125,19 @@
         "brief-prediction-markets-risk-ownership-2026-12-19.pdf",
         "brief-prediction-markets-risk-ownership-2026-12-19.docx",
         "brief-prediction-markets-risk-ownership-2026-12-19-corrected.pdf",
-        "brief-prediction-markets-risk-ownership-2026-12-19-corrected.docx"
+        "brief-prediction-markets-risk-ownership-2026-12-19-corrected.docx",
+        "brief-prediction-markets-risk-ownership-2026-12-20.pdf",
+        "brief-prediction-markets-risk-ownership-2026-12-20.docx"
       ],
-      "download_edition": "2026-12-19",
-      "edition_status": "December 19, 2026 edition with two wording corrections made December 19. The uncorrected December 19 files and the December 13 and December 10 PDF and Word files remain available under their original names. Release requires separate owner approval.",
+      "download_edition": "2026-12-20",
+      "edition_status": "December 20, 2026 edition with the December 15 contempt settlement, the 24-state suit and later Supreme Court filings. The corrected and uncorrected December 19 files and the December 13 and December 10 PDF and Word files remain available under their original names. Release requires separate owner approval.",
       "draft_pilot_identifier": "NCI-RR-2026-002",
       "equivalent_docx": {
-        "path": "brief-prediction-markets-risk-ownership-2026-12-19-corrected.docx",
-        "sha256": "4e09836be3d07eb437b3605426c425c373d1a4a4f28316ae88793e0c95d08dd2",
-        "research_revision": "2026-12-19"
+        "path": "brief-prediction-markets-risk-ownership-2026-12-20.docx",
+        "sha256": "64d944c86aa8fd0ddbb58c799665ce774d4610a00e95ca04656f6366e2f163d5",
+        "research_revision": "2026-12-20"
       },
-      "edition_source_commit": "210478d84f2b26daeb9aa7d8627ded47626a4447"
+      "edition_source_commit": "5a5a9d41b2e45397fabc7c54f479d88fea814ee8"
     },
     {
       "work_id": "nci:surveillance-pricing-michigan",
@@ -186,18 +190,18 @@
       "institution": "Northstar Civic Institute",
       "citation_publication_date": "2026",
       "original_publication": "2026-09",
-      "research_revision": "2026-12-16",
+      "research_revision": "2026-12-20",
       "report_number": "Surveillance Governance Series, Brief 03",
       "status": "scholarly candidate; indexing and peer review not established",
       "equivalent_pdf": {
-        "url": "https://nciresearch.org/buy-outcomes-not-technology-2026-12-16.pdf",
+        "url": "https://nciresearch.org/buy-outcomes-not-technology-2026-12-20.pdf",
         "verified_fulltext": true,
         "title": "Buy Outcomes, Not Technology",
         "authors": [
           "Donavan Norman"
         ],
-        "research_revision": "2026-12-16",
-        "sha256": "81af39fe24e484d35ee5f975d7f1ed484a7953c0b601e1d93b07038f75a36ee3"
+        "research_revision": "2026-12-20",
+        "sha256": "cf793f0e1f152fc147ae1e491cc2be4c45ffd075f50a8ea938862a0d27f8711c"
       },
       "existing_downloads": [
         "NCI_Buy_Outcomes_Not_Technology.docx",
@@ -209,16 +213,18 @@
         "buy-outcomes-not-technology-2026-12-13.pdf",
         "buy-outcomes-not-technology-2026-12-13.docx",
         "buy-outcomes-not-technology-2026-12-16.pdf",
-        "buy-outcomes-not-technology-2026-12-16.docx"
+        "buy-outcomes-not-technology-2026-12-16.docx",
+        "buy-outcomes-not-technology-2026-12-20.pdf",
+        "buy-outcomes-not-technology-2026-12-20.docx"
       ],
-      "download_edition": "2026-12-16",
-      "edition_status": "December 16, 2026 edition. The prior PDF and Word files remain available under their original names. Release requires separate owner approval.",
+      "download_edition": "2026-12-20",
+      "edition_status": "December 20, 2026 edition noting the end of the Legislature's lame-duck session. The December 16 and earlier PDF and Word files remain available under their original names. Release requires separate owner approval.",
       "equivalent_docx": {
-        "path": "buy-outcomes-not-technology-2026-12-16.docx",
-        "sha256": "952a5c932a987a2176d511497576b24d6e0cf6a3d565b0e3501bf904e75a675c",
-        "research_revision": "2026-12-16"
+        "path": "buy-outcomes-not-technology-2026-12-20.docx",
+        "sha256": "8dea8e4b236d699c7cbcc0d90be42310a872f8bcd9598c05b57dfa6255b4293f",
+        "research_revision": "2026-12-20"
       },
-      "edition_source_commit": "f1f6db7e2e465be751b82396f347e95773e660e3"
+      "edition_source_commit": "5a5a9d41b2e45397fabc7c54f479d88fea814ee8"
     },
     {
       "work_id": "nci:beyond-the-alert-gunshot-detection",
@@ -505,6 +511,36 @@
       "path": "buy-outcomes-not-technology-2026-12-13.docx",
       "git_blob_sha1": "3ae073e408505c4747e2a0e1559e01754a87acd7",
       "bytes": 54272
+    },
+    {
+      "path": "federal-college-sports-michigan-s4668-2026-12-16.pdf",
+      "git_blob_sha1": "5d37b9c44264026a90804560aa3049971a2ee873",
+      "bytes": 291881
+    },
+    {
+      "path": "federal-college-sports-michigan-s4668-2026-12-16.docx",
+      "git_blob_sha1": "547f8b90800b1e37d71e4a5ec105eb4c71b0b98e",
+      "bytes": 52785
+    },
+    {
+      "path": "brief-prediction-markets-risk-ownership-2026-12-19-corrected.pdf",
+      "git_blob_sha1": "1611f7dbeb0ed97e3e30de86f46c0c8ece387b1b",
+      "bytes": 614267
+    },
+    {
+      "path": "brief-prediction-markets-risk-ownership-2026-12-19-corrected.docx",
+      "git_blob_sha1": "acc9b6ef94c3349c84333dada3fea361c512e0f5",
+      "bytes": 290395
+    },
+    {
+      "path": "buy-outcomes-not-technology-2026-12-16.pdf",
+      "git_blob_sha1": "7103a0ddc78c1e636939bf91640da60194e75cf3",
+      "bytes": 312636
+    },
+    {
+      "path": "buy-outcomes-not-technology-2026-12-16.docx",
+      "git_blob_sha1": "442eed7a388ded9a0c8f11b6ada0d3dade1231cc",
+      "bytes": 54296
     }
   ],
   "held_archives": [
