@@ -131,8 +131,8 @@ test('settings choice returns focus to the opening button without reload',()=>{
   assert.equal(a.focused(),opener);assert.equal(a.reloads(),0);
 });
 
-const policyPDF='/buy-outcomes-not-technology-2026-12-16.pdf';
-const policyWord='/buy-outcomes-not-technology-2026-12-16.docx';
+const policyPDF='/buy-outcomes-not-technology-2026-12-20.pdf';
+const policyWord='/buy-outcomes-not-technology-2026-12-20.docx';
 const otherPDF='/beyond-the-alert-gunshot-detection-2026-12-13.pdf';
 test('research document access requires opt-in',()=>{
   const a=setup({path:'/briefs.html',research:false});
@@ -149,7 +149,7 @@ test('key documents count once per study and send no file details',()=>{
 });
 test('current college sports PDF and Word count once per study, not per format',()=>{
   const a=setup({path:'/briefs.html',choice:'allow',research:false});
-  a.click('/federal-college-sports-michigan-s4668-2026-12-16.pdf','PDF');a.click('/federal-college-sports-michigan-s4668-2026-12-16.docx','Word');
+  a.click('/federal-college-sports-michigan-s4668-2026-12-20.pdf','PDF');a.click('/federal-college-sports-michigan-s4668-2026-12-20.docx','Word');
   a.click('/NCI_Federal_College_Sports_Framework_2026-09-30.pdf','Historical PDF');
   a.click('/NCI_Federal_College_Sports_Framework_2026-12-10_Rev2.pdf','Institutional PDF');
   assert.deepEqual(a.events().map(x=>x[1]),['page_view','research_document_click']);
@@ -175,7 +175,7 @@ test('expired and withdrawn consent block research document access',()=>{
 
 const currentEditions = [
   [
-    "/buy-outcomes-not-technology-2026-12-16",
+    "/buy-outcomes-not-technology-2026-12-20",
     "/buy-outcomes-not-technology.html"
   ],
   [
@@ -183,7 +183,7 @@ const currentEditions = [
     "/surveillance-pricing-michigan.html"
   ],
   [
-    "/federal-college-sports-michigan-s4668-2026-12-16",
+    "/federal-college-sports-michigan-s4668-2026-12-20",
     "/federal-college-sports-michigan-s4668.html"
   ],
   [
@@ -199,7 +199,7 @@ const currentEditions = [
     "/miui-transition-first-month.html"
   ],
   [
-    "/brief-prediction-markets-risk-ownership-2026-12-19-corrected",
+    "/brief-prediction-markets-risk-ownership-2026-12-20",
     "/brief-prediction-markets-risk-ownership.html"
   ]
 ];

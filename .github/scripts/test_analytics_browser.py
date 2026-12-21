@@ -12,16 +12,16 @@ ROOT = Path(__file__).resolve().parents[2]
 ORIGIN = "https://nciresearch.org"
 KEY = "nci.analytics.v1"
 ID = "G-TNP9QNW082"
-STUDY = "/buy-outcomes-not-technology-2026-12-16"
-COLLEGE_STUDY = "/federal-college-sports-michigan-s4668-2026-12-16"
+STUDY = "/buy-outcomes-not-technology-2026-12-20"
+COLLEGE_STUDY = "/federal-college-sports-michigan-s4668-2026-12-20"
 CURRENT_EDITIONS = (
-    ("/buy-outcomes-not-technology-2026-12-16", "/buy-outcomes-not-technology.html"),
+    ("/buy-outcomes-not-technology-2026-12-20", "/buy-outcomes-not-technology.html"),
     ("/surveillance-pricing-michigan-2026-11-18", "/surveillance-pricing-michigan.html"),
-    ("/federal-college-sports-michigan-s4668-2026-12-16", "/federal-college-sports-michigan-s4668.html"),
+    ("/federal-college-sports-michigan-s4668-2026-12-20", "/federal-college-sports-michigan-s4668.html"),
     ("/youth-sports-gambling-exposure-michigan-2026-12-16", "/youth-sports-gambling-exposure-michigan.html"),
     ("/beyond-the-alert-gunshot-detection-2026-12-13", "/beyond-the-alert-gunshot-detection.html"),
     ("/miui-transition-first-month-2026-12-09", "/miui-transition-first-month.html"),
-    ("/brief-prediction-markets-risk-ownership-2026-12-19-corrected", "/brief-prediction-markets-risk-ownership.html"),
+    ("/brief-prediction-markets-risk-ownership-2026-12-20", "/brief-prediction-markets-risk-ownership.html"),
 )
 
 def run(browser, mobile=False):
