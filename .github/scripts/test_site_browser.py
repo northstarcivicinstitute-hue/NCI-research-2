@@ -144,11 +144,12 @@ def main(browser):
         expect(page.locator('a[href="/civic-governance-atlas.html"]')).to_have_count(2)
         expect(page.locator("#work .lane")).to_have_count(3)
         assert len(set(page.locator(".lane svg").evaluate_all("(els) => els.map(e => e.innerHTML)"))) == 3
-        for lane, children in [("community-equity-lab", ["buildready","growready"]),
-                               ("michigan-sports-opportunity", ["next-play","film-room"])]:
-            section = page.locator(f'.lane:has(h3 a[href="/{lane}.html"])')
-            for child in children:
-                expect(section.locator(f'a[href="/{child}.html"]')).to_be_visible()
+        for target in ("/civic-governance-atlas.html#surveillance",
+                       "/civic-governance-atlas.html#data-centers",
+                       "/youth-sports-gambling-exposure-michigan.html"):
+            expect(page.locator(f'#work .lane h3 a[href="{target}"]')).to_be_visible()
+        expect(page.locator('#work a[href="/initiatives.html"]')).to_be_visible()
+        expect(page.locator('#work .lane a[href="/next-play.html"]')).to_be_visible()
         expect(page.locator("#briefs .brief h3 a")).to_have_count(3)
         for article in page.locator("#briefs .brief h3 a").all():
             expect(article).to_be_visible()
@@ -158,6 +159,10 @@ def main(browser):
             assert page.evaluate("""name => [...document.fonts].some(f=>f.family.replace(/['"]/g,'')===name && f.status==='loaded')""",name),name
         expect(page.locator("#hero svg.compass")).to_be_visible()
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"),width
+        # Programs left the homepage; every one must stay reachable from All programs.
+        open_page(page,"/initiatives.html")
+        for child in ("buildready","growready","next-play","film-room"):
+            expect(page.locator(f'main a[href="/{child}.html"]').first).to_be_visible()
         open_page(page,"/briefs.html")
         check_nav(page, width)
         expect(page.locator("h1")).to_have_text("Research")
