@@ -106,7 +106,7 @@ def check_copy(browser):
     for path, date, author in (("/miui-transition-first-month.html","published December 9, 2026","Northstar Civic Institute"),
                                ("/buy-outcomes-not-technology.html","updated December 20, 2026","Donavan Norman"),
                                ("/youth-sports-gambling-exposure-michigan.html","updated December 16, 2026","Donavan Norman"),
-                               ("/federal-college-sports-michigan-s4668.html","updated December 20, 2026","Donavan Norman")):
+                               ("/federal-college-sports-michigan-s4668.html","updated December 22, 2026","Donavan Norman")):
         open_page(page,path+"?tracking=synthetic#test")
         button = page.get_by_role("button",name="Cite this brief")
         button.focus()

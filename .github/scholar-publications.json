@@ -8,25 +8,25 @@
       "work_id": "nci:federal-college-sports-michigan-s4668",
       "path": "federal-college-sports-michigan-s4668.html",
       "canonical": "https://nciresearch.org/federal-college-sports-michigan-s4668.html",
-      "title": "A Federal College Sports Framework Moves to the House",
+      "title": "What S.4668 Means for Michigan College Sports",
       "authors": [
         "Donavan Norman"
       ],
       "institution": "Northstar Civic Institute",
       "citation_publication_date": "2026/9/17",
       "original_publication": "2026-09-17",
-      "research_revision": "2026-12-20",
+      "research_revision": "2026-12-22",
       "report_number": null,
       "status": "scholarly candidate; indexing and peer review not established",
       "equivalent_pdf": {
-        "url": "https://nciresearch.org/federal-college-sports-michigan-s4668-2026-12-20.pdf",
+        "url": "https://nciresearch.org/federal-college-sports-michigan-s4668-2026-12-22.pdf",
         "verified_fulltext": true,
-        "title": "A Federal College Sports Framework Moves to the House",
+        "title": "What S.4668 Means for Michigan College Sports",
         "authors": [
           "Donavan Norman"
         ],
-        "research_revision": "2026-12-20",
-        "sha256": "02eb1c0ca77fe1b5fab8d11f7984de8409bb8a77031032aa26b0e7158f1df011"
+        "research_revision": "2026-12-22",
+        "sha256": "7e723a064b8d0649f1ec4f7d9af7ef87bc50f46950b246a17aebfc0df029646c"
       },
       "existing_downloads": [
         "NCI_Federal_College_Sports_Framework_2026-09-30.docx",
@@ -38,15 +38,17 @@
         "federal-college-sports-michigan-s4668-2026-12-16.pdf",
         "federal-college-sports-michigan-s4668-2026-12-16.docx",
         "federal-college-sports-michigan-s4668-2026-12-20.pdf",
-        "federal-college-sports-michigan-s4668-2026-12-20.docx"
+        "federal-college-sports-michigan-s4668-2026-12-20.docx",
+        "federal-college-sports-michigan-s4668-2026-12-22.pdf",
+        "federal-college-sports-michigan-s4668-2026-12-22.docx"
       ],
-      "download_edition": "2026-12-20",
-      "edition_status": "December 20, 2026 edition with the Senate's December 20 passage. The December 16 and earlier PDF and Word files remain available under their original names. Release requires separate owner approval.",
+      "download_edition": "2026-12-22",
+      "edition_status": "December 22, 2026 edition: new title, full reading of the text Congress passed, Michigan data and ten figures. The December 20 and earlier PDF and Word files remain available under their original names. Release requires separate owner approval.",
       "draft_pilot_identifier": "NCI-RR-2026-003",
       "equivalent_docx": {
-        "path": "federal-college-sports-michigan-s4668-2026-12-20.docx",
-        "sha256": "ce4dcd10f3ef2727a7bb4b091155455706f997e9aef1e67fce2072714bdbb62e",
-        "research_revision": "2026-12-20"
+        "path": "federal-college-sports-michigan-s4668-2026-12-22.docx",
+        "sha256": "f5e18e18d31b56406388e2f5c4bbe462b0fa9e0ccf539998cfbed1419903ffff",
+        "research_revision": "2026-12-22"
       },
       "edition_source_commit": "5a5a9d41b2e45397fabc7c54f479d88fea814ee8"
     },
@@ -541,6 +543,16 @@
       "path": "buy-outcomes-not-technology-2026-12-16.docx",
       "git_blob_sha1": "442eed7a388ded9a0c8f11b6ada0d3dade1231cc",
       "bytes": 54296
+    },
+    {
+      "path": "federal-college-sports-michigan-s4668-2026-12-20.pdf",
+      "git_blob_sha1": "f4813a2255726c8f12d2b1f2fb0777b2649f2a4b",
+      "bytes": 223384
+    },
+    {
+      "path": "federal-college-sports-michigan-s4668-2026-12-20.docx",
+      "git_blob_sha1": "fc1c2e4860bf03d155cb92c72abb6e10821ca809",
+      "bytes": 53079
     }
   ],
   "held_archives": [
