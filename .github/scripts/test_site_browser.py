@@ -149,6 +149,7 @@ def main(browser):
                        "/youth-sports-gambling-exposure-michigan.html"):
             expect(page.locator(f'#work .lane h3 a[href="{target}"]')).to_be_visible()
         expect(page.locator('#work a[href="/initiatives.html"]')).to_be_visible()
+        expect(page.locator('#work .lane a[href="/next-play.html"]')).to_be_visible()
         expect(page.locator("#briefs .brief h3 a")).to_have_count(3)
         for article in page.locator("#briefs .brief h3 a").all():
             expect(article).to_be_visible()
