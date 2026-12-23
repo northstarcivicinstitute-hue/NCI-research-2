@@ -30,7 +30,7 @@ def context_for(browser, width=390, javascript=True):
             route.fulfill(status=404)
     context.route("**/*", intercept)
     if javascript:
-        context.add_init_script("localStorage.setItem('nci.analytics.v1', JSON.stringify({choice:'decline',until:Date.now()+86400000}))")
+        context.add_init_script("localStorage.setItem('nci.analytics.v2', JSON.stringify({choice:'decline',until:Date.now()+86400000}))")
     return context, missing
 
 def open_page(page, path):

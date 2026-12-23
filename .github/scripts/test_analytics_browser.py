@@ -10,7 +10,7 @@ from playwright.sync_api import sync_playwright, expect
 
 ROOT = Path(__file__).resolve().parents[2]
 ORIGIN = "https://nciresearch.org"
-KEY = "nci.analytics.v1"
+KEY = "nci.analytics.v2"
 ID = "G-TNP9QNW082"
 STUDY = "/buy-outcomes-not-technology-2026-12-20"
 COLLEGE_STUDY = "/federal-college-sports-michigan-s4668-2026-12-22-rev2"
@@ -126,7 +126,7 @@ def run(browser, mobile=False):
     other.wait_for_function("!!window.NCIAnalytics")
     context.add_cookies([{"name":"_ga", "value":"synthetic", "url":ORIGIN + "/"}])
     with page.expect_navigation(wait_until="domcontentloaded"):
-        other.evaluate("localStorage.setItem('nci.analytics.v1', JSON.stringify({choice:'decline', until:Date.now()+86400000}))")
+        other.evaluate("localStorage.setItem('nci.analytics.v2', JSON.stringify({choice:'decline', until:Date.now()+86400000}))")
     ready()
     assert events() == []
     assert page.evaluate("window['ga-disable-" + ID + "']") is True
@@ -140,7 +140,7 @@ def run(browser, mobile=False):
     allow.click()
     page.wait_for_function("window.dataLayer && window.dataLayer.some(x => x[0] === 'event')")
     with page.expect_navigation(wait_until="domcontentloaded"):
-        page.evaluate("localStorage.setItem('nci.analytics.v1', JSON.stringify({choice:'allow', until:Date.now()-1})); window.dispatchEvent(new Event('focus'))")
+        page.evaluate("localStorage.setItem('nci.analytics.v2', JSON.stringify({choice:'allow', until:Date.now()-1})); window.dispatchEvent(new Event('focus'))")
     ready()
     expect(allow).to_be_visible()
     assert events() == []
