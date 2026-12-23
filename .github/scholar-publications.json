@@ -19,14 +19,14 @@
       "report_number": null,
       "status": "scholarly candidate; indexing and peer review not established",
       "equivalent_pdf": {
-        "url": "https://nciresearch.org/federal-college-sports-michigan-s4668-2026-12-22.pdf",
+        "url": "https://nciresearch.org/federal-college-sports-michigan-s4668-2026-12-22-rev2.pdf",
         "verified_fulltext": true,
         "title": "What S.4668 Means for Michigan College Sports",
         "authors": [
           "Donavan Norman"
         ],
         "research_revision": "2026-12-22",
-        "sha256": "7e723a064b8d0649f1ec4f7d9af7ef87bc50f46950b246a17aebfc0df029646c"
+        "sha256": "60534a6de2625edac42b2ad3c40cb3171a72b934aeb78f88b65b6245ce1e40d9"
       },
       "existing_downloads": [
         "NCI_Federal_College_Sports_Framework_2026-09-30.docx",
@@ -40,17 +40,19 @@
         "federal-college-sports-michigan-s4668-2026-12-20.pdf",
         "federal-college-sports-michigan-s4668-2026-12-20.docx",
         "federal-college-sports-michigan-s4668-2026-12-22.pdf",
-        "federal-college-sports-michigan-s4668-2026-12-22.docx"
+        "federal-college-sports-michigan-s4668-2026-12-22.docx",
+        "federal-college-sports-michigan-s4668-2026-12-22-rev2.pdf",
+        "federal-college-sports-michigan-s4668-2026-12-22-rev2.docx"
       ],
       "download_edition": "2026-12-22",
-      "edition_status": "December 22, 2026 edition: new title, full reading of the text Congress passed, Michigan data and ten figures. The December 20 and earlier PDF and Word files remain available under their original names. Release requires separate owner approval.",
+      "edition_status": "December 22, 2026 edition, second revision: sources replaced with official, peer-reviewed or independent ones; three studies and reports added; injury-study figures corrected. The first December 22 version and earlier PDF and Word files remain available under their original names. Release requires separate owner approval.",
       "draft_pilot_identifier": "NCI-RR-2026-003",
       "equivalent_docx": {
-        "path": "federal-college-sports-michigan-s4668-2026-12-22.docx",
-        "sha256": "f5e18e18d31b56406388e2f5c4bbe462b0fa9e0ccf539998cfbed1419903ffff",
+        "path": "federal-college-sports-michigan-s4668-2026-12-22-rev2.docx",
+        "sha256": "f2944e9ed92632fcde51a6d0fb3d0b321ae5156f3f584a8ad09cc766c501b236",
         "research_revision": "2026-12-22"
       },
-      "edition_source_commit": "841bb9583ea46eb8c3bf2f758f5d6ccc79063bd7"
+      "edition_source_commit": "1a4464969f772dd12f97d8c32f3922e152f7584c"
     },
     {
       "work_id": "nci:youth-sports-gambling-exposure-michigan",
@@ -553,6 +555,16 @@
       "path": "federal-college-sports-michigan-s4668-2026-12-20.docx",
       "git_blob_sha1": "fc1c2e4860bf03d155cb92c72abb6e10821ca809",
       "bytes": 53079
+    },
+    {
+      "path": "federal-college-sports-michigan-s4668-2026-12-22.pdf",
+      "git_blob_sha1": "0ab12aa30d022484fb30729f0706bf1b8bb44ac2",
+      "bytes": 223096
+    },
+    {
+      "path": "federal-college-sports-michigan-s4668-2026-12-22.docx",
+      "git_blob_sha1": "a0565d8271f8e735ba65487d563e71b2dafd65a8",
+      "bytes": 130184
     }
   ],
   "held_archives": [
