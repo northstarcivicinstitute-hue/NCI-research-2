@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   if (window.NCIAnalytics) return;
-  var ID = 'G-TNP9QNW082', KEY = 'nci.analytics.v1', TTL = 180 * 86400000;
+  var ID = 'G-TNP9QNW082', KEY = 'nci.analytics.v2', TTL = 180 * 86400000;
   var enabled = false, started = false, choice = '', engaged = false, visibleMs = 0, since = null;
   var consentUntil = 0, persisted = false, returnFocus = null;
   // Current public editions from the publication register; no historical or private links.
@@ -10,17 +10,28 @@
   var keyDocuments = {
     '/buy-outcomes-not-technology-2026-12-20': '/buy-outcomes-not-technology.html',
     '/surveillance-pricing-michigan-2026-11-18': '/surveillance-pricing-michigan.html',
+    '/federal-college-sports-michigan-s4668-2026-12-22-rev2': '/federal-college-sports-michigan-s4668.html',
+    '/federal-college-sports-michigan-s4668-2026-12-22': '/federal-college-sports-michigan-s4668.html',
     '/federal-college-sports-michigan-s4668-2026-12-20': '/federal-college-sports-michigan-s4668.html',
     '/youth-sports-gambling-exposure-michigan-2026-12-16': '/youth-sports-gambling-exposure-michigan.html',
     '/beyond-the-alert-gunshot-detection-2026-12-13': '/beyond-the-alert-gunshot-detection.html',
     '/miui-transition-first-month-2026-12-09': '/miui-transition-first-month.html',
-    '/brief-prediction-markets-risk-ownership-2026-12-20': '/brief-prediction-markets-risk-ownership.html'
+    '/brief-prediction-markets-risk-ownership-2026-12-20-corrected': '/brief-prediction-markets-risk-ownership.html'
   }, clickedDocuments = Object.create(null);
   var page = location.pathname, canonical = document.querySelector('link[rel="canonical"]');
   var safePage = location.origin + page;
   if (canonical) {
     try { var url = new URL(canonical.href); if (url.origin === location.origin) safePage = url.origin + url.pathname; } catch (_) {}
   }
+  // After Allow only: keep Google's ad click ID on the landing page view, and drop every other part of the address.
+  var adPage = safePage;
+  try {
+    var clickId = ['gclid','gbraid','wbraid'].map(function (name) {
+      var value = new URLSearchParams(location.search).get(name);
+      return value && /^[A-Za-z0-9_-]{10,250}$/.test(value) ? name+'='+value : '';
+    }).filter(Boolean)[0];
+    if (clickId) adPage = safePage+'?'+clickId;
+  } catch (_) {}
   var safeReferrer = '';
   try { if (document.referrer) safeReferrer = new URL(document.referrer).origin; } catch (_) {}
   function readChoice() {
@@ -111,10 +122,10 @@
     window['ga-disable-'+ID] = false;
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); };
-    window.gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    window.gtag('consent','default',{analytics_storage:'granted',ad_storage:'granted',ad_user_data:'granted',ad_personalization:'denied'});
     window.gtag('js',new Date());
-    window.gtag('config',ID,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,cookie_expires:7776000,cookie_update:false,page_location:safePage,page_referrer:safeReferrer});
-    fire('page_view');
+    window.gtag('config',ID,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,cookie_expires:7776000,cookie_update:false,page_location:adPage,page_referrer:safeReferrer});
+    fire('page_view',{page_location:adPage});
     if (!enabled) return;
     var tag = document.createElement('script');
     tag.async = true;
@@ -210,7 +221,7 @@
   panel.setAttribute('aria-label','Analytics preferences');
   panel.className='consent-panel';
   var message = document.createElement('p');
-  message.textContent='Optional analytics helps NCI understand how its research is used. You can decline and still access everything.';
+  message.textContent='Optional analytics shows NCI how its research is used and whether its search ads lead people to it. You can decline and still access everything.';
   panel.appendChild(message);
   function restoreFocus() {
     var target = returnFocus && returnFocus.isConnected ? returnFocus : main;

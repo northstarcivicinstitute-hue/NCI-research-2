@@ -10,19 +10,72 @@ from playwright.sync_api import sync_playwright, expect
 
 ROOT = Path(__file__).resolve().parents[2]
 ORIGIN = "https://nciresearch.org"
-KEY = "nci.analytics.v1"
+KEY = "nci.analytics.v2"
 ID = "G-TNP9QNW082"
 STUDY = "/buy-outcomes-not-technology-2026-12-20"
-COLLEGE_STUDY = "/federal-college-sports-michigan-s4668-2026-12-20"
+COLLEGE_STUDY = "/federal-college-sports-michigan-s4668-2026-12-22-rev2"
 CURRENT_EDITIONS = (
     ("/buy-outcomes-not-technology-2026-12-20", "/buy-outcomes-not-technology.html"),
     ("/surveillance-pricing-michigan-2026-11-18", "/surveillance-pricing-michigan.html"),
-    ("/federal-college-sports-michigan-s4668-2026-12-20", "/federal-college-sports-michigan-s4668.html"),
+    ("/federal-college-sports-michigan-s4668-2026-12-22-rev2", "/federal-college-sports-michigan-s4668.html"),
     ("/youth-sports-gambling-exposure-michigan-2026-12-16", "/youth-sports-gambling-exposure-michigan.html"),
     ("/beyond-the-alert-gunshot-detection-2026-12-13", "/beyond-the-alert-gunshot-detection.html"),
     ("/miui-transition-first-month-2026-12-09", "/miui-transition-first-month.html"),
-    ("/brief-prediction-markets-risk-ownership-2026-12-20", "/brief-prediction-markets-risk-ownership.html"),
+    ("/brief-prediction-markets-risk-ownership-2026-12-20-corrected", "/brief-prediction-markets-risk-ownership.html"),
 )
+
+HOME_LINKS = (("camera", True), ("data_center", True), ("youth_sports", True), ("next_play", False))
+
+def check_home_interest(context, events, page, ready):
+    """Homepage headings: fixed event names, once per page load, only after Allow."""
+    def interest():
+        return [x for x in events() if x["name"].startswith("home_")]
+    def open_home(choice):
+        page.evaluate("(c) => c ? localStorage.setItem('nci.analytics.v2', JSON.stringify({choice:c, until:Date.now()+86400000})) : localStorage.removeItem('nci.analytics.v2')", choice)
+        # Leave first: reopening the same address with a #section would not reload it.
+        page.goto("about:blank")
+        page.goto(ORIGIN + "/?email=synthetic%40example.invalid#top", wait_until="load")
+        ready()
+        page.evaluate("document.addEventListener('click', e => { if (e.target.closest('a')) e.preventDefault(); })")
+    def use_all():
+        for key, _ in HOME_LINKS:
+            link = page.locator(f'#work a[data-nci-focus="{key}"]')
+            expect(link).to_have_count(1)
+            link.scroll_into_view_if_needed()
+            page.wait_for_timeout(120)
+            for _ in range(2):
+                link.focus()
+                page.keyboard.press("Enter")
+    for choice in ("", "decline"):
+        open_home(choice)
+        use_all()
+        assert events() == [], choice
+    open_home("allow")
+    use_all()
+    expected = sorted(f"home_{key}_{kind}" for key, shown in HOME_LINKS
+                      for kind in (("shown", "click") if shown else ("click",)))
+    assert sorted(x["name"] for x in interest()) == expected, interest()
+    for item in interest():
+        assert item["params"] == {"page_location": ORIGIN + "/", "page_path": "/", "page_referrer": ""}, item
+    assert "synthetic" not in str(events())
+    # The youth sports brief under Latest research is not a "What we study" heading.
+    count = len(interest())
+    page.locator('#briefs a[href="/youth-sports-gambling-exposure-michigan.html"]').first.focus()
+    page.keyboard.press("Enter")
+    assert len(interest()) == count
+    # Scrolling into view counts a display without any selection.
+    open_home("allow")
+    page.locator('#work a[data-nci-focus="youth_sports"]').scroll_into_view_if_needed()
+    page.wait_for_function("window.dataLayer.some(x => x[1] === 'home_youth_sports_shown')")
+    assert not any(x["name"].endswith("_click") for x in interest())
+    # Withdrawing consent stops the counts at once.
+    page.evaluate("localStorage.setItem('nci.analytics.v2', JSON.stringify({choice:'decline', until:Date.now()+86400000}))")
+    with page.expect_navigation(wait_until="load"):
+        page.evaluate("window.dispatchEvent(new Event('focus'))")
+    ready()
+    assert events() == []
+    # Restore the consent that the following library checks rely on.
+    page.evaluate("localStorage.setItem('nci.analytics.v2', JSON.stringify({choice:'allow', until:Date.now()+86400000}))")
 
 def run(browser, mobile=False):
     context = browser.new_context(
@@ -118,6 +171,7 @@ def run(browser, mobile=False):
         assert set(article_docs[0]["params"]) == {"page_location", "page_path", "page_referrer"}
         assert article_docs[0]["params"]["page_location"] == ORIGIN + article
         assert study not in str(article_docs) and "synthetic" not in str(article_docs)
+    check_home_interest(context, events, page, ready)
     # Continue the existing cross-tab withdrawal checks from the library.
     open_page()
     # A preference change in another tab must shut down the original.
@@ -126,7 +180,7 @@ def run(browser, mobile=False):
     other.wait_for_function("!!window.NCIAnalytics")
     context.add_cookies([{"name":"_ga", "value":"synthetic", "url":ORIGIN + "/"}])
     with page.expect_navigation(wait_until="domcontentloaded"):
-        other.evaluate("localStorage.setItem('nci.analytics.v1', JSON.stringify({choice:'decline', until:Date.now()+86400000}))")
+        other.evaluate("localStorage.setItem('nci.analytics.v2', JSON.stringify({choice:'decline', until:Date.now()+86400000}))")
     ready()
     assert events() == []
     assert page.evaluate("window['ga-disable-" + ID + "']") is True
@@ -140,7 +194,7 @@ def run(browser, mobile=False):
     allow.click()
     page.wait_for_function("window.dataLayer && window.dataLayer.some(x => x[0] === 'event')")
     with page.expect_navigation(wait_until="domcontentloaded"):
-        page.evaluate("localStorage.setItem('nci.analytics.v1', JSON.stringify({choice:'allow', until:Date.now()-1})); window.dispatchEvent(new Event('focus'))")
+        page.evaluate("localStorage.setItem('nci.analytics.v2', JSON.stringify({choice:'allow', until:Date.now()-1})); window.dispatchEvent(new Event('focus'))")
     ready()
     expect(allow).to_be_visible()
     assert events() == []
