@@ -2420,3 +2420,10 @@ p, li, dd { text-wrap: pretty; }
   .nf-panel .nf-grid tr { padding:14px 14px; }
   .nf-panel .nf-grid td, .nf-panel .nf-grid tbody th { width:100%; padding:3px 0; }
 }
+
+/* Readable links on dark panels, and 24px touch targets for source numbers in table cells */
+@media screen {
+  :is(.callout--dark, .brief-footer-note) a:not(.button) { color: var(--nci-gold-400); }
+  :is(.callout--dark, .brief-footer-note) a:not(.button):hover { color: #fff; }
+  td > .cite { display: inline-block; min-width: 24px; line-height: 24px; text-align: center; vertical-align: middle; }
+}

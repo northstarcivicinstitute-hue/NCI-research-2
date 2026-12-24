@@ -128,8 +128,52 @@ def check_copy(browser):
         page.get_by_role("button",name="Close manual copy").click()
         expect(field).to_be_hidden()
         expect(button).to_be_focused()
+        # Safari does not focus a tapped button; closing must still return to it.
+        for name in ("Cite this brief", "Copy link"):
+            tapped = page.get_by_role("button",name=name,exact=True)
+            tapped.evaluate("(el) => { document.activeElement.blur(); el.click(); }")
+            expect(field).to_be_focused()
+            page.get_by_role("button",name="Close manual copy").click()
+            expect(tapped).to_be_focused()
+    # A quoted phrase in a title takes single marks inside the citation's double marks.
+    open_page(page,"/archive-stadium-subsidies.html")
+    page.evaluate("navigator.clipboard.writeText('')")
+    page.get_by_role("button",name="Cite this brief").click()
+    expect(page.get_by_role("status").filter(has_text="Citation copied")).to_be_visible()
+    value = page.evaluate("navigator.clipboard.readText()")
+    assert "“Beyond the ‘Multiplier Effect’: Public Subsidies" in value and '"' not in value, value
+    assert "published May 2026" in value, value
     assert not missing, missing
     context.close()
+
+CONTRAST = """(el) => {
+    const rgb = (c) => c.match(/[\\d.]+/g).map(Number);
+    const lum = (c) => { const v = c.slice(0,3).map(x => (x/=255) <= .04045 ? x/12.92 : ((x+.055)/1.055)**2.4);
+                         return .2126*v[0] + .7152*v[1] + .0722*v[2]; };
+    let box = el, bg;
+    do { box = box.parentElement; bg = rgb(getComputedStyle(box).backgroundColor); } while (bg[3] === 0);
+    const [hi, lo] = [lum(rgb(getComputedStyle(el).color)), lum(bg)].sort((a,b) => b-a);
+    return (hi+.05)/(lo+.05);
+}"""
+
+def check_reading(browser):
+    for width in (320,390,1280):
+        context, missing = context_for(browser,width)
+        page = context.new_page()
+        for path, selector in (("/miui-transition-first-month.html",".brief-footer-note a"),
+                               ("/brief-prediction-markets-risk-ownership.html",".callout--dark a:not(.button)")):
+            open_page(page,path)
+            links = page.locator(selector)
+            assert links.count(), (path, selector)
+            for link in links.all():
+                ratio = link.evaluate(CONTRAST)
+                assert ratio >= 4.5, (path, width, ratio)
+            for cite in page.locator("td > .cite").all():
+                rect = cite.bounding_box()
+                assert rect["width"] >= 24 and rect["height"] >= 24, (path, width, rect)
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), (path, width)
+        assert not missing, missing
+        context.close()
 
 def main(browser):
     for width in (320,390,760,761,768,1280):
@@ -245,6 +289,8 @@ def main(browser):
     assert not missing,missing
     context.close()
     check_copy(browser)
+    check_reading(browser)
+    print("PASS dark-panel link contrast and table citation touch targets")
     print("PASS no-JS navigation, native clipboard, citation dates, clean URLs and manual fallback")
 
 if __name__=="__main__":
