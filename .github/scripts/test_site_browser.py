@@ -143,6 +143,18 @@ def check_copy(browser):
     value = page.evaluate("navigator.clipboard.readText()")
     assert "“Beyond the ‘Multiplier Effect’: Public Subsidies" in value and '"' not in value, value
     assert "published May 2026" in value, value
+    # The suggested citation must carry the same revision date shown at the top of the brief.
+    checked = 0
+    for path in sorted(ROOT.glob("*.html")):
+        if 'id="scholarly-citation"' not in path.read_text(encoding="utf-8"):
+            continue
+        open_page(page,"/"+path.name)
+        updated = page.locator(".meta-row > span").filter(has_text="Updated")
+        if updated.count():
+            date = updated.inner_text().replace("Updated","").strip()
+            assert ("updated "+date).lower() in page.locator("#scholarly-citation").inner_text().lower(), (path.name, date)
+            checked += 1
+    assert checked >= 6, checked
     assert not missing, missing
     context.close()
 
