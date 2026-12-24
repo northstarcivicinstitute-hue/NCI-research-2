@@ -2,6 +2,7 @@
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 import mimetypes
+import re
 from playwright.sync_api import sync_playwright, expect
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -187,6 +188,54 @@ def check_reading(browser):
         assert not missing, missing
         context.close()
 
+MONTHS = "January February March April May June July August September October November December".split()
+
+def check_records(browser):
+    """Dates shown in listings, hidden dates and link names must match each brief."""
+    context, missing = context_for(browser,1280)
+    page = context.new_page()
+    pages = [p.name for p in sorted(ROOT.glob("*.html"))
+             if 'class="site-header"' in p.read_text(encoding="utf-8")]
+    revised = {}
+    for name in pages:
+        open_page(page,"/"+name)
+        # Voice control: the accessible name must contain the visible words.
+        bad = page.evaluate(r"""() => {
+            const words = (t) => t.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+            return [...document.querySelectorAll('a[aria-label],button[aria-label]')]
+                .filter(e => e.getClientRects().length && !words(e.getAttribute('aria-label')).includes(words(e.innerText)))
+                .map(e => e.outerHTML.slice(0,160));
+        }""")
+        assert not bad, (name, bad)
+        assert page.locator('article[role="listitem"]').count() == 0, name
+        span = page.locator(".brief-hero .meta-row > span").filter(has_text="Updated")
+        if name != "policy-watch.html" and span.count():
+            found = re.search(r"Updated\s+([A-Z][a-z]+) (\d+), (\d{4})", span.first.inner_text())
+            if not found:
+                continue  # A program or method page without a brief's revision date.
+            month, day, year = found.groups()
+            iso = f"{year}-{MONTHS.index(month)+1:02}-{int(day):02}"
+            revised["/"+name] = (iso, f"{month} {int(day)}, {year}", f"{month[:3]}. {int(day)}, {year}")
+            modified = page.locator('meta[property="article:modified_time"]')
+            if modified.count():
+                assert modified.get_attribute("content") == iso, (name, iso)
+    assert len(revised) >= 7, revised
+    # Listing cards that show a date must show the brief's current one.
+    for name, cards in (("index.html","#briefs .brief"), ("directory.html","#institutional-reports-heading ~ .research-card"),
+                        ("briefs.html","#study-list tr"), ("briefs.html",".brief-card:has(.status-chip)"),
+                        ("civic-governance-atlas.html",".atlas-brief-grid .brief-card")):
+        open_page(page,"/"+name)
+        checked = 0
+        for path, (iso, long, short) in revised.items():
+            for card in page.locator(cards).filter(has=page.locator(f'h3 a[href="{path}"], a.card-link[href="{path}"], td > a[href="{path}"]')).all():
+                text = card.text_content()
+                if "2026" in text:
+                    assert long in text or short in text, (name, path, long)
+                    checked += 1
+        assert checked, (name, cards)
+    assert not missing, missing
+    context.close()
+
 def main(browser):
     for width in (320,390,760,761,768,1280):
         context, missing = context_for(browser,width)
@@ -302,6 +351,8 @@ def main(browser):
     context.close()
     check_copy(browser)
     check_reading(browser)
+    check_records(browser)
+    print("PASS listing dates, hidden dates and link names match each brief")
     print("PASS dark-panel link contrast and table citation touch targets")
     print("PASS no-JS navigation, native clipboard, citation dates, clean URLs and manual fallback")
 
