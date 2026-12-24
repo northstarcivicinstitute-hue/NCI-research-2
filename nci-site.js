@@ -95,7 +95,9 @@ window.NCI_LINKS = window.NCI_LINKS || {
     if (label === 'updated') updated = value;
   });
   var date = updated ? ', updated ' + updated : published ? ', published ' + published : '';
-  var citation = author + '. “' + title + (/[.?!]$/.test(title) ? '' : '.') + '” Northstar Civic Institute' + date + '. ' + url;
+  // Quotation marks inside the title become single marks inside the citation's double marks.
+  var quotedTitle = title.replace(/"([^"]*)"/g, '‘$1’').replace(/“/g, '‘').replace(/”/g, '’');
+  var citation = author + '. “' + quotedTitle + (/[.?!]$/.test(title) ? '' : '.') + '” Northstar Civic Institute' + date + '. ' + url;
 
   var toast = document.createElement('p');
   toast.className = 'copy-toast'; toast.setAttribute('role', 'status'); toast.setAttribute('aria-live', 'polite');
@@ -124,8 +126,9 @@ window.NCI_LINKS = window.NCI_LINKS || {
     manualText.focus(); manualText.select();
     say('Automatic copy failed. Select and copy the text in the field.');
   }
-  function copy(text, done) {
-    copyTrigger = document.activeElement;
+  // Safari does not focus a tapped button, so remember the button itself.
+  function copy(text, done, trigger) {
+    copyTrigger = trigger;
     manual.hidden = true;
     if (navigator.clipboard && window.isSecureContext) {
       try { navigator.clipboard.writeText(text).then(function () { say(done); }, function () { fallback(text, done); }); }
@@ -173,8 +176,8 @@ window.NCI_LINKS = window.NCI_LINKS || {
     var b = e.target.closest('button'); if (!b) return;
     if (b.dataset.tool === 'share') {
       if (navigator.share) { navigator.share({ title: title, url: url }).catch(function () {}); }
-      else { copy(url, 'Link copied'); }
-    } else { copy(citation, 'Citation copied'); }
+      else { copy(url, 'Link copied', b); }
+    } else { copy(citation, 'Citation copied', b); }
   });
 })();
 
