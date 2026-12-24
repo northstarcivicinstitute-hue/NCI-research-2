@@ -24,6 +24,59 @@ CURRENT_EDITIONS = (
     ("/brief-prediction-markets-risk-ownership-2026-12-20-corrected", "/brief-prediction-markets-risk-ownership.html"),
 )
 
+HOME_LINKS = (("camera", True), ("data_center", True), ("youth_sports", True), ("next_play", False))
+
+def check_home_interest(context, events, page, ready):
+    """Homepage headings: fixed event names, once per page load, only after Allow."""
+    def interest():
+        return [x for x in events() if x["name"].startswith("home_")]
+    def open_home(choice):
+        page.evaluate("(c) => c ? localStorage.setItem('nci.analytics.v2', JSON.stringify({choice:c, until:Date.now()+86400000})) : localStorage.removeItem('nci.analytics.v2')", choice)
+        # Leave first: reopening the same address with a #section would not reload it.
+        page.goto("about:blank")
+        page.goto(ORIGIN + "/?email=synthetic%40example.invalid#top", wait_until="load")
+        ready()
+        page.evaluate("document.addEventListener('click', e => { if (e.target.closest('a')) e.preventDefault(); })")
+    def use_all():
+        for key, _ in HOME_LINKS:
+            link = page.locator(f'#work a[data-nci-focus="{key}"]')
+            expect(link).to_have_count(1)
+            link.scroll_into_view_if_needed()
+            page.wait_for_timeout(120)
+            for _ in range(2):
+                link.focus()
+                page.keyboard.press("Enter")
+    for choice in ("", "decline"):
+        open_home(choice)
+        use_all()
+        assert events() == [], choice
+    open_home("allow")
+    use_all()
+    expected = sorted(f"home_{key}_{kind}" for key, shown in HOME_LINKS
+                      for kind in (("shown", "click") if shown else ("click",)))
+    assert sorted(x["name"] for x in interest()) == expected, interest()
+    for item in interest():
+        assert item["params"] == {"page_location": ORIGIN + "/", "page_path": "/", "page_referrer": ""}, item
+    assert "synthetic" not in str(events())
+    # The youth sports brief under Latest research is not a "What we study" heading.
+    count = len(interest())
+    page.locator('#briefs a[href="/youth-sports-gambling-exposure-michigan.html"]').first.focus()
+    page.keyboard.press("Enter")
+    assert len(interest()) == count
+    # Scrolling into view counts a display without any selection.
+    open_home("allow")
+    page.locator('#work a[data-nci-focus="youth_sports"]').scroll_into_view_if_needed()
+    page.wait_for_function("window.dataLayer.some(x => x[1] === 'home_youth_sports_shown')")
+    assert not any(x["name"].endswith("_click") for x in interest())
+    # Withdrawing consent stops the counts at once.
+    page.evaluate("localStorage.setItem('nci.analytics.v2', JSON.stringify({choice:'decline', until:Date.now()+86400000}))")
+    with page.expect_navigation(wait_until="load"):
+        page.evaluate("window.dispatchEvent(new Event('focus'))")
+    ready()
+    assert events() == []
+    # Restore the consent that the following library checks rely on.
+    page.evaluate("localStorage.setItem('nci.analytics.v2', JSON.stringify({choice:'allow', until:Date.now()+86400000}))")
+
 def run(browser, mobile=False):
     context = browser.new_context(
         viewport={"width": 390, "height": 844} if mobile else {"width": 1280, "height": 900},
@@ -118,6 +171,7 @@ def run(browser, mobile=False):
         assert set(article_docs[0]["params"]) == {"page_location", "page_path", "page_referrer"}
         assert article_docs[0]["params"]["page_location"] == ORIGIN + article
         assert study not in str(article_docs) and "synthetic" not in str(article_docs)
+    check_home_interest(context, events, page, ready)
     # Continue the existing cross-tab withdrawal checks from the library.
     open_page()
     # A preference change in another tab must shut down the original.

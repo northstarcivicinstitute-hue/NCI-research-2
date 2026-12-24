@@ -72,6 +72,50 @@
     if (!currentConsent()) return;
     window.gtag('event', name, Object.assign({page_location:safePage,page_referrer:safeReferrer,page_path:page}, extra || {}));
   }
+  // One opportunity and one activation per heading per consented home document.
+  // Static labels only. Do not derive event names or parameters from page content.
+  var focusLinks = [
+    ['camera', '/civic-governance-atlas.html#surveillance', 'home_camera_shown', 'home_camera_click'],
+    ['data_center', '/civic-governance-atlas.html#data-centers', 'home_data_center_shown', 'home_data_center_click'],
+    ['youth_sports', '/youth-sports-gambling-exposure-michigan.html', 'home_youth_sports_shown', 'home_youth_sports_click'],
+    ['next_play', '/next-play.html', null, 'home_next_play_click']
+  ];
+  var focusSent = Object.create(null), focusObserver;
+  function focusRule(a) {
+    if ((page !== '/' && page !== '/index.html') || !document.body.classList.contains('home-page') ||
+        !a.hasAttribute('data-nci-focus') || a.closest('header,footer,nav,[hidden],[inert],[aria-hidden="true"]') ||
+        !a.getClientRects().length || getComputedStyle(a).visibility !== 'visible') return;
+    return focusLinks.find(function (r) {
+      return a.getAttribute('data-nci-focus') === r[0] && a.getAttribute('href') === r[1] &&
+        a.href === location.origin + r[1] &&
+        a.matches(r[2] ? 'main #work .lane > h3 > a' : 'main #work .lane > .smalllinks > a');
+    });
+  }
+  function focusOnce(name) {
+    if (!name || focusSent[name] || document.visibilityState !== 'visible' || !currentConsent()) return;
+    focusSent[name] = true;
+    fire(name, {page_referrer:''});
+  }
+  function observeFocus() {
+    if (focusObserver) focusObserver.disconnect();
+    if (!enabled || (page !== '/' && page !== '/index.html') || !window.IntersectionObserver ||
+        document.visibilityState !== 'visible' || !currentConsent()) return;
+    focusObserver = new IntersectionObserver(function (entries, observer) {
+      if (!enabled || observer !== focusObserver || document.visibilityState !== 'visible') return;
+      entries.forEach(function (entry) {
+        var rule = focusRule(entry.target);
+        if (rule && rule[2] && entry.isIntersecting && entry.intersectionRatio >= 0.5) {
+          focusOnce(rule[2]);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {threshold:0.5});
+    document.querySelectorAll('main #work .lane > h3 > a[data-nci-focus]').forEach(function (a) {
+      var rule = focusRule(a);
+      if (rule && !focusSent[rule[2]]) focusObserver.observe(a);
+    });
+  }
+  document.addEventListener('visibilitychange', observeFocus);
   function start() {
     if (started || choice !== 'allow' || Date.now() >= consentUntil) return;
     started = enabled = true;
@@ -88,10 +132,12 @@
     tag.src = 'https://www.googletagmanager.com/gtag/js?id='+ID;
     tag.referrerPolicy = 'no-referrer';
     document.head.appendChild(tag);
+    observeFocus();
     if (document.visibilityState === 'visible') since = performance.now();
   }
   function stop() {
     var wasEnabled = enabled;
+    if (focusObserver) focusObserver.disconnect();
     enabled = false;
     since = null;
     window['ga-disable-'+ID] = true;
@@ -127,6 +173,14 @@
     var dest;
     try { dest = new URL(href,location.href); } catch (_) { return; }
     if (/ledger-strategy-group|contact lsg/i.test(dest.pathname+' '+text)) return;
+    if (a.hasAttribute('data-nci-focus')) {
+      var rule = focusRule(a);
+      if (rule && e.isTrusted && e.button === 0 && (!rule[2] || window.IntersectionObserver)) {
+        focusOnce(rule[2]); // Fast clicks and keyboard activations can precede the observer.
+        focusOnce(rule[3]);
+      }
+      return;
+    }
     if (dest.origin === location.origin && !dest.search && !dest.hash &&
         /\.(pdf|docx)$/.test(dest.pathname) && a.closest('main') &&
         !a.closest('header,footer,nav,[hidden],[aria-hidden="true"]')) {
