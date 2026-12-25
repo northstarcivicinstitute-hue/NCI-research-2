@@ -149,25 +149,25 @@
       "work_id": "nci:surveillance-pricing-michigan",
       "path": "surveillance-pricing-michigan.html",
       "canonical": "https://nciresearch.org/surveillance-pricing-michigan.html",
-      "title": "The Price Should Not Know Who You Are",
+      "title": "Surveillance Pricing in Michigan",
       "authors": [
         "Donavan Norman"
       ],
       "institution": "Northstar Civic Institute",
       "citation_publication_date": "2026",
       "original_publication": "2026-09",
-      "research_revision": "2026-11-18",
+      "research_revision": "2026-12-24",
       "report_number": null,
       "status": "scholarly candidate; indexing and peer review not established",
       "equivalent_pdf": {
-        "url": "https://nciresearch.org/surveillance-pricing-michigan-2026-11-18.pdf",
+        "url": "https://nciresearch.org/surveillance-pricing-michigan-2026-12-24.pdf",
         "verified_fulltext": true,
-        "title": "The Price Should Not Know Who You Are",
+        "title": "Surveillance Pricing in Michigan",
         "authors": [
           "Donavan Norman"
         ],
-        "research_revision": "2026-11-18",
-        "sha256": "bad96e2d3cec70b6909379b39adc113a65bc85431211b8342634c65a2da5065f"
+        "research_revision": "2026-12-24",
+        "sha256": "4c42c57621b8a01f11cb4b12d36a2046ec63bb91cc176eeb1edf02aeec944a9d"
       },
       "existing_downloads": [
         "NCI_The_Price_Should_Not_Know_Who_You_Are.docx",
@@ -175,15 +175,18 @@
         "NCI_The_Price_Should_Not_Know_Who_You_Are_2026_Evidence_Update.docx",
         "NCI_The_Price_Should_Not_Know_Who_You_Are_2026_Evidence_Update.pdf",
         "surveillance-pricing-michigan-2026-11-18.pdf",
-        "surveillance-pricing-michigan-2026-11-18.docx"
+        "surveillance-pricing-michigan-2026-11-18.docx",
+        "surveillance-pricing-michigan-2026-12-24.pdf",
+        "surveillance-pricing-michigan-2026-12-24.docx"
       ],
-      "download_edition": "2026-11-18",
+      "download_edition": "2026-12-24",
       "edition_status": "Matching PDF and Word editions verified in review against the canonical article at the review base commit; publication requires separate release approval. Earlier downloads retained.",
       "equivalent_docx": {
-        "path": "surveillance-pricing-michigan-2026-11-18.docx",
-        "sha256": "70c8c03589c27ce9316dfef2e45562824261baad2f945d0a01c4785c267e63d0",
-        "research_revision": "2026-11-18"
-      }
+        "path": "surveillance-pricing-michigan-2026-12-24.docx",
+        "sha256": "18b07c56930dd1847c8b40d52547db64966684014347986304ca654055bc3b55",
+        "research_revision": "2026-12-24"
+      },
+      "edition_source_commit": "e10b41a5ff6085e17c502f664920b3da57b708e4"
     },
     {
       "work_id": "nci:buy-outcomes-not-technology",
@@ -577,6 +580,16 @@
       "path": "federal-college-sports-michigan-s4668-2026-12-22.docx",
       "git_blob_sha1": "a0565d8271f8e735ba65487d563e71b2dafd65a8",
       "bytes": 130184
+    },
+    {
+      "path": "surveillance-pricing-michigan-2026-11-18.pdf",
+      "git_blob_sha1": "c1c746c875e22a5ddea284ca0074c7a3c4959f17",
+      "bytes": 174039
+    },
+    {
+      "path": "surveillance-pricing-michigan-2026-11-18.docx",
+      "git_blob_sha1": "e12dd425529b188dcfc8a6ea7af9388f4dec2bb1",
+      "bytes": 49049
     }
   ],
   "held_archives": [

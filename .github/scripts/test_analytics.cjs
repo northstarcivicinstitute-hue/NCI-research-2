@@ -69,6 +69,20 @@ test('intent is not a lead, LSG referrals and unrelated links are excluded',()=>
   assert.equal(a.events().filter(x=>x[1]==='email_click').length,6);
   assert.ok(!JSON.stringify(a.events()).includes('private'));
 });
+test('phone taps count as contact intent only for the NCI number, after consent, without the number',()=>{
+  const before=setup({path:'/contact.html'});before.click('tel:+19892723481','(989) 272-3481');
+  assert.equal(before.events().length,0);
+  const a=setup({choice:'allow',path:'/contact.html'});
+  a.click('tel:+19892723481','(989) 272-3481');a.click('tel:+15555550100','Other');
+  assert.deepEqual(a.events().map(x=>x[1]),['page_view','phone_click']);
+  assert.ok(!JSON.stringify(a.events()).includes('9892723481'));
+});
+test('briefing links to the briefings and contact pages count, other contact links do not',()=>{
+  const a=setup({choice:'allow',path:'/civic-governance-atlas.html'});
+  a.click('/contact.html#public-leaders','Request a policy briefing');a.click('/briefings.html','Institutional briefings');
+  a.click('/contact.html','Contact');
+  assert.deepEqual(a.events().map(x=>x[1]),['page_view','briefing_info_click','briefing_info_click']);
+});
 test('withdrawal disables collection and requests reload',()=>{
   const a=setup({choice:'allow'});a.buttons.find(b=>b.textContent==='Decline analytics').click();a.click('mailto:donavan@nciresearch.org','Email');
   assert.equal(a.reloads(),1);assert.equal(a.window['ga-disable-G-TNP9QNW082'],true);assert.equal(a.events().length,1);
@@ -179,7 +193,7 @@ const currentEditions = [
     "/buy-outcomes-not-technology.html"
   ],
   [
-    "/surveillance-pricing-michigan-2026-11-18",
+    "/surveillance-pricing-michigan-2026-12-24",
     "/surveillance-pricing-michigan.html"
   ],
   [
@@ -249,6 +263,7 @@ test('retired December and November pairs stay excluded on each article and in t
   for(const [oldStem,article] of [
     ['/federal-college-sports-michigan-s4668-2026-12-10','/federal-college-sports-michigan-s4668.html'],
     ['/youth-sports-gambling-exposure-michigan-2026-11-17','/youth-sports-gambling-exposure-michigan.html'],
+    ['/surveillance-pricing-michigan-2026-11-18','/surveillance-pricing-michigan.html'],
     ['/buy-outcomes-not-technology-2026-12-13','/buy-outcomes-not-technology.html'],
   ]){
     for(const path of ['/briefs.html',article]){
