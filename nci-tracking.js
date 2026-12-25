@@ -206,7 +206,12 @@
       else fire('email_click');
       return;
     }
-    if (dest.origin === location.origin && dest.pathname === '/briefings.html' && /briefing/i.test(text) && !a.closest('header,footer,nav')) fire('briefing_info_click');
+    // Contact intent only. The number itself is never sent.
+    if (dest.protocol === 'tel:') {
+      if (dest.pathname === '+19892723481') fire('phone_click');
+      return;
+    }
+    if (dest.origin === location.origin && ['/briefings.html','/contact.html'].indexOf(dest.pathname) !== -1 && /briefing/i.test(text) && !a.closest('header,footer,nav')) fire('briefing_info_click');
   },true);
   document.addEventListener('submit',function (e) {
     var form = e.target;
