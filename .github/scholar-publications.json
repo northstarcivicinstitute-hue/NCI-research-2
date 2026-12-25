@@ -167,7 +167,7 @@
           "Donavan Norman"
         ],
         "research_revision": "2026-12-24",
-        "sha256": "f551702b556ed9ce94a0cca03dc624149f9441aad75bf0b7733a081dc310a1ba"
+        "sha256": "4c42c57621b8a01f11cb4b12d36a2046ec63bb91cc176eeb1edf02aeec944a9d"
       },
       "existing_downloads": [
         "NCI_The_Price_Should_Not_Know_Who_You_Are.docx",
@@ -183,7 +183,7 @@
       "edition_status": "Matching PDF and Word editions verified in review against the canonical article at the review base commit; publication requires separate release approval. Earlier downloads retained.",
       "equivalent_docx": {
         "path": "surveillance-pricing-michigan-2026-12-24.docx",
-        "sha256": "c871b1f211edb81a118a2a8358f1d958fb5830801103c8dcecc4d246b660b779",
+        "sha256": "18b07c56930dd1847c8b40d52547db64966684014347986304ca654055bc3b55",
         "research_revision": "2026-12-24"
       },
       "edition_source_commit": "560062c6ec53b7c8ff050188268ddbfe6d5263be"
