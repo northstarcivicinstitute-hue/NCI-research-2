@@ -164,8 +164,6 @@ window.NCI_LINKS = window.NCI_LINKS || {
     href: 'https://x.com/intent/post?text=' + encodeURIComponent(title) + '&url=' + encodeURIComponent(url) + '&via=CivicNorthstar' });
   tool('a', 'Share on LinkedIn', { target: '_blank', rel: 'noopener noreferrer', 'aria-label': 'Share on LinkedIn (opens in a new tab)',
     href: 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(url) });
-  tool('a', 'Research methods', { href: '/about.html#methods' });
-  tool('a', 'Evidence standards', { href: '/transparency.html#evidence-standards' });
   var actions = hero.querySelector('.brief-actions');
   var summary = hero.querySelector('.scholarly-summary');
   if (summary) summary.insertAdjacentElement('beforebegin', tools);
@@ -238,4 +236,29 @@ window.NCI_LINKS = window.NCI_LINKS || {
       el.insertBefore(label, el.firstChild);
     }
   });
+})();
+
+/* Links to content inside a collapsed section open that section first */
+(function () {
+  function reveal() {
+    var id;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { return; }
+    var target = id && document.getElementById(id);
+    if (!target) return;
+    var opened = false;
+    for (var d = target.closest('details'); d; d = d.parentElement && d.parentElement.closest('details')) {
+      if (!d.open) { d.open = true; opened = true; }
+    }
+    if (opened) target.scrollIntoView();
+  }
+  window.addEventListener('hashchange', reveal);
+  // A second click on the same link does not fire hashchange.
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="#"]');
+    if (a && a.pathname === location.pathname && a.hash && a.hash === location.hash) reveal();
+  });
+  window.addEventListener('beforeprint', function () {
+    document.querySelectorAll('details.evidence-log, .correction-list details').forEach(function (d) { d.open = true; });
+  });
+  reveal();
 })();
