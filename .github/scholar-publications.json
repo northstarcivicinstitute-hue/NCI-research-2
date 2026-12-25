@@ -185,7 +185,8 @@
         "path": "surveillance-pricing-michigan-2026-12-24.docx",
         "sha256": "c871b1f211edb81a118a2a8358f1d958fb5830801103c8dcecc4d246b660b779",
         "research_revision": "2026-12-24"
-      }
+      },
+      "edition_source_commit": "560062c6ec53b7c8ff050188268ddbfe6d5263be"
     },
     {
       "work_id": "nci:buy-outcomes-not-technology",
