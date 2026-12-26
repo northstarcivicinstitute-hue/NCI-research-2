@@ -1,6 +1,7 @@
 """Candidate-only UI regression checks. All external requests are blocked."""
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
+import json
 import mimetypes
 import re
 from playwright.sync_api import sync_playwright, expect
@@ -104,10 +105,10 @@ def check_copy(browser):
     context, missing = context_for(browser)
     context.grant_permissions(["clipboard-read","clipboard-write"], origin=ORIGIN)
     page = context.new_page()
-    for path, date, author in (("/miui-transition-first-month.html","published December 9, 2026","Northstar Civic Institute"),
-                               ("/buy-outcomes-not-technology.html","updated December 20, 2026","Donavan Norman"),
-                               ("/youth-sports-gambling-exposure-michigan.html","updated December 16, 2026","Donavan Norman"),
-                               ("/federal-college-sports-michigan-s4668.html","updated December 22, 2026","Donavan Norman")):
+    for path, date, author in (("/miui-transition-first-month.html","updated December 24, 2026","NCI Research Division"),
+                               ("/buy-outcomes-not-technology.html","updated December 24, 2026","NCI Research Division"),
+                               ("/youth-sports-gambling-exposure-michigan.html","updated December 24, 2026","NCI Research Division"),
+                               ("/federal-college-sports-michigan-s4668.html","updated December 24, 2026","NCI Research Division")):
         open_page(page,path+"?tracking=synthetic#test")
         button = page.get_by_role("button",name="Cite this brief")
         button.focus()
@@ -181,6 +182,8 @@ def check_reading(browser):
             for link in links.all():
                 ratio = link.evaluate(CONTRAST)
                 assert ratio >= 4.5, (path, width, ratio)
+            as_table = page.get_by_role("button",name="Show as a table")
+            if as_table.count(): as_table.click()
             for cite in page.locator("td > .cite").all():
                 rect = cite.bounding_box()
                 assert rect["width"] >= 24 and rect["height"] >= 24, (path, width, rect)
@@ -188,7 +191,152 @@ def check_reading(browser):
         assert not missing, missing
         context.close()
 
+def check_tools(browser):
+    """Source previews, phone tables, table filter, score sheet and links into collapsed sections."""
+    briefs = [p.name for p in sorted(ROOT.glob("*.html"))
+              if 'class="brief-body' in p.read_text(encoding="utf-8")]
+    assert len(briefs) >= 14, briefs
+    for width in (320,390,1280):
+        context, missing = context_for(browser,width)
+        page = context.new_page()
+        errors = []
+        page.on("pageerror", lambda e: errors.append(str(e)))
+        for name in briefs:
+            open_page(page,"/"+name)
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), (name,width)
+            if width < 681:
+                bad = page.evaluate("""() => [...document.querySelectorAll('.table-stack tbody th, .table-stack tbody td')]
+                  .filter(c => c.scrollWidth > c.clientWidth + 1 || c.getBoundingClientRect().right > innerWidth + 1)
+                  .map(c => c.textContent.slice(0,60))""")
+                assert not bad, (name,width,bad)
+                for head in page.locator(".table-stack tbody th").all():
+                    ratio = head.evaluate(CONTRAST)
+                    assert ratio >= 4.5, (name,width,head.inner_text(),ratio)
+            links = page.locator('.brief-body a[href^="#s"]').filter(has_text=re.compile(r"^\[?\d"))
+            if width == 390:
+                # Every numbered source link must point at a listed reference.
+                assert page.evaluate("""() => [...document.querySelectorAll('.brief-body a[href^="#s"]')]
+                  .filter(a => /^\\[?\\d/.test(a.textContent.trim()))
+                  .every(a => document.querySelector('li' + a.getAttribute('href')))"""), name
+            if not links.count():
+                continue
+            first = links.first
+            source = page.locator(first.get_attribute("href")).inner_text().strip()
+            first.click()
+            dialog = page.locator(".cite-pop")
+            expect(dialog).to_be_visible(); expect(dialog).to_be_focused()
+            assert " ".join(source.split())[:40] in " ".join(dialog.inner_text().split()), (name,source)
+            assert page.evaluate("new Set([...document.querySelectorAll('[id]')].map(e=>e.id)).size === document.querySelectorAll('[id]').length"), name
+            page.keyboard.press("Escape")
+            expect(dialog).to_have_count(0); expect(first).to_be_focused()
+        assert not errors, errors
+        assert not missing, missing
+        context.close()
+    context, missing = context_for(browser,390)
+    page = context.new_page()
+    open_page(page,"/surveillance-pricing-michigan.html")
+    rows = page.locator("#companies tbody tr")
+    page.locator("#companies").get_by_label("Find in this table").fill("airfare-not-present")
+    expect(page.locator("#companies tbody tr:visible")).to_have_count(0)
+    page.locator("#companies").get_by_label("Find in this table").fill("kroger")
+    expect(page.locator("#companies tbody tr:visible")).to_have_count(1)
+    page.locator("#companies").get_by_label("Find in this table").fill("")
+    expect(page.locator("#companies tbody tr:visible")).to_have_count(rows.count())
+    open_page(page,"/buy-outcomes-not-technology.html")
+    page.get_by_role("button",name="Try the scorecard").click()
+    fields = page.locator(".score-input input"); gates = page.locator(".score-gates input")
+    expect(fields).to_have_count(10); expect(gates).to_have_count(4); expect(gates.first).to_be_focused()
+    expect(page.get_by_role("img",name=re.compile("Compass chart"))).to_be_visible()
+    fields.nth(0).fill("12"); fields.nth(1).fill("99"); fields.nth(2).fill("8")
+    expect(page.locator(".score-total strong")).to_have_text("No total yet: all four gates must pass first.")
+    for gate in gates.all(): gate.check()
+    expect(page.locator(".score-total strong")).to_have_text("Total: 20 of 100 (2 of 10 categories scored)")
+    assert [bool(n.get_attribute("points")) for n in page.locator(".rose__score").all()] == [True,False,True]+[False]*7
+    for path in ("miui-transition-first-month","nfa-short-barreled-firearms-michigan","beyond-the-alert-gunshot-detection","youth-sports-gambling-exposure-michigan",
+                 "brief-prediction-markets-risk-ownership","surveillance-pricing-michigan"):
+        open_page(page,f"/{path}.html")
+        compass = page.locator(".compass"); table = page.locator(".viz-compass tbody tr")
+        expect(compass).to_have_count(1); expect(compass.get_by_role("radio")).to_have_count(table.count())
+        expect(table.first).to_be_hidden()
+        compass.get_by_role("radio").last.check()
+        shown = " ".join(compass.locator(".compass__panel").inner_text().split())
+        for cell in table.last.locator("td").all(): assert re.sub(r"^\d+\. ",""," ".join(cell.text_content().split()))[:60] in shown, (path, shown)
+        page.get_by_role("button",name="Show as a table").click()
+        expect(table.first).to_be_visible(); expect(compass).to_be_hidden()
+    for path in sorted(p.name for p in ROOT.glob("archive-*.html")):
+        open_page(page,"/"+path); compass = page.locator(".compass")
+        compass.get_by_role("radio").nth(1).check()
+        target = compass.get_by_role("link",name="Read this section").get_attribute("href")
+        expect(page.locator(target)).to_have_count(1)
+    open_page(page,"/federal-college-sports-michigan-s4668.html")
+    limit = page.get_by_label("Move the limit and recount"); answer = page.locator(".limit-tool output")
+    for value, over in (("20",7),("35",6),("50",5),("55",2),("75",1),("80",0)):
+        limit.fill(value); expect(answer).to_contain_text(f"At {value} percent, {over} of 7 programs")
+    open_page(page,"/surveillance-pricing-michigan.html")
+    demo = page.locator(".price-demo")
+    expect(demo).to_contain_text("Made-up prices")
+    for choice, prices in (("Dynamic pricing",["$5.00","$5.00"]),("Personalized pricing",["$3.50","$4.50"]),("Personalized ads",["$4.00","$4.00"])):
+        demo.get_by_role("radio",name=choice).check()
+        assert demo.locator(".price-demo__price").all_inner_texts() == prices, choice
+    page.goto("about:blank")
+    page.goto(ORIGIN+"/civic-governance-atlas.html#roseville-alpr-alert-evidence",wait_until="load")
+    expect(page.locator("#roseville-alpr-alert-evidence")).to_be_visible()
+    assert not missing, missing
+    context.close()
+
 MONTHS = "January February March April May June July August September October November December".split()
+
+READABLE = r"""() => {
+    // Every visible text node: contrast against the nearest painted background.
+    const rgb = c => { const m = c.match(/[\d.]+/g).map(Number); return [m[0],m[1],m[2],m[3] ?? 1]; };
+    const lum = c => { const v = c.slice(0,3).map(x => (x /= 255) <= .03928 ? x/12.92 : ((x+.055)/1.055)**2.4); return .2126*v[0]+.7152*v[1]+.0722*v[2]; };
+    const over = (t,b) => [0,1,2].map(i => t[i]*t[3] + b[i]*(1-t[3])).concat(1);
+    const behind = el => {
+        const stack = [];
+        for (let e = el; e; e = e.parentElement) {
+            const s = getComputedStyle(e), g = (s.backgroundImage.match(/rgba?\([^)]*\)/g) || []).map(rgb).filter(c => c[3] > .9);
+            if (g.length) { stack.push(g[0]); break; }
+            const c = rgb(s.backgroundColor);
+            if (c[3]) stack.push(c);
+            if (c[3] >= 1) break;
+        }
+        return stack.reverse().reduce((b,c) => over(c,b), [255,255,255,1]);
+    };
+    const bad = [], walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    while (walk.nextNode()) {
+        const el = walk.currentNode.parentElement, word = walk.currentNode.data.trim();
+        if (!word || el.closest('svg,script,style,noscript') || !el.checkVisibility({opacityProperty:true,visibilityProperty:true})) continue;
+        const box = el.getBoundingClientRect(), s = getComputedStyle(el);
+        if (box.width < 3 || box.height < 3) continue;
+        const b = behind(el), [hi,lo] = [lum(over(rgb(s.color),b)), lum(b)].sort((x,y) => y-x), size = parseFloat(s.fontSize);
+        const need = size >= 24 || (size >= 18.6 && s.fontWeight >= 700) ? 3 : 4.5;
+        if ((hi+.05)/(lo+.05) < need - .02) bad.push([word.slice(0,40), +((hi+.05)/(lo+.05)).toFixed(2)]);
+    }
+    return bad;
+}"""
+
+def check_themes(browser):
+    """Light and dark mode, phone and tablet: readable text, no sideways scrolling, light print."""
+    pages = ["/","/briefs.html","/policy-watch.html","/civic-governance-atlas.html","/contact.html","/privacy.html","/support.html"]
+    pages += ["/"+p["path"] for p in json.loads((ROOT/".github/scholar-publications.json").read_text())["publications"]]
+    for scheme, width in (("dark",390),("dark",820),("light",820)):
+        context, missing = context_for(browser,width)
+        page = context.new_page(); page.emulate_media(color_scheme=scheme)
+        for path in pages:
+            open_page(page,path)
+            paper = page.evaluate("getComputedStyle(document.body).backgroundColor")
+            assert (sum(map(int,re.findall(r"\d+",paper)[:3])) < 150) == (scheme == "dark"), (path, scheme, paper)
+            bad = page.evaluate(READABLE)
+            assert not bad, (path, scheme, width, bad[:5])
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), (path, scheme, width)
+        # Dark mode must not reach paper: printed colors match in both schemes.
+        look = "[...document.querySelectorAll('body,main,main p,main h2,main table,main td,main a')].map(e => getComputedStyle(e).color + getComputedStyle(e).backgroundColor).join()"
+        printed = []
+        for ink in ("light","dark"):
+            page.emulate_media(color_scheme=ink,media="print"); printed.append(page.evaluate(look))
+        assert printed[0] == printed[1], "dark mode must not reach paper"
+        assert not missing, missing
+        context.close()
 
 def check_records(browser):
     """Dates shown in listings, hidden dates and link names must match each brief."""
@@ -315,9 +463,9 @@ def main(browser):
         expect(page.locator(".record-credit a[href$='#scholarly-citation']")).to_have_count(7)
         if width in (390,1280):
             open_page(page,"/directory.html")
-            page.locator("#donavan-norman .profile-work a[href$='#author-norman']").click()
-            expect(page.locator("#study-author")).to_have_value("norman")
-            expect(page.locator("#study-list tr:visible")).to_have_count(7)
+            page.locator("#donavan-norman .profile-work a[href$='#author-division']").click()
+            expect(page.locator("#study-author")).to_have_value("division")
+            expect(page.locator("#study-list tr:visible")).to_have_count(8)
             for path in ("/", "/policy-watch.html"):
                 open_page(page, path)
                 expect(page.locator('a[href^="mailto:info@nciresearch.org?subject=Subscribe%20to"]')).to_have_count(1)
@@ -352,6 +500,10 @@ def main(browser):
     check_copy(browser)
     check_reading(browser)
     check_records(browser)
+    check_themes(browser)
+    check_tools(browser)
+    print("PASS source previews, phone tables, table filter, score sheet and collapsed-section links")
+    print("PASS light and dark mode text contrast on phone and tablet")
     print("PASS listing dates, hidden dates and link names match each brief")
     print("PASS dark-panel link contrast and table citation touch targets")
     print("PASS no-JS navigation, native clipboard, citation dates, clean URLs and manual fallback")

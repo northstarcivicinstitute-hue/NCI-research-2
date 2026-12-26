@@ -8,15 +8,15 @@
   // Current public editions from the publication register; no historical or private links.
   // PDF and Word versions of the same study count once per page load.
   var keyDocuments = {
-    '/buy-outcomes-not-technology-2026-12-20': '/buy-outcomes-not-technology.html',
-    '/surveillance-pricing-michigan-2026-11-18': '/surveillance-pricing-michigan.html',
-    '/federal-college-sports-michigan-s4668-2026-12-22-rev2': '/federal-college-sports-michigan-s4668.html',
+    '/buy-outcomes-not-technology-2026-12-24': '/buy-outcomes-not-technology.html',
+    '/surveillance-pricing-michigan-2026-12-24': '/surveillance-pricing-michigan.html',
+    '/federal-college-sports-michigan-s4668-2026-12-24': '/federal-college-sports-michigan-s4668.html',
     '/federal-college-sports-michigan-s4668-2026-12-22': '/federal-college-sports-michigan-s4668.html',
     '/federal-college-sports-michigan-s4668-2026-12-20': '/federal-college-sports-michigan-s4668.html',
-    '/youth-sports-gambling-exposure-michigan-2026-12-16': '/youth-sports-gambling-exposure-michigan.html',
-    '/beyond-the-alert-gunshot-detection-2026-12-13': '/beyond-the-alert-gunshot-detection.html',
-    '/miui-transition-first-month-2026-12-09': '/miui-transition-first-month.html',
-    '/brief-prediction-markets-risk-ownership-2026-12-20-corrected': '/brief-prediction-markets-risk-ownership.html'
+    '/youth-sports-gambling-exposure-michigan-2026-12-24': '/youth-sports-gambling-exposure-michigan.html',
+    '/beyond-the-alert-gunshot-detection-2026-12-24': '/beyond-the-alert-gunshot-detection.html',
+    '/miui-transition-first-month-2026-12-24': '/miui-transition-first-month.html',
+    '/brief-prediction-markets-risk-ownership-2026-12-24': '/brief-prediction-markets-risk-ownership.html'
   }, clickedDocuments = Object.create(null);
   var page = location.pathname, canonical = document.querySelector('link[rel="canonical"]');
   var safePage = location.origin + page;
@@ -206,7 +206,12 @@
       else fire('email_click');
       return;
     }
-    if (dest.origin === location.origin && dest.pathname === '/briefings.html' && /briefing/i.test(text) && !a.closest('header,footer,nav')) fire('briefing_info_click');
+    // Contact intent only. The number itself is never sent.
+    if (dest.protocol === 'tel:') {
+      if (dest.pathname === '+19892723481') fire('phone_click');
+      return;
+    }
+    if (dest.origin === location.origin && ['/briefings.html','/contact.html'].indexOf(dest.pathname) !== -1 && /briefing/i.test(text) && !a.closest('header,footer,nav')) fire('briefing_info_click');
   },true);
   document.addEventListener('submit',function (e) {
     var form = e.target;

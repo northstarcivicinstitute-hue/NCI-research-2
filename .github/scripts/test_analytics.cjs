@@ -69,6 +69,20 @@ test('intent is not a lead, LSG referrals and unrelated links are excluded',()=>
   assert.equal(a.events().filter(x=>x[1]==='email_click').length,6);
   assert.ok(!JSON.stringify(a.events()).includes('private'));
 });
+test('phone taps count as contact intent only for the NCI number, after consent, without the number',()=>{
+  const before=setup({path:'/contact.html'});before.click('tel:+19892723481','(989) 272-3481');
+  assert.equal(before.events().length,0);
+  const a=setup({choice:'allow',path:'/contact.html'});
+  a.click('tel:+19892723481','(989) 272-3481');a.click('tel:+15555550100','Other');
+  assert.deepEqual(a.events().map(x=>x[1]),['page_view','phone_click']);
+  assert.ok(!JSON.stringify(a.events()).includes('9892723481'));
+});
+test('briefing links to the briefings and contact pages count, other contact links do not',()=>{
+  const a=setup({choice:'allow',path:'/civic-governance-atlas.html'});
+  a.click('/contact.html#public-leaders','Request a policy briefing');a.click('/briefings.html','Institutional briefings');
+  a.click('/contact.html','Contact');
+  assert.deepEqual(a.events().map(x=>x[1]),['page_view','briefing_info_click','briefing_info_click']);
+});
 test('withdrawal disables collection and requests reload',()=>{
   const a=setup({choice:'allow'});a.buttons.find(b=>b.textContent==='Decline analytics').click();a.click('mailto:donavan@nciresearch.org','Email');
   assert.equal(a.reloads(),1);assert.equal(a.window['ga-disable-G-TNP9QNW082'],true);assert.equal(a.events().length,1);
@@ -131,9 +145,9 @@ test('settings choice returns focus to the opening button without reload',()=>{
   assert.equal(a.focused(),opener);assert.equal(a.reloads(),0);
 });
 
-const policyPDF='/buy-outcomes-not-technology-2026-12-20.pdf';
-const policyWord='/buy-outcomes-not-technology-2026-12-20.docx';
-const otherPDF='/beyond-the-alert-gunshot-detection-2026-12-13.pdf';
+const policyPDF='/buy-outcomes-not-technology-2026-12-24.pdf';
+const policyWord='/buy-outcomes-not-technology-2026-12-24.docx';
+const otherPDF='/beyond-the-alert-gunshot-detection-2026-12-24.pdf';
 test('research document access requires opt-in',()=>{
   const a=setup({path:'/briefs.html',research:false});
   a.click(policyPDF,'PDF');assert.equal(a.events().length,0);
@@ -149,7 +163,7 @@ test('key documents count once per study and send no file details',()=>{
 });
 test('current college sports PDF and Word count once per study, not per format',()=>{
   const a=setup({path:'/briefs.html',choice:'allow',research:false});
-  a.click('/federal-college-sports-michigan-s4668-2026-12-22-rev2.pdf','PDF');a.click('/federal-college-sports-michigan-s4668-2026-12-22-rev2.docx','Word');
+  a.click('/federal-college-sports-michigan-s4668-2026-12-24.pdf','PDF');a.click('/federal-college-sports-michigan-s4668-2026-12-24.docx','Word');
   a.click('/NCI_Federal_College_Sports_Framework_2026-09-30.pdf','Historical PDF');
   a.click('/NCI_Federal_College_Sports_Framework_2026-12-10_Rev2.pdf','Institutional PDF');
   assert.deepEqual(a.events().map(x=>x[1]),['page_view','research_document_click']);
@@ -175,31 +189,31 @@ test('expired and withdrawn consent block research document access',()=>{
 
 const currentEditions = [
   [
-    "/buy-outcomes-not-technology-2026-12-20",
+    "/buy-outcomes-not-technology-2026-12-24",
     "/buy-outcomes-not-technology.html"
   ],
   [
-    "/surveillance-pricing-michigan-2026-11-18",
+    "/surveillance-pricing-michigan-2026-12-24",
     "/surveillance-pricing-michigan.html"
   ],
   [
-    "/federal-college-sports-michigan-s4668-2026-12-22-rev2",
+    "/federal-college-sports-michigan-s4668-2026-12-24",
     "/federal-college-sports-michigan-s4668.html"
   ],
   [
-    "/youth-sports-gambling-exposure-michigan-2026-12-16",
+    "/youth-sports-gambling-exposure-michigan-2026-12-24",
     "/youth-sports-gambling-exposure-michigan.html"
   ],
   [
-    "/beyond-the-alert-gunshot-detection-2026-12-13",
+    "/beyond-the-alert-gunshot-detection-2026-12-24",
     "/beyond-the-alert-gunshot-detection.html"
   ],
   [
-    "/miui-transition-first-month-2026-12-09",
+    "/miui-transition-first-month-2026-12-24",
     "/miui-transition-first-month.html"
   ],
   [
-    "/brief-prediction-markets-risk-ownership-2026-12-20-corrected",
+    "/brief-prediction-markets-risk-ownership-2026-12-24",
     "/brief-prediction-markets-risk-ownership.html"
   ]
 ];
@@ -249,7 +263,9 @@ test('retired December and November pairs stay excluded on each article and in t
   for(const [oldStem,article] of [
     ['/federal-college-sports-michigan-s4668-2026-12-10','/federal-college-sports-michigan-s4668.html'],
     ['/youth-sports-gambling-exposure-michigan-2026-11-17','/youth-sports-gambling-exposure-michigan.html'],
+    ['/surveillance-pricing-michigan-2026-11-18','/surveillance-pricing-michigan.html'],
     ['/buy-outcomes-not-technology-2026-12-13','/buy-outcomes-not-technology.html'],
+    ['/buy-outcomes-not-technology-2026-12-20','/buy-outcomes-not-technology.html'],
   ]){
     for(const path of ['/briefs.html',article]){
       const a=setup({choice:'allow',path,research:path===article});
