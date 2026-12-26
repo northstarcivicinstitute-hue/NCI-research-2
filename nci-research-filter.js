@@ -37,9 +37,10 @@
     scope.value = 'all';
   }
   function fromProfile() {
-    if (['#author-norman', '#author-bark'].includes(location.hash)) {
+    if (['#author-division', '#author-norman', '#author-bark'].includes(location.hash)) {
       reset();
-      author.value = location.hash.slice(8);
+      // Older links used the executive director's name; briefs now carry the division's.
+      author.value = location.hash === '#author-norman' ? 'division' : location.hash.slice(8);
       document.getElementById('latest').scrollIntoView();
     }
     filterStudies();
