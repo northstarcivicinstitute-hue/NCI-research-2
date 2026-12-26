@@ -204,6 +204,7 @@ research_pages = {
     'beyond-the-alert-gunshot-detection.html', 'brief-prediction-markets-risk-ownership.html',
     'buildready.html', 'buy-outcomes-not-technology.html', 'civic-governance-atlas.html',
     'federal-college-sports-michigan-s4668.html', 'film-room.html', 'growready.html',
+    'michigan-high-school-nil.html', 'michigan-license-plate-readers.html', 'michigan-workforce-pell.html',
     'michigan-sports-opportunity.html', 'next-play.html', 'nfa-short-barreled-firearms-michigan.html',
     'policy-watch.html', 'surveillance-pricing-michigan.html',
     'youth-sports-gambling-exposure-michigan.html',
