@@ -12,7 +12,7 @@
     row,
     group: row.hasAttribute('data-archive') ? 'archive' : 'current',
     authors: (row.dataset.authors || 'other').split(' '),
-    label: normalize([row.dataset.topic, ...Array.from(row.cells, cell => cell.textContent)].join(' '))
+    label: normalize([row.dataset.topic, row.dataset.keywords || '', ...Array.from(row.cells, cell => cell.textContent)].join(' '))
   }));
   if (![field, scope, clear, status, topic, author, year].every(Boolean) || !rows.length) return;
   const values = key => [...new Set(rows.map(({row}) => row.dataset[key]).filter(Boolean))].sort();

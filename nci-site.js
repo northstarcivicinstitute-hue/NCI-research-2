@@ -216,7 +216,7 @@ window.NCI_LINKS = window.NCI_LINKS || {
 })();
 
 /* Self-expiring dates. Mark a deadline with data-expires="YYYY-MM-DD"; after that day it is
-   labeled "Closed" (or data-expired-label), or its text is swapped for data-expired-text. */
+   labeled "Past" (or data-expired-label), or its text is swapped for data-expired-text. */
 (function () {
   var items = document.querySelectorAll('[data-expires]');
   if (!items.length) return;
@@ -232,7 +232,7 @@ window.NCI_LINKS = window.NCI_LINKS || {
     if (!el.querySelector('.past-label')) {
       var label = document.createElement('span');
       label.className = 'past-label';
-      label.textContent = el.getAttribute('data-expired-label') || 'Closed';
+      label.textContent = el.getAttribute('data-expired-label') || 'Past';
       el.insertBefore(label, el.firstChild);
     }
   });

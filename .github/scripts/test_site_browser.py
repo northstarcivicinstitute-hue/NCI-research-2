@@ -473,6 +473,12 @@ def main(browser):
         scope = page.locator("#study-scope")
         scope.select_option("archive")
         expect(page.locator("#study-list tr:visible")).to_have_count(11)
+        scope.select_option("all")
+        # Everyday words find a study even when its title does not use them.
+        for word, href in (("gunshot","/beyond-the-alert-gunshot-detection.html"),("ShotSpotter","/beyond-the-alert-gunshot-detection.html"),("S4668","/federal-college-sports-michigan-s4668.html"),("dynamic pricing","/surveillance-pricing-michigan.html"),("unemployment","/miui-transition-first-month.html")):
+            search.fill(word)
+            expect(page.locator(f'#study-list tr:visible td:nth-child(2) > a[href="{href}"]')).to_have_count(1)
+        scope.select_option("archive")
         search.fill("trainer gap")
         expect(page.locator("#study-list tr:visible")).to_have_count(1)
         trainer = page.locator("#study-list tr:visible")
