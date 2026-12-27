@@ -358,6 +358,33 @@ def check_themes(browser):
         assert not missing, missing
         context.close()
 
+def check_theme_button(browser):
+    """The light/dark button overrides the device, is remembered, and hands control back."""
+    paper = lambda page: sum(map(int,re.findall(r"\d+",page.evaluate("getComputedStyle(document.body).backgroundColor"))[:3])) < 150
+    for device in ("light","dark"):
+        context, missing = context_for(browser,390)
+        page = context.new_page(); page.emulate_media(color_scheme=device)
+        other = "dark" if device == "light" else "light"
+        open_page(page,"/briefs.html"); button = page.locator(".theme-toggle")
+        expect(button).to_have_accessible_name(f"Switch to {other} mode")
+        assert paper(page) == (device == "dark")
+        button.click()
+        assert paper(page) == (other == "dark"); expect(button).to_have_accessible_name(f"Switch to {device} mode")
+        for path in ("/","/surveillance-pricing-michigan.html"):
+            open_page(page,path); assert paper(page) == (other == "dark"), path
+            assert not page.evaluate(READABLE), path
+        look = "getComputedStyle(document.body).color + getComputedStyle(document.body).backgroundColor"
+        page.emulate_media(color_scheme=device,media="print"); ink = page.evaluate(look)
+        page.emulate_media(color_scheme=device,media="screen"); page.locator(".theme-toggle").click()
+        assert page.evaluate("localStorage.getItem('nci.theme')") is None
+        page.emulate_media(color_scheme="light",media="print"); assert ink == page.evaluate(look), "print stays light"
+        page.emulate_media(color_scheme=other,media="screen"); assert paper(page) == (other == "dark"), "follows the device again"
+        assert not missing, missing
+        context.close()
+    context, _ = context_for(browser,768); page = context.new_page(); open_page(page,"/briefs.html")
+    assert page.evaluate("new Set([...document.querySelectorAll('.nav a')].map(a => Math.round(a.getBoundingClientRect().top + a.offsetHeight / 2))).size") == 1, "menu wraps on small tablets"
+    context.close()
+
 def check_records(browser):
     """Dates shown in listings, hidden dates and link names must match each brief."""
     context, missing = context_for(browser,1280)
@@ -521,6 +548,7 @@ def main(browser):
     check_reading(browser)
     check_records(browser)
     check_themes(browser)
+    check_theme_button(browser)
     check_tools(browser)
     print("PASS source previews, phone tables, table filter, score sheet and collapsed-section links")
     print("PASS light and dark mode text contrast on phone and tablet")
