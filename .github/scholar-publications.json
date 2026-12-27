@@ -56,7 +56,7 @@
         "sha256": "91244ea51cd2a3aa293ff3a50957b49a86f83381e80db78e4f5595848157b6fa",
         "research_revision": "2026-12-26"
       },
-      "edition_source_commit": "1c8ea64510ce5a2cbcea7b07d17bd26404b6ef1c"
+      "edition_source_commit": "2372f621874fe054a4d99bd8429921de547b0837"
     },
     {
       "work_id": "nci:youth-sports-gambling-exposure-michigan",
@@ -103,7 +103,7 @@
         "sha256": "bedceec0e443ce7c20bd9964a36289ab00aaf7e1300c6a8f9534c8aea3349682",
         "research_revision": "2026-12-26"
       },
-      "edition_source_commit": "1c8ea64510ce5a2cbcea7b07d17bd26404b6ef1c"
+      "edition_source_commit": "2372f621874fe054a4d99bd8429921de547b0837"
     },
     {
       "work_id": "nci:brief-prediction-markets-risk-ownership",
@@ -155,7 +155,7 @@
         "sha256": "d4220f590cbd94d90230f9dde5918a71b114b11002e8ad201808bd8327236056",
         "research_revision": "2026-12-26"
       },
-      "edition_source_commit": "1c8ea64510ce5a2cbcea7b07d17bd26404b6ef1c"
+      "edition_source_commit": "2372f621874fe054a4d99bd8429921de547b0837"
     },
     {
       "work_id": "nci:surveillance-pricing-michigan",
@@ -200,7 +200,7 @@
         "sha256": "55b00f2976e93416a4379accc5436b41a7c5175e405c01e750392fe194159eb9",
         "research_revision": "2026-12-26"
       },
-      "edition_source_commit": "1c8ea64510ce5a2cbcea7b07d17bd26404b6ef1c"
+      "edition_source_commit": "2372f621874fe054a4d99bd8429921de547b0837"
     },
     {
       "work_id": "nci:buy-outcomes-not-technology",
@@ -251,7 +251,7 @@
         "sha256": "9080871740b222ea858f8c5241cb37a4450c7dfceab51a47837f69d2a10fb82a",
         "research_revision": "2026-12-26"
       },
-      "edition_source_commit": "1c8ea64510ce5a2cbcea7b07d17bd26404b6ef1c"
+      "edition_source_commit": "2372f621874fe054a4d99bd8429921de547b0837"
     },
     {
       "work_id": "nci:beyond-the-alert-gunshot-detection",
@@ -298,7 +298,7 @@
         "sha256": "8aa24a44f1e40f9da6dab016675e9e9de76c4c84562fe9851063e1bf4bb668b7",
         "research_revision": "2026-12-26"
       },
-      "edition_source_commit": "1c8ea64510ce5a2cbcea7b07d17bd26404b6ef1c"
+      "edition_source_commit": "2372f621874fe054a4d99bd8429921de547b0837"
     },
     {
       "work_id": "nci:miui-transition-first-month",
@@ -340,7 +340,7 @@
         "sha256": "13542f52722ccf370ba491fe49be91f303e15fd7807479ccc408072ae161ecbc",
         "research_revision": "2026-12-26"
       },
-      "edition_source_commit": "1c8ea64510ce5a2cbcea7b07d17bd26404b6ef1c"
+      "edition_source_commit": "2372f621874fe054a4d99bd8429921de547b0837"
     }
   ],
   "preserved_assets": [
