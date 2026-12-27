@@ -2632,6 +2632,12 @@ tr.is-filtered { display: none !important; }
 .score-gates label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
 .score-gates input { width: 20px; height: 20px; accent-color: #1b2a4a; }
 @media print { .score-gates { display: none; } }
+@media (max-width: 760px) {
+  .card-link { display: inline-block; padding-block: 6px; }
+  /* Enlarged text may wrap the name between words, never inside one. */
+  .site-header .brand__name { font-size: min(.95rem, 6vw); }
+}
+@media (max-width: 480px) { .site-header .brand__name { font-size: min(.9rem, 6vw); } }
 /* Light/dark button, added by nci-theme.js */
 .theme-toggle { display: inline-grid; flex: none; place-items: center; width: 44px; height: 44px; margin: 0; padding: 0; border: 1px solid rgba(255,255,255,.35); border-radius: 50%; background: transparent; color: #dcc983; cursor: pointer; }
 .theme-toggle:hover { border-color: #dcc983; }
