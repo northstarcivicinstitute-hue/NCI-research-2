@@ -58,7 +58,7 @@
         "sha256": "b4d65668a321f73ba58b07810d034865bd6bc1beafed6a226f522e876c173688",
         "research_revision": "2026-12-27"
       },
-      "edition_source_commit": "2372f621874fe054a4d99bd8429921de547b0837"
+      "edition_source_commit": "3b3131ac4e6ac9031073b4924d84f1801fc5df18"
     },
     {
       "work_id": "nci:youth-sports-gambling-exposure-michigan",
@@ -344,7 +344,7 @@
         "sha256": "0e7b9d367b3b2b071be27e501bf3b8f9fcdfd39a8ffc356ab79337bed651a35f",
         "research_revision": "2026-12-27"
       },
-      "edition_source_commit": "2372f621874fe054a4d99bd8429921de547b0837"
+      "edition_source_commit": "3b3131ac4e6ac9031073b4924d84f1801fc5df18"
     }
   ],
   "preserved_assets": [
