@@ -145,9 +145,9 @@ test('settings choice returns focus to the opening button without reload',()=>{
   assert.equal(a.focused(),opener);assert.equal(a.reloads(),0);
 });
 
-const policyPDF='/buy-outcomes-not-technology-2026-12-26.pdf';
-const policyWord='/buy-outcomes-not-technology-2026-12-26.docx';
-const otherPDF='/beyond-the-alert-gunshot-detection-2026-12-26.pdf';
+const policyPDF='/buy-outcomes-not-technology-2026-12-27.pdf';
+const policyWord='/buy-outcomes-not-technology-2026-12-27.docx';
+const otherPDF='/beyond-the-alert-gunshot-detection-2026-12-27.pdf';
 test('research document access requires opt-in',()=>{
   const a=setup({path:'/briefs.html',research:false});
   a.click(policyPDF,'PDF');assert.equal(a.events().length,0);
@@ -163,7 +163,7 @@ test('key documents count once per study and send no file details',()=>{
 });
 test('current college sports PDF and Word count once per study, not per format',()=>{
   const a=setup({path:'/briefs.html',choice:'allow',research:false});
-  a.click('/federal-college-sports-michigan-s4668-2026-12-27.pdf','PDF');a.click('/federal-college-sports-michigan-s4668-2026-12-27.docx','Word');
+  a.click('/federal-college-sports-michigan-s4668-2026-12-27-rev2.pdf','PDF');a.click('/federal-college-sports-michigan-s4668-2026-12-27-rev2.docx','Word');
   a.click('/NCI_Federal_College_Sports_Framework_2026-09-30.pdf','Historical PDF');
   a.click('/NCI_Federal_College_Sports_Framework_2026-12-10_Rev2.pdf','Institutional PDF');
   assert.deepEqual(a.events().map(x=>x[1]),['page_view','research_document_click']);
@@ -189,23 +189,23 @@ test('expired and withdrawn consent block research document access',()=>{
 
 const currentEditions = [
   [
-    "/buy-outcomes-not-technology-2026-12-26",
+    "/buy-outcomes-not-technology-2026-12-27",
     "/buy-outcomes-not-technology.html"
   ],
   [
-    "/surveillance-pricing-michigan-2026-12-26",
+    "/surveillance-pricing-michigan-2026-12-27",
     "/surveillance-pricing-michigan.html"
   ],
   [
-    "/federal-college-sports-michigan-s4668-2026-12-27",
+    "/federal-college-sports-michigan-s4668-2026-12-27-rev2",
     "/federal-college-sports-michigan-s4668.html"
   ],
   [
-    "/youth-sports-gambling-exposure-michigan-2026-12-26",
+    "/youth-sports-gambling-exposure-michigan-2026-12-27",
     "/youth-sports-gambling-exposure-michigan.html"
   ],
   [
-    "/beyond-the-alert-gunshot-detection-2026-12-26",
+    "/beyond-the-alert-gunshot-detection-2026-12-27",
     "/beyond-the-alert-gunshot-detection.html"
   ],
   [
@@ -213,7 +213,7 @@ const currentEditions = [
     "/miui-transition-first-month.html"
   ],
   [
-    "/brief-prediction-markets-risk-ownership-2026-12-26",
+    "/brief-prediction-markets-risk-ownership-2026-12-27",
     "/brief-prediction-markets-risk-ownership.html"
   ]
 ];

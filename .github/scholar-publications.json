@@ -19,14 +19,14 @@
       "report_number": null,
       "status": "scholarly candidate; indexing and peer review not established",
       "equivalent_pdf": {
-        "url": "https://nciresearch.org/federal-college-sports-michigan-s4668-2026-12-27.pdf",
+        "url": "https://nciresearch.org/federal-college-sports-michigan-s4668-2026-12-27-rev2.pdf",
         "verified_fulltext": true,
         "title": "What S.4668 Means for Michigan College Sports",
         "authors": [
           "NCI Research Division"
         ],
         "research_revision": "2026-12-27",
-        "sha256": "47bb94c50c0c87e13f87cb0e3deff2a66bb62fcd831c5d1721700e865a271004"
+        "sha256": "76c1f9ccd0272b749c2593e00b6f24bc68a184234965a18f59f73528fe2142c0"
       },
       "existing_downloads": [
         "NCI_Federal_College_Sports_Framework_2026-09-30.docx",
@@ -48,14 +48,16 @@
         "federal-college-sports-michigan-s4668-2026-12-26.pdf",
         "federal-college-sports-michigan-s4668-2026-12-26.docx",
         "federal-college-sports-michigan-s4668-2026-12-27.pdf",
-        "federal-college-sports-michigan-s4668-2026-12-27.docx"
+        "federal-college-sports-michigan-s4668-2026-12-27.docx",
+        "federal-college-sports-michigan-s4668-2026-12-27-rev2.pdf",
+        "federal-college-sports-michigan-s4668-2026-12-27-rev2.docx"
       ],
       "download_edition": "2026-12-27",
-      "edition_status": "December 27, 2026 edition: one source citation corrected after the primary document was read; no finding changed. Earlier PDF and Word files remain available under their original names and bylines. Release requires separate owner approval.",
+      "edition_status": "December 27, 2026 edition, second version: checked against the enrolled bill; two sentences corrected; no vote, date or dollar figure changed. Earlier PDF and Word files remain available under their original names and bylines. Release requires separate owner approval.",
       "draft_pilot_identifier": "NCI-RR-2026-003",
       "equivalent_docx": {
-        "path": "federal-college-sports-michigan-s4668-2026-12-27.docx",
-        "sha256": "b4d65668a321f73ba58b07810d034865bd6bc1beafed6a226f522e876c173688",
+        "path": "federal-college-sports-michigan-s4668-2026-12-27-rev2.docx",
+        "sha256": "8735efc1f29551904e796fa8c566554c6ba0e2560600a112ae0375b584734e82",
         "research_revision": "2026-12-27"
       },
       "edition_source_commit": "3b3131ac4e6ac9031073b4924d84f1801fc5df18"
@@ -71,18 +73,18 @@
       "institution": "Northstar Civic Institute",
       "citation_publication_date": "2026/9/19",
       "original_publication": "2026-09-19",
-      "research_revision": "2026-12-26",
+      "research_revision": "2026-12-27",
       "report_number": null,
       "status": "scholarly candidate; indexing and peer review not established",
       "equivalent_pdf": {
-        "url": "https://nciresearch.org/youth-sports-gambling-exposure-michigan-2026-12-26.pdf",
+        "url": "https://nciresearch.org/youth-sports-gambling-exposure-michigan-2026-12-27.pdf",
         "verified_fulltext": true,
         "title": "Protecting Youth Sports in the Sports-Betting Era",
         "authors": [
           "NCI Research Division"
         ],
-        "research_revision": "2026-12-26",
-        "sha256": "20d68bee5c6422331eab432074fa76d62710461351f143a29011d82f930d82f7"
+        "research_revision": "2026-12-27",
+        "sha256": "28dc419e7d0d2d2172ad73a69b4001edf67474281e306d0127e27fc38f43ddb8"
       },
       "existing_downloads": [
         "NCI_Protecting_Youth_Sports_in_the_Sports_Betting_Era.docx",
@@ -96,14 +98,16 @@
         "youth-sports-gambling-exposure-michigan-2026-12-24.pdf",
         "youth-sports-gambling-exposure-michigan-2026-12-24.docx",
         "youth-sports-gambling-exposure-michigan-2026-12-26.pdf",
-        "youth-sports-gambling-exposure-michigan-2026-12-26.docx"
+        "youth-sports-gambling-exposure-michigan-2026-12-26.docx",
+        "youth-sports-gambling-exposure-michigan-2026-12-27.pdf",
+        "youth-sports-gambling-exposure-michigan-2026-12-27.docx"
       ],
-      "download_edition": "2026-12-26",
-      "edition_status": "December 26, 2026 edition: independent fact check, corrections and source updates. Earlier PDF and Word files remain available under their original names and bylines. Release requires separate owner approval.",
+      "download_edition": "2026-12-27",
+      "edition_status": "December 27, 2026 edition: source check; MHSAA deadline sources clarified and the full NCAA survey report linked; no finding changed. Earlier PDF and Word files remain available under their original names and bylines. Release requires separate owner approval.",
       "equivalent_docx": {
-        "path": "youth-sports-gambling-exposure-michigan-2026-12-26.docx",
-        "sha256": "bedceec0e443ce7c20bd9964a36289ab00aaf7e1300c6a8f9534c8aea3349682",
-        "research_revision": "2026-12-26"
+        "path": "youth-sports-gambling-exposure-michigan-2026-12-27.docx",
+        "sha256": "878685b3507e4850b10a24f339cc05d595c7b86167a26ad3ed8c3d523b0bb1c6",
+        "research_revision": "2026-12-27"
       },
       "edition_source_commit": "2372f621874fe054a4d99bd8429921de547b0837"
     },
@@ -118,18 +122,18 @@
       "institution": "Northstar Civic Institute",
       "citation_publication_date": "2026/10/21",
       "original_publication": "2026-10-21",
-      "research_revision": "2026-12-26",
+      "research_revision": "2026-12-27",
       "report_number": null,
       "status": "scholarly candidate; indexing and peer review not established",
       "equivalent_pdf": {
-        "url": "https://nciresearch.org/brief-prediction-markets-risk-ownership-2026-12-26.pdf",
+        "url": "https://nciresearch.org/brief-prediction-markets-risk-ownership-2026-12-27.pdf",
         "verified_fulltext": true,
         "title": "Who Owns the Risk? Sports Event Contracts in Michigan",
         "authors": [
           "NCI Research Division"
         ],
-        "research_revision": "2026-12-26",
-        "sha256": "3244a97060a8b0f487e799e513a6932a2b1461d57e3c5e923451618abe807af4"
+        "research_revision": "2026-12-27",
+        "sha256": "6ee5b3f58ce33a5fef1a9e2dd329cb98dd19dfc4979aff0d41958040f1864125"
       },
       "existing_downloads": [
         "brief-prediction-markets-risk-ownership-2026-12-10.pdf",
@@ -147,15 +151,17 @@
         "brief-prediction-markets-risk-ownership-2026-12-24.pdf",
         "brief-prediction-markets-risk-ownership-2026-12-24.docx",
         "brief-prediction-markets-risk-ownership-2026-12-26.pdf",
-        "brief-prediction-markets-risk-ownership-2026-12-26.docx"
+        "brief-prediction-markets-risk-ownership-2026-12-26.docx",
+        "brief-prediction-markets-risk-ownership-2026-12-27.pdf",
+        "brief-prediction-markets-risk-ownership-2026-12-27.docx"
       ],
-      "download_edition": "2026-12-26",
-      "edition_status": "December 26, 2026 edition: independent fact check, corrections and source updates. Earlier PDF and Word files remain available under their original names and bylines. Release requires separate owner approval.",
+      "download_edition": "2026-12-27",
+      "edition_status": "December 27, 2026 edition: source check; three descriptions corrected and official records added; ownership ratings unchanged. Earlier PDF and Word files remain available under their original names and bylines. Release requires separate owner approval.",
       "draft_pilot_identifier": "NCI-RR-2026-002",
       "equivalent_docx": {
-        "path": "brief-prediction-markets-risk-ownership-2026-12-26.docx",
-        "sha256": "d4220f590cbd94d90230f9dde5918a71b114b11002e8ad201808bd8327236056",
-        "research_revision": "2026-12-26"
+        "path": "brief-prediction-markets-risk-ownership-2026-12-27.docx",
+        "sha256": "7cd8cd3a46e415f7623fca616a9935a35e79c2a3be28c10452da25a3e8095744",
+        "research_revision": "2026-12-27"
       },
       "edition_source_commit": "2372f621874fe054a4d99bd8429921de547b0837"
     },
@@ -170,18 +176,18 @@
       "institution": "Northstar Civic Institute",
       "citation_publication_date": "2026",
       "original_publication": "2026-09",
-      "research_revision": "2026-12-26",
+      "research_revision": "2026-12-27",
       "report_number": null,
       "status": "scholarly candidate; indexing and peer review not established",
       "equivalent_pdf": {
-        "url": "https://nciresearch.org/surveillance-pricing-michigan-2026-12-26.pdf",
+        "url": "https://nciresearch.org/surveillance-pricing-michigan-2026-12-27.pdf",
         "verified_fulltext": true,
         "title": "Surveillance Pricing in Michigan",
         "authors": [
           "NCI Research Division"
         ],
-        "research_revision": "2026-12-26",
-        "sha256": "c8dd68ba00fe8b88aa28db96cfb429aeffec3dc52387d9b649fbb4008dea1798"
+        "research_revision": "2026-12-27",
+        "sha256": "cfe62a00b22f44e94af6a811059983111c0279e98f195c6e69348e847533fd23"
       },
       "existing_downloads": [
         "NCI_The_Price_Should_Not_Know_Who_You_Are.docx",
@@ -193,14 +199,16 @@
         "surveillance-pricing-michigan-2026-12-24.pdf",
         "surveillance-pricing-michigan-2026-12-24.docx",
         "surveillance-pricing-michigan-2026-12-26.pdf",
-        "surveillance-pricing-michigan-2026-12-26.docx"
+        "surveillance-pricing-michigan-2026-12-26.docx",
+        "surveillance-pricing-michigan-2026-12-27.pdf",
+        "surveillance-pricing-michigan-2026-12-27.docx"
       ],
-      "download_edition": "2026-12-26",
-      "edition_status": "December 26, 2026 edition: independent fact check, corrections and source updates. Earlier PDF and Word files remain available under their original names and bylines. Release requires separate owner approval.",
+      "download_edition": "2026-12-27",
+      "edition_status": "December 27, 2026 edition: source check; airline trade-group statement and official Michigan bill histories added; no finding changed. Earlier PDF and Word files remain available under their original names and bylines. Release requires separate owner approval.",
       "equivalent_docx": {
-        "path": "surveillance-pricing-michigan-2026-12-26.docx",
-        "sha256": "55b00f2976e93416a4379accc5436b41a7c5175e405c01e750392fe194159eb9",
-        "research_revision": "2026-12-26"
+        "path": "surveillance-pricing-michigan-2026-12-27.docx",
+        "sha256": "9ef9085e09fa2ff15919baf59bc6b27bbc612f5485d4dcf1960c673bef91cc0c",
+        "research_revision": "2026-12-27"
       },
       "edition_source_commit": "2372f621874fe054a4d99bd8429921de547b0837"
     },
@@ -215,18 +223,18 @@
       "institution": "Northstar Civic Institute",
       "citation_publication_date": "2026",
       "original_publication": "2026-09",
-      "research_revision": "2026-12-26",
+      "research_revision": "2026-12-27",
       "report_number": "Surveillance Governance Series, Brief 03",
       "status": "scholarly candidate; indexing and peer review not established",
       "equivalent_pdf": {
-        "url": "https://nciresearch.org/buy-outcomes-not-technology-2026-12-26.pdf",
+        "url": "https://nciresearch.org/buy-outcomes-not-technology-2026-12-27.pdf",
         "verified_fulltext": true,
         "title": "Buy Outcomes, Not Technology",
         "authors": [
           "NCI Research Division"
         ],
-        "research_revision": "2026-12-26",
-        "sha256": "57a1fcf1b1218481354d47960eefc51f10d1b0b9384a95057032a2d4abeff181"
+        "research_revision": "2026-12-27",
+        "sha256": "bc72135fbf4f302b7e3c81ca200852140e227c38429368df895dfbec3105b8e4"
       },
       "existing_downloads": [
         "NCI_Buy_Outcomes_Not_Technology.docx",
@@ -244,14 +252,16 @@
         "buy-outcomes-not-technology-2026-12-24.pdf",
         "buy-outcomes-not-technology-2026-12-24.docx",
         "buy-outcomes-not-technology-2026-12-26.pdf",
-        "buy-outcomes-not-technology-2026-12-26.docx"
+        "buy-outcomes-not-technology-2026-12-26.docx",
+        "buy-outcomes-not-technology-2026-12-27.pdf",
+        "buy-outcomes-not-technology-2026-12-27.docx"
       ],
-      "download_edition": "2026-12-26",
-      "edition_status": "December 26, 2026 edition: independent fact check, corrections and source updates. Earlier PDF and Word files remain available under their original names and bylines. Release requires separate owner approval.",
+      "download_edition": "2026-12-27",
+      "edition_status": "December 27, 2026 edition: source check; two descriptions narrowed to what the linked pages say; no finding changed. Earlier PDF and Word files remain available under their original names and bylines. Release requires separate owner approval.",
       "equivalent_docx": {
-        "path": "buy-outcomes-not-technology-2026-12-26.docx",
-        "sha256": "9080871740b222ea858f8c5241cb37a4450c7dfceab51a47837f69d2a10fb82a",
-        "research_revision": "2026-12-26"
+        "path": "buy-outcomes-not-technology-2026-12-27.docx",
+        "sha256": "3110585e214535ac05da6b8ac89f58ae61054bfcd45410101d9d36a2fadef08a",
+        "research_revision": "2026-12-27"
       },
       "edition_source_commit": "2372f621874fe054a4d99bd8429921de547b0837"
     },
@@ -266,18 +276,18 @@
       "institution": "Northstar Civic Institute",
       "citation_publication_date": "2026",
       "original_publication": "2026-09",
-      "research_revision": "2026-12-26",
+      "research_revision": "2026-12-27",
       "report_number": "Surveillance Governance Series, Brief 02",
       "status": "scholarly candidate; indexing and peer review not established",
       "equivalent_pdf": {
-        "url": "https://nciresearch.org/beyond-the-alert-gunshot-detection-2026-12-26.pdf",
+        "url": "https://nciresearch.org/beyond-the-alert-gunshot-detection-2026-12-27.pdf",
         "verified_fulltext": true,
         "title": "Beyond the Alert",
         "authors": [
           "NCI Research Division"
         ],
-        "research_revision": "2026-12-26",
-        "sha256": "a468e90392d2370b0e5805b10cd4779b80d0e1f60d2189a62d905f1a991725f3"
+        "research_revision": "2026-12-27",
+        "sha256": "5b6205a6bacdf0372a78ab6b77da4c8aacff2d2b0a518d15a8c4150ecb016059"
       },
       "existing_downloads": [
         "NCI_Beyond_the_Alert.docx",
@@ -291,14 +301,16 @@
         "beyond-the-alert-gunshot-detection-2026-12-24.pdf",
         "beyond-the-alert-gunshot-detection-2026-12-24.docx",
         "beyond-the-alert-gunshot-detection-2026-12-26.pdf",
-        "beyond-the-alert-gunshot-detection-2026-12-26.docx"
+        "beyond-the-alert-gunshot-detection-2026-12-26.docx",
+        "beyond-the-alert-gunshot-detection-2026-12-27.pdf",
+        "beyond-the-alert-gunshot-detection-2026-12-27.docx"
       ],
-      "download_edition": "2026-12-26",
-      "edition_status": "December 26, 2026 edition: independent fact check, corrections and source updates. Earlier PDF and Word files remain available under their original names and bylines. Release requires separate owner approval.",
+      "download_edition": "2026-12-27",
+      "edition_status": "December 27, 2026 edition: source check; a cost named in the Detroit study’s conclusion, slower response to technology alerts, added. Earlier PDF and Word files remain available under their original names and bylines. Release requires separate owner approval.",
       "equivalent_docx": {
-        "path": "beyond-the-alert-gunshot-detection-2026-12-26.docx",
-        "sha256": "8aa24a44f1e40f9da6dab016675e9e9de76c4c84562fe9851063e1bf4bb668b7",
-        "research_revision": "2026-12-26"
+        "path": "beyond-the-alert-gunshot-detection-2026-12-27.docx",
+        "sha256": "6bd51dee34c88379f3d5a57c24dab73e68bd6e66cc6f710c23c49d64846bb7db",
+        "research_revision": "2026-12-27"
       },
       "edition_source_commit": "2372f621874fe054a4d99bd8429921de547b0837"
     },
@@ -772,6 +784,66 @@
       "path": "miui-transition-first-month-2026-12-26.docx",
       "git_blob_sha1": "8c9a8cd8acdb417995c6a28e4c540177e8bbc4e0",
       "bytes": 45832
+    },
+    {
+      "path": "federal-college-sports-michigan-s4668-2026-12-27.pdf",
+      "git_blob_sha1": "4dd90b7dcc22ee7c8598b85ccea8d5e52ff8bb11",
+      "bytes": 393882
+    },
+    {
+      "path": "federal-college-sports-michigan-s4668-2026-12-27.docx",
+      "git_blob_sha1": "4c8281837eea7728e4cd25edc128875c270daa62",
+      "bytes": 133873
+    },
+    {
+      "path": "youth-sports-gambling-exposure-michigan-2026-12-26.pdf",
+      "git_blob_sha1": "48f666cef727ca09a8df1531b583d83f9b8733e2",
+      "bytes": 210526
+    },
+    {
+      "path": "youth-sports-gambling-exposure-michigan-2026-12-26.docx",
+      "git_blob_sha1": "f2c3af3b02251f3696bd720a69b2ee4fc0b2090f",
+      "bytes": 52347
+    },
+    {
+      "path": "brief-prediction-markets-risk-ownership-2026-12-26.pdf",
+      "git_blob_sha1": "610e9f425afac63e54bbc1be0a413f653f9c5ff6",
+      "bytes": 637575
+    },
+    {
+      "path": "brief-prediction-markets-risk-ownership-2026-12-26.docx",
+      "git_blob_sha1": "c968a764ce7df665bfbe3b8245206f57cc01d89e",
+      "bytes": 293626
+    },
+    {
+      "path": "surveillance-pricing-michigan-2026-12-26.pdf",
+      "git_blob_sha1": "e8ca1738588703146c4a2342a454c9f776e58a4f",
+      "bytes": 277991
+    },
+    {
+      "path": "surveillance-pricing-michigan-2026-12-26.docx",
+      "git_blob_sha1": "1b1e828874d5a602320360aff576d26a85b34d50",
+      "bytes": 57247
+    },
+    {
+      "path": "buy-outcomes-not-technology-2026-12-26.pdf",
+      "git_blob_sha1": "15a052def97c69a6c8942118c7ce5168ef6d366b",
+      "bytes": 246628
+    },
+    {
+      "path": "buy-outcomes-not-technology-2026-12-26.docx",
+      "git_blob_sha1": "0624a3c2561afa0f3b649d10f4b1ab85b471495f",
+      "bytes": 56543
+    },
+    {
+      "path": "beyond-the-alert-gunshot-detection-2026-12-26.pdf",
+      "git_blob_sha1": "e42832d637b9d4f50d8f30f50103913206dad868",
+      "bytes": 194601
+    },
+    {
+      "path": "beyond-the-alert-gunshot-detection-2026-12-26.docx",
+      "git_blob_sha1": "96f5b69ef6d04e50f454b45479acdfbce43cbf0c",
+      "bytes": 52062
     }
   ],
   "held_archives": [
