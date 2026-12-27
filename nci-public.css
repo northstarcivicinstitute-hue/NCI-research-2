@@ -2631,6 +2631,16 @@ tr.is-filtered { display: none !important; }
 .score-gates label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
 .score-gates input { width: 20px; height: 20px; accent-color: #1b2a4a; }
 @media print { .score-gates { display: none; } }
+/* Brief tables fit their column; phones stack them instead */
+@media (min-width: 681px) { .table-stack table { min-width: 0; } .table-stack td, .table-stack th { overflow-wrap: break-word; } }
+.matrix-pick { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0 0 14px; padding: 10px 16px; border: 1px solid var(--nci-line); border-left: 5px solid var(--nci-gold-500); }
+.matrix-pick legend { padding: 0 6px; font-weight: 700; }
+.matrix-pick label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: .9rem; }
+.matrix-pick input { width: 20px; height: 20px; accent-color: #1b2a4a; }
+.matrix-pick p { flex-basis: 100%; margin: 4px 0; font-weight: 600; }
+@media screen { .nf-matrix .is-off { display: none; } }
+@media screen and (max-width: 760px) { .nf-matrix.is-one tr { grid-template-columns: minmax(0, 1fr); } .nf-matrix.is-one td { font-size: .85rem; } }
+@media print { .matrix-pick { display: none; } .nf-athletes.is-swapped { display: table !important; } }
 /* Confidence section */
 main ul.confidence { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
 main ul.confidence > li { margin: 0; padding: 14px 16px 14px 44px; position: relative; border: 1px solid var(--nci-line); border-radius: 10px; background: #fff; }
@@ -3307,6 +3317,8 @@ details.edition-note > summary { padding-block: 11px; cursor: pointer; }
   }
   .score-gates { border: 1px solid #3a4a68; border-left: 5px solid #c5a55a; }
   .score-gates input { accent-color: #e6ebf3; }
+  .matrix-pick { border: 1px solid #3a4a68; border-left: 5px solid #c5a55a; }
+  .matrix-pick input { accent-color: #e6ebf3; }
   main ul.confidence > li { border: 1px solid #3a4a68; background: #17253e; }
   .confidence > li::before { background: #9db7e0; }
   .confidence > li:nth-child(2)::before { background: #c5a55a; }

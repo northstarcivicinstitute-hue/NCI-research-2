@@ -105,10 +105,10 @@ def check_copy(browser):
     context, missing = context_for(browser)
     context.grant_permissions(["clipboard-read","clipboard-write"], origin=ORIGIN)
     page = context.new_page()
-    for path, date, author in (("/miui-transition-first-month.html","updated December 24, 2026","NCI Research Division"),
-                               ("/buy-outcomes-not-technology.html","updated December 24, 2026","NCI Research Division"),
-                               ("/youth-sports-gambling-exposure-michigan.html","updated December 24, 2026","NCI Research Division"),
-                               ("/federal-college-sports-michigan-s4668.html","updated December 24, 2026","NCI Research Division")):
+    for path, date, author in (("/miui-transition-first-month.html","updated December 26, 2026","NCI Research Division"),
+                               ("/buy-outcomes-not-technology.html","updated December 26, 2026","NCI Research Division"),
+                               ("/youth-sports-gambling-exposure-michigan.html","updated December 26, 2026","NCI Research Division"),
+                               ("/federal-college-sports-michigan-s4668.html","updated December 26, 2026","NCI Research Division")):
         open_page(page,path+"?tracking=synthetic#test")
         button = page.get_by_role("button",name="Cite this brief")
         button.focus()
@@ -270,6 +270,16 @@ def check_tools(browser):
         expect(page.locator(target)).to_have_count(1)
     open_page(page,"/federal-college-sports-michigan-s4668.html")
     limit = page.get_by_label("Move the limit and recount"); answer = page.locator(".limit-tool output")
+    picks = page.locator(".matrix-pick")
+    for group, said, off in (("U-M, Michigan State","all 11 rules would apply",44),("Division II","4 of these 11 rules would apply, 3 in part and 4 would not",44),("All schools","Pick a group",0)):
+        picks.get_by_role("radio",name=group,exact=True).check()
+        expect(picks.get_by_role("status")).to_contain_text(said)
+        expect(page.locator(".nf-matrix tbody td.is-off")).to_have_count(off)
+    guide = page.locator("#figure-7")
+    guide.get_by_role("radio",name=re.compile("Hiring an agent")).check()
+    expect(guide.locator(".compass__panel")).to_contain_text("Michigan law protects your right to one.")
+    guide.get_by_role("button",name="Show as a table").click()
+    expect(guide.locator("tbody tr").first).to_be_visible()
     for value, over in (("20",7),("35",6),("50",5),("55",2),("75",1),("80",0)):
         limit.fill(value); expect(answer).to_contain_text(f"At {value} percent, {over} of 7 programs")
     open_page(page,"/surveillance-pricing-michigan.html")
@@ -282,6 +292,16 @@ def check_tools(browser):
     page.goto(ORIGIN+"/civic-governance-atlas.html#roseville-alpr-alert-evidence",wait_until="load")
     expect(page.locator("#roseville-alpr-alert-evidence")).to_be_visible()
     assert not missing, missing
+    context.close()
+    # Tablets and small laptops: no brief table may be cut off at its right edge.
+    context, _ = context_for(browser,1000)
+    page = context.new_page()
+    for name in briefs:
+        open_page(page,"/"+name)
+        for width in (768,1000,1180):
+            page.set_viewport_size({"width":width,"height":900})
+            cut = page.evaluate("[...document.querySelectorAll('main .table-stack')].filter(e => e.scrollWidth > e.clientWidth + 1).length")
+            assert not cut, (name,width,cut)
     context.close()
 
 MONTHS = "January February March April May June July August September October November December".split()

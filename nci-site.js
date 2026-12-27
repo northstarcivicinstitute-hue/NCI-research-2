@@ -543,11 +543,11 @@ window.NCI_LINKS = window.NCI_LINKS || {
     var set = e.target.type === 'radio' && e.target.closest('.compass__picks, .price-demo__picks');
     if (set) set.querySelectorAll('label').forEach(function (l) { l.classList.toggle('is-picked', l.contains(e.target)); });
   });
-  body.querySelectorAll('.viz-compass').forEach(function (wrap) {
-    var table = wrap.querySelector('table'), heads = Array.prototype.map.call(table.tHead.rows[0].cells, function (c) { return c.textContent.trim(); });
+  body.querySelectorAll('.viz-compass, .nf-athletes').forEach(function (wrap) {
+    var table = wrap.matches('table') ? wrap : wrap.querySelector('table'), heads = Array.prototype.map.call(table.tHead.rows[0].cells, function (c) { return c.textContent.trim(); });
     var rows = Array.prototype.slice.call(table.tBodies[0].rows), finder = wrap.previousElementSibling;
     if (!finder || !finder.classList.contains('table-tools')) finder = null;
-    var box = explorer('Explore: ' + heads[0].toLowerCase(), rows.map(function (row) {
+    var box = explorer('Explore: ' + heads[0].toLowerCase().replace('\u2026', ''), rows.map(function (row) {
       return { name: row.cells[0].textContent.trim().replace(/^\d+\.\s*/, ''), fill: function (panel) {
         for (var i = 1; i < row.cells.length; i++) {
           var part = make('div', 'compass__part'), text = make('p');
@@ -596,4 +596,28 @@ window.NCI_LINKS = window.NCI_LINKS || {
     range.addEventListener('input', count2);
     tool.append(lab, range, said); chart.insertAdjacentElement('afterend', tool); count2();
   }
+
+  // College sports brief: show the rules for one group of schools
+  body.querySelectorAll('.nf-matrix').forEach(function (table) {
+    var heads = Array.prototype.map.call(table.tHead.rows[0].cells, function (c) { return c.textContent.trim(); });
+    var rows = Array.prototype.slice.call(table.tBodies[0].rows), set = make('fieldset', 'matrix-pick'), told = make('p');
+    set.appendChild(make('legend', '', 'Show the rules for'));
+    told.setAttribute('role', 'status');
+    ['All schools'].concat(heads.slice(1)).forEach(function (name, col) {
+      var label = make('label'), radio = make('input');
+      radio.type = 'radio'; radio.name = 'matrix-pick'; radio.checked = col === 0;
+      radio.addEventListener('change', function () { pick(col); });
+      label.append(radio, document.createTextNode(' ' + name)); set.appendChild(label);
+    });
+    function pick(col) {
+      var n = { yes: 0, part: 0, no: 0 };
+      Array.prototype.forEach.call(table.rows, function (row) {
+        Array.prototype.forEach.call(row.cells, function (c, i) { c.classList.toggle('is-off', col > 0 && i > 0 && i !== col); });
+      });
+      table.classList.toggle('is-one', col > 0);
+      if (col) rows.forEach(function (row) { ['yes', 'part', 'no'].forEach(function (k) { if (row.cells[col].classList.contains('nf-' + k)) n[k]++; }); });
+      told.textContent = col ? heads[col] + ': ' + (n.yes === rows.length ? 'all ' + rows.length + ' rules would apply.' : n.yes + ' of these ' + rows.length + ' rules would apply' + (n.part ? ', ' + n.part + ' in part' : '') + ' and ' + n.no + ' would not.') : 'Pick a group to see only its rules.';
+    }
+    set.appendChild(told); table.insertAdjacentElement('beforebegin', set); pick(0);
+  });
 })();

@@ -8,15 +8,15 @@
   // Current public editions from the publication register; no historical or private links.
   // PDF and Word versions of the same study count once per page load.
   var keyDocuments = {
-    '/buy-outcomes-not-technology-2026-12-24': '/buy-outcomes-not-technology.html',
-    '/surveillance-pricing-michigan-2026-12-24': '/surveillance-pricing-michigan.html',
-    '/federal-college-sports-michigan-s4668-2026-12-24': '/federal-college-sports-michigan-s4668.html',
+    '/buy-outcomes-not-technology-2026-12-26': '/buy-outcomes-not-technology.html',
+    '/surveillance-pricing-michigan-2026-12-26': '/surveillance-pricing-michigan.html',
+    '/federal-college-sports-michigan-s4668-2026-12-26': '/federal-college-sports-michigan-s4668.html',
     '/federal-college-sports-michigan-s4668-2026-12-22': '/federal-college-sports-michigan-s4668.html',
     '/federal-college-sports-michigan-s4668-2026-12-20': '/federal-college-sports-michigan-s4668.html',
-    '/youth-sports-gambling-exposure-michigan-2026-12-24': '/youth-sports-gambling-exposure-michigan.html',
-    '/beyond-the-alert-gunshot-detection-2026-12-24': '/beyond-the-alert-gunshot-detection.html',
-    '/miui-transition-first-month-2026-12-24': '/miui-transition-first-month.html',
-    '/brief-prediction-markets-risk-ownership-2026-12-24': '/brief-prediction-markets-risk-ownership.html'
+    '/youth-sports-gambling-exposure-michigan-2026-12-26': '/youth-sports-gambling-exposure-michigan.html',
+    '/beyond-the-alert-gunshot-detection-2026-12-26': '/beyond-the-alert-gunshot-detection.html',
+    '/miui-transition-first-month-2026-12-26': '/miui-transition-first-month.html',
+    '/brief-prediction-markets-risk-ownership-2026-12-26': '/brief-prediction-markets-risk-ownership.html'
   }, clickedDocuments = Object.create(null);
   var page = location.pathname, canonical = document.querySelector('link[rel="canonical"]');
   var safePage = location.origin + page;
