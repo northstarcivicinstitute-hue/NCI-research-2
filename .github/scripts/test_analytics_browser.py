@@ -13,14 +13,14 @@ ORIGIN = "https://nciresearch.org"
 KEY = "nci.analytics.v2"
 ID = "G-TNP9QNW082"
 STUDY = "/buy-outcomes-not-technology-2026-12-26"
-COLLEGE_STUDY = "/federal-college-sports-michigan-s4668-2026-12-26"
+COLLEGE_STUDY = "/federal-college-sports-michigan-s4668-2026-12-27"
 CURRENT_EDITIONS = (
     ("/buy-outcomes-not-technology-2026-12-26", "/buy-outcomes-not-technology.html"),
     ("/surveillance-pricing-michigan-2026-12-26", "/surveillance-pricing-michigan.html"),
-    ("/federal-college-sports-michigan-s4668-2026-12-26", "/federal-college-sports-michigan-s4668.html"),
+    ("/federal-college-sports-michigan-s4668-2026-12-27", "/federal-college-sports-michigan-s4668.html"),
     ("/youth-sports-gambling-exposure-michigan-2026-12-26", "/youth-sports-gambling-exposure-michigan.html"),
     ("/beyond-the-alert-gunshot-detection-2026-12-26", "/beyond-the-alert-gunshot-detection.html"),
-    ("/miui-transition-first-month-2026-12-26", "/miui-transition-first-month.html"),
+    ("/miui-transition-first-month-2026-12-27", "/miui-transition-first-month.html"),
     ("/brief-prediction-markets-risk-ownership-2026-12-26", "/brief-prediction-markets-risk-ownership.html"),
 )
 

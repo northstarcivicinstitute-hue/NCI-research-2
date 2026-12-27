@@ -15,18 +15,18 @@
       "institution": "Northstar Civic Institute",
       "citation_publication_date": "2026/9/17",
       "original_publication": "2026-09-17",
-      "research_revision": "2026-12-26",
+      "research_revision": "2026-12-27",
       "report_number": null,
       "status": "scholarly candidate; indexing and peer review not established",
       "equivalent_pdf": {
-        "url": "https://nciresearch.org/federal-college-sports-michigan-s4668-2026-12-26.pdf",
+        "url": "https://nciresearch.org/federal-college-sports-michigan-s4668-2026-12-27.pdf",
         "verified_fulltext": true,
         "title": "What S.4668 Means for Michigan College Sports",
         "authors": [
           "NCI Research Division"
         ],
-        "research_revision": "2026-12-26",
-        "sha256": "223fbf6daf8da547ae1ec529c6f3b7581ea7db6862a8e31f7ec2932317927c5e"
+        "research_revision": "2026-12-27",
+        "sha256": "47bb94c50c0c87e13f87cb0e3deff2a66bb62fcd831c5d1721700e865a271004"
       },
       "existing_downloads": [
         "NCI_Federal_College_Sports_Framework_2026-09-30.docx",
@@ -46,15 +46,17 @@
         "federal-college-sports-michigan-s4668-2026-12-24.pdf",
         "federal-college-sports-michigan-s4668-2026-12-24.docx",
         "federal-college-sports-michigan-s4668-2026-12-26.pdf",
-        "federal-college-sports-michigan-s4668-2026-12-26.docx"
+        "federal-college-sports-michigan-s4668-2026-12-26.docx",
+        "federal-college-sports-michigan-s4668-2026-12-27.pdf",
+        "federal-college-sports-michigan-s4668-2026-12-27.docx"
       ],
-      "download_edition": "2026-12-26",
-      "edition_status": "December 26, 2026 edition: independent fact check, corrections and source updates. Earlier PDF and Word files remain available under their original names and bylines. Release requires separate owner approval.",
+      "download_edition": "2026-12-27",
+      "edition_status": "December 27, 2026 edition: one source citation corrected after the primary document was read; no finding changed. Earlier PDF and Word files remain available under their original names and bylines. Release requires separate owner approval.",
       "draft_pilot_identifier": "NCI-RR-2026-003",
       "equivalent_docx": {
-        "path": "federal-college-sports-michigan-s4668-2026-12-26.docx",
-        "sha256": "91244ea51cd2a3aa293ff3a50957b49a86f83381e80db78e4f5595848157b6fa",
-        "research_revision": "2026-12-26"
+        "path": "federal-college-sports-michigan-s4668-2026-12-27.docx",
+        "sha256": "b4d65668a321f73ba58b07810d034865bd6bc1beafed6a226f522e876c173688",
+        "research_revision": "2026-12-27"
       },
       "edition_source_commit": "2372f621874fe054a4d99bd8429921de547b0837"
     },
@@ -311,18 +313,18 @@
       "institution": "Northstar Civic Institute",
       "citation_publication_date": "2026/12/9",
       "original_publication": "2026-12-09",
-      "research_revision": "2026-12-26",
+      "research_revision": "2026-12-27",
       "report_number": null,
       "status": "scholarly candidate; indexing and peer review not established",
       "equivalent_pdf": {
-        "url": "https://nciresearch.org/miui-transition-first-month-2026-12-26.pdf",
+        "url": "https://nciresearch.org/miui-transition-first-month-2026-12-27.pdf",
         "verified_fulltext": true,
         "title": "Michigan's MiUI Transition: What the First Month Establishes",
         "authors": [
           "NCI Research Division"
         ],
-        "research_revision": "2026-12-26",
-        "sha256": "094b51b269db9d6091159a128de2a22e64a21ac8eba01f9251bb15e8959b95bf"
+        "research_revision": "2026-12-27",
+        "sha256": "87ffb2d581566353f200fcf362721e03c3eec3f7d2d6ac51c9f96ea62184154e"
       },
       "existing_downloads": [
         "miui-transition-first-month-2026-12-09.pdf",
@@ -330,15 +332,17 @@
         "miui-transition-first-month-2026-12-24.pdf",
         "miui-transition-first-month-2026-12-24.docx",
         "miui-transition-first-month-2026-12-26.pdf",
-        "miui-transition-first-month-2026-12-26.docx"
+        "miui-transition-first-month-2026-12-26.docx",
+        "miui-transition-first-month-2026-12-27.pdf",
+        "miui-transition-first-month-2026-12-27.docx"
       ],
-      "download_edition": "2026-12-26",
-      "edition_status": "December 26, 2026 edition: independent fact check, corrections and source updates. Earlier PDF and Word files remain available under their original names and bylines. Release requires separate owner approval.",
+      "download_edition": "2026-12-27",
+      "edition_status": "December 27, 2026 edition: one source citation corrected after the primary document was read; no finding changed. Earlier PDF and Word files remain available under their original names and bylines. Release requires separate owner approval.",
       "draft_pilot_identifier": "NCI-RR-2026-001",
       "equivalent_docx": {
-        "path": "miui-transition-first-month-2026-12-26.docx",
-        "sha256": "13542f52722ccf370ba491fe49be91f303e15fd7807479ccc408072ae161ecbc",
-        "research_revision": "2026-12-26"
+        "path": "miui-transition-first-month-2026-12-27.docx",
+        "sha256": "0e7b9d367b3b2b071be27e501bf3b8f9fcdfd39a8ffc356ab79337bed651a35f",
+        "research_revision": "2026-12-27"
       },
       "edition_source_commit": "2372f621874fe054a4d99bd8429921de547b0837"
     }
@@ -748,6 +752,26 @@
       "path": "miui-transition-first-month-2026-12-24.docx",
       "git_blob_sha1": "23aac9059dcbd7023106e84b150b204f8c81213b",
       "bytes": 45715
+    },
+    {
+      "path": "federal-college-sports-michigan-s4668-2026-12-26.pdf",
+      "git_blob_sha1": "1daef4810f280a14f32b8f3fd974364516fe56fe",
+      "bytes": 393066
+    },
+    {
+      "path": "federal-college-sports-michigan-s4668-2026-12-26.docx",
+      "git_blob_sha1": "517c699ba033d694d74b434f2a0ae30ad48bea25",
+      "bytes": 133718
+    },
+    {
+      "path": "miui-transition-first-month-2026-12-26.pdf",
+      "git_blob_sha1": "afc77f4d71a1e16c5f58b4d97c67a91e0866533a",
+      "bytes": 112059
+    },
+    {
+      "path": "miui-transition-first-month-2026-12-26.docx",
+      "git_blob_sha1": "8c9a8cd8acdb417995c6a28e4c540177e8bbc4e0",
+      "bytes": 45832
     }
   ],
   "held_archives": [

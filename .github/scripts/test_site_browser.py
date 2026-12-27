@@ -105,10 +105,10 @@ def check_copy(browser):
     context, missing = context_for(browser)
     context.grant_permissions(["clipboard-read","clipboard-write"], origin=ORIGIN)
     page = context.new_page()
-    for path, date, author in (("/miui-transition-first-month.html","updated December 26, 2026","NCI Research Division"),
+    for path, date, author in (("/miui-transition-first-month.html","updated December 27, 2026","NCI Research Division"),
                                ("/buy-outcomes-not-technology.html","updated December 26, 2026","NCI Research Division"),
                                ("/youth-sports-gambling-exposure-michigan.html","updated December 26, 2026","NCI Research Division"),
-                               ("/federal-college-sports-michigan-s4668.html","updated December 26, 2026","NCI Research Division")):
+                               ("/federal-college-sports-michigan-s4668.html","updated December 27, 2026","NCI Research Division")):
         open_page(page,path+"?tracking=synthetic#test")
         button = page.get_by_role("button",name="Cite this brief")
         button.focus()
