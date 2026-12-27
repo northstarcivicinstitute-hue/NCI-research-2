@@ -163,7 +163,7 @@ test('key documents count once per study and send no file details',()=>{
 });
 test('current college sports PDF and Word count once per study, not per format',()=>{
   const a=setup({path:'/briefs.html',choice:'allow',research:false});
-  a.click('/federal-college-sports-michigan-s4668-2026-12-26.pdf','PDF');a.click('/federal-college-sports-michigan-s4668-2026-12-26.docx','Word');
+  a.click('/federal-college-sports-michigan-s4668-2026-12-27.pdf','PDF');a.click('/federal-college-sports-michigan-s4668-2026-12-27.docx','Word');
   a.click('/NCI_Federal_College_Sports_Framework_2026-09-30.pdf','Historical PDF');
   a.click('/NCI_Federal_College_Sports_Framework_2026-12-10_Rev2.pdf','Institutional PDF');
   assert.deepEqual(a.events().map(x=>x[1]),['page_view','research_document_click']);
@@ -197,7 +197,7 @@ const currentEditions = [
     "/surveillance-pricing-michigan.html"
   ],
   [
-    "/federal-college-sports-michigan-s4668-2026-12-26",
+    "/federal-college-sports-michigan-s4668-2026-12-27",
     "/federal-college-sports-michigan-s4668.html"
   ],
   [
@@ -209,7 +209,7 @@ const currentEditions = [
     "/beyond-the-alert-gunshot-detection.html"
   ],
   [
-    "/miui-transition-first-month-2026-12-26",
+    "/miui-transition-first-month-2026-12-27",
     "/miui-transition-first-month.html"
   ],
   [
