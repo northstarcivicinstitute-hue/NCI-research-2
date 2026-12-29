@@ -122,18 +122,18 @@
       "institution": "Northstar Civic Institute",
       "citation_publication_date": "2026/10/21",
       "original_publication": "2026-10-21",
-      "research_revision": "2026-12-27",
+      "research_revision": "2026-12-28",
       "report_number": null,
       "status": "scholarly candidate; indexing and peer review not established",
       "equivalent_pdf": {
-        "url": "https://nciresearch.org/brief-prediction-markets-risk-ownership-2026-12-27.pdf",
+        "url": "https://nciresearch.org/brief-prediction-markets-risk-ownership-2026-12-28.pdf",
         "verified_fulltext": true,
         "title": "Who Owns the Risk? Sports Event Contracts in Michigan",
         "authors": [
           "NCI Research Division"
         ],
-        "research_revision": "2026-12-27",
-        "sha256": "6ee5b3f58ce33a5fef1a9e2dd329cb98dd19dfc4979aff0d41958040f1864125"
+        "research_revision": "2026-12-28",
+        "sha256": "018dacb7b9e515a983b0b495cc02164aed4c3fd4ddc142176afd6ab1f7afd6cc"
       },
       "existing_downloads": [
         "brief-prediction-markets-risk-ownership-2026-12-10.pdf",
@@ -153,15 +153,17 @@
         "brief-prediction-markets-risk-ownership-2026-12-26.pdf",
         "brief-prediction-markets-risk-ownership-2026-12-26.docx",
         "brief-prediction-markets-risk-ownership-2026-12-27.pdf",
-        "brief-prediction-markets-risk-ownership-2026-12-27.docx"
+        "brief-prediction-markets-risk-ownership-2026-12-27.docx",
+        "brief-prediction-markets-risk-ownership-2026-12-28.pdf",
+        "brief-prediction-markets-risk-ownership-2026-12-28.docx"
       ],
-      "download_edition": "2026-12-27",
-      "edition_status": "December 27, 2026 edition: source check; three descriptions corrected and official records added; ownership ratings unchanged. Earlier PDF and Word files remain available under their original names and bylines. Release requires separate owner approval.",
+      "download_edition": "2026-12-28",
+      "edition_status": "December 28, 2026 edition: Michigan VIP accountability extension, primary-source corrections and New Jersey comparator; eight ownership ratings unchanged. Earlier PDF and Word files remain available under their original names and bylines.",
       "draft_pilot_identifier": "NCI-RR-2026-002",
       "equivalent_docx": {
-        "path": "brief-prediction-markets-risk-ownership-2026-12-27.docx",
-        "sha256": "7cd8cd3a46e415f7623fca616a9935a35e79c2a3be28c10452da25a3e8095744",
-        "research_revision": "2026-12-27"
+        "path": "brief-prediction-markets-risk-ownership-2026-12-28.docx",
+        "sha256": "69c44a84e83a1aca8be4c8d4c747c7d39939ad8d952c4c7408e8b4a0989befbd",
+        "research_revision": "2026-12-28"
       },
       "edition_source_commit": "b56d3ca310d405011257e471b6600baab389709a"
     },
@@ -844,6 +846,16 @@
       "path": "beyond-the-alert-gunshot-detection-2026-12-26.docx",
       "git_blob_sha1": "96f5b69ef6d04e50f454b45479acdfbce43cbf0c",
       "bytes": 52062
+    },
+    {
+      "path": "brief-prediction-markets-risk-ownership-2026-12-27.pdf",
+      "git_blob_sha1": "9f02ffa44ca5aae8cc92bbe707f5db9e0b82a1e0",
+      "bytes": 643489
+    },
+    {
+      "path": "brief-prediction-markets-risk-ownership-2026-12-27.docx",
+      "git_blob_sha1": "54a88ca4937216777d15517698844f5116f99896",
+      "bytes": 294214
     }
   ],
   "held_archives": [
