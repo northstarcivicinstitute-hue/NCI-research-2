@@ -193,7 +193,7 @@ const currentEditions = [
     "/buy-outcomes-not-technology.html"
   ],
   [
-    "/surveillance-pricing-michigan-2026-12-27",
+    "/surveillance-pricing-michigan-2026-12-28",
     "/surveillance-pricing-michigan.html"
   ],
   [
@@ -264,6 +264,7 @@ test('retired December and November pairs stay excluded on each article and in t
     ['/federal-college-sports-michigan-s4668-2026-12-10','/federal-college-sports-michigan-s4668.html'],
     ['/youth-sports-gambling-exposure-michigan-2026-11-17','/youth-sports-gambling-exposure-michigan.html'],
     ['/surveillance-pricing-michigan-2026-11-18','/surveillance-pricing-michigan.html'],
+    ['/surveillance-pricing-michigan-2026-12-27','/surveillance-pricing-michigan.html'],
     ['/buy-outcomes-not-technology-2026-12-13','/buy-outcomes-not-technology.html'],
     ['/buy-outcomes-not-technology-2026-12-20','/buy-outcomes-not-technology.html'],
   ]){
