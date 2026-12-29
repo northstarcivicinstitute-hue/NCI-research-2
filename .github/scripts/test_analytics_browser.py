@@ -16,7 +16,7 @@ STUDY = "/buy-outcomes-not-technology-2026-12-27"
 COLLEGE_STUDY = "/federal-college-sports-michigan-s4668-2026-12-27-rev2"
 CURRENT_EDITIONS = (
     ("/buy-outcomes-not-technology-2026-12-27", "/buy-outcomes-not-technology.html"),
-    ("/surveillance-pricing-michigan-2026-12-27", "/surveillance-pricing-michigan.html"),
+    ("/surveillance-pricing-michigan-2026-12-28", "/surveillance-pricing-michigan.html"),
     ("/federal-college-sports-michigan-s4668-2026-12-27-rev2", "/federal-college-sports-michigan-s4668.html"),
     ("/youth-sports-gambling-exposure-michigan-2026-12-27", "/youth-sports-gambling-exposure-michigan.html"),
     ("/beyond-the-alert-gunshot-detection-2026-12-27", "/beyond-the-alert-gunshot-detection.html"),
