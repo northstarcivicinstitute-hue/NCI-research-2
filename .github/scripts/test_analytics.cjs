@@ -213,7 +213,7 @@ const currentEditions = [
     "/miui-transition-first-month.html"
   ],
   [
-    "/brief-prediction-markets-risk-ownership-2026-12-27",
+    "/brief-prediction-markets-risk-ownership-2026-12-28",
     "/brief-prediction-markets-risk-ownership.html"
   ]
 ];
