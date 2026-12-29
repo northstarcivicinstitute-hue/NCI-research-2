@@ -9,7 +9,7 @@
   // PDF and Word versions of the same study count once per page load.
   var keyDocuments = {
     '/buy-outcomes-not-technology-2026-12-27': '/buy-outcomes-not-technology.html',
-    '/surveillance-pricing-michigan-2026-12-27': '/surveillance-pricing-michigan.html',
+    '/surveillance-pricing-michigan-2026-12-28': '/surveillance-pricing-michigan.html',
     '/federal-college-sports-michigan-s4668-2026-12-27-rev2': '/federal-college-sports-michigan-s4668.html',
     '/federal-college-sports-michigan-s4668-2026-12-22': '/federal-college-sports-michigan-s4668.html',
     '/federal-college-sports-michigan-s4668-2026-12-20': '/federal-college-sports-michigan-s4668.html',
