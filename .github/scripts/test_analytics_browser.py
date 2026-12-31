@@ -21,7 +21,7 @@ CURRENT_EDITIONS = (
     ("/youth-sports-gambling-exposure-michigan-2026-12-27", "/youth-sports-gambling-exposure-michigan.html"),
     ("/beyond-the-alert-gunshot-detection-2026-12-27", "/beyond-the-alert-gunshot-detection.html"),
     ("/miui-transition-first-month-2026-12-27", "/miui-transition-first-month.html"),
-    ("/brief-prediction-markets-risk-ownership-2026-12-28", "/brief-prediction-markets-risk-ownership.html"),
+    ("/brief-prediction-markets-risk-ownership-2026-12-30", "/brief-prediction-markets-risk-ownership.html"),
 )
 
 HOME_LINKS = (("camera", True), ("data_center", True), ("youth_sports", True), ("next_play", False))
@@ -58,9 +58,9 @@ def check_home_interest(context, events, page, ready):
     for item in interest():
         assert item["params"] == {"page_location": ORIGIN + "/", "page_path": "/", "page_referrer": ""}, item
     assert "synthetic" not in str(events())
-    # The youth sports brief under Latest research is not a "What we study" heading.
+    # A sports brief under Latest research is not a "What we study" heading.
     count = len(interest())
-    page.locator('#briefs a[href="/youth-sports-gambling-exposure-michigan.html"]').first.focus()
+    page.locator('#briefs a[href="/brief-prediction-markets-risk-ownership.html"]').first.focus()
     page.keyboard.press("Enter")
     assert len(interest()) == count
     # Scrolling into view counts a display without any selection.
