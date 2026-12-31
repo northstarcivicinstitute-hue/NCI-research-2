@@ -58,9 +58,9 @@ def check_home_interest(context, events, page, ready):
     for item in interest():
         assert item["params"] == {"page_location": ORIGIN + "/", "page_path": "/", "page_referrer": ""}, item
     assert "synthetic" not in str(events())
-    # The youth sports brief under Latest research is not a "What we study" heading.
+    # A sports brief under Latest research is not a "What we study" heading.
     count = len(interest())
-    page.locator('#briefs a[href="/youth-sports-gambling-exposure-michigan.html"]').first.focus()
+    page.locator('#briefs a[href="/brief-prediction-markets-risk-ownership.html"]').first.focus()
     page.keyboard.press("Enter")
     assert len(interest()) == count
     # Scrolling into view counts a display without any selection.
