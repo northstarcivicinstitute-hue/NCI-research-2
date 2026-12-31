@@ -26,7 +26,7 @@ main p{margin:0}
 .lane svg{width:45px;height:45px;stroke:var(--navy);color:var(--gold);fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 .lane p,.brief p{color:var(--grey);margin:12px 0 18px}
 .lane h3{margin-top:15px}
-.lane h3 a:after,.brief h3 a:after{content:' →';font:550 19px "DM Sans";color:var(--link)}
+.lane h3 a:after,.brief h3 a:after{content:'\2060\a0→';font:550 19px "DM Sans";color:var(--link)}
 .smalllinks{margin-top:auto;display:flex;gap:18px;font-size:15px;color:var(--link);font-weight:650}
 #briefs{padding:56px 0 64px}
 .brief{padding:20px 0 0;border-top:1px solid #b2c0ce}
