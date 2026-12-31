@@ -8,7 +8,7 @@
    givingUrl: your online donation page (Zeffy, Givebutter, etc.)
    ==================================================================== */
 window.NCI_LINKS = window.NCI_LINKS || {
-  newsletterAction: 'https://buttondown.com/api/emails/embed-subscribe/donavan',
+  newsletterAction: 'https://buttondown.com/api/emails/embed-subscribe/nciresearch',
   newsletterField: 'email',
   givingUrl: ''
 };
