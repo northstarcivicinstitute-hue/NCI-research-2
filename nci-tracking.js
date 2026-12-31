@@ -16,7 +16,7 @@
     '/youth-sports-gambling-exposure-michigan-2026-12-27': '/youth-sports-gambling-exposure-michigan.html',
     '/beyond-the-alert-gunshot-detection-2026-12-27': '/beyond-the-alert-gunshot-detection.html',
     '/miui-transition-first-month-2026-12-27': '/miui-transition-first-month.html',
-    '/brief-prediction-markets-risk-ownership-2026-12-28': '/brief-prediction-markets-risk-ownership.html'
+    '/brief-prediction-markets-risk-ownership-2026-12-30': '/brief-prediction-markets-risk-ownership.html'
   }, clickedDocuments = Object.create(null);
   var page = location.pathname, canonical = document.querySelector('link[rel="canonical"]');
   var safePage = location.origin + page;
