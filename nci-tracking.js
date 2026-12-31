@@ -216,6 +216,7 @@
   document.addEventListener('submit',function (e) {
     var form = e.target;
     if (enabled && form && form.matches('[data-subscribe]') && form.checkValidity()) fire('newsletter_intent_click');
+    if (enabled && form && form.matches('[data-briefing]') && form.checkValidity()) fire('briefing_request_click');
   },true);
 
   function button(label, handler) {

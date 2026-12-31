@@ -3390,3 +3390,4 @@ details.edition-note > summary { padding-block: 11px; cursor: pointer; }
   figure figcaption[style] { color: #b9c4d4 !important; }
   svg:has([fill="#172b4f"]) { background: #fff; border-radius: 8px; }
 }
+#briefing-form textarea.subscribe-form__input { min-height: 120px; padding-block: 10px; resize: vertical; }
