@@ -27,7 +27,7 @@
 .vc-pay label{display:grid;grid-template-columns:20px 120px 1fr;gap:10px;align-items:center;min-height:44px;cursor:pointer}
 .vc-pay input{width:18px;height:18px;accent-color:#1b2a4a}
 .vc-pay label:has(input:focus-visible){outline:3px solid #3a5a94;outline-offset:2px}
-.vc-two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.vc-two h4{margin:0 0 6px;font-size:1rem}.vc-two ul{margin:0;padding-left:1.1rem}
+.vc-two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.vc-two h3{margin:0 0 6px;font:700 1rem/1.4 "DM Sans",sans-serif}.vc-two ul{margin:0;padding-left:1.1rem}
 .vc-q{margin:0;padding:12px 0;border:0;border-top:1px solid var(--nci-line)}.vc-q legend{float:left;width:100%;padding:0;margin:0 0 6px;font-weight:650}
 .vc-q label{display:inline-flex;align-items:center;gap:7px;min-height:44px;margin-right:18px}.vc-q input{width:20px;height:20px;accent-color:#1b2a4a}
 .vc-q div{clear:both}
@@ -110,7 +110,7 @@ var ct={all:'Taylor is listed with more video cameras than plate readers. Sagina
 function count(){var v=val('vccount');['p','v'].forEach(function(k){Array.prototype.forEach.call(document.querySelectorAll('.vc-row--'+k),function(e){e.hidden=v!=='all'&&v!==k;});});$('vc-countout').textContent=ct[v];}
 each('vccount',function(r){r.addEventListener('change',count);});
 var rows=$('vc-appr-table').querySelectorAll('tbody tr'),out=$('vc-appr-out');$('vc-appr-table').hidden=true;
-function appr(){var c=rows[+val('vcap')].cells;out.textContent='';[['The record says',c[2]],['Not stated in what NCI read',c[3]]].forEach(function(x){var d=document.createElement('div'),h=document.createElement('h4'),p=document.createElement('p');h.textContent=x[0];p.textContent=x[1].textContent;d.append(h,p);out.append(d);});}
+function appr(){var c=rows[+val('vcap')].cells;out.textContent='';[['The record says',c[2]],['Not stated in what NCI read',c[3]]].forEach(function(x){var d=document.createElement('div'),h=document.createElement('h3'),p=document.createElement('p');h.textContent=x[0];p.textContent=x[1].textContent;d.append(h,p);out.append(d);});}
 each('vcap',function(r){r.addEventListener('change',appr);});
 var sets=$('vc-check').querySelectorAll('.vc-q');
 function open(){var yes=0,o=[];Array.prototype.forEach.call(sets,function(f,i){if(val('vcq'+i)==='yes')yes++;else o.push(f.querySelector('legend').textContent.replace(/^\d+\. /,''));});return{yes:yes,o:o};}
