@@ -640,3 +640,16 @@ window.NCI_LINKS = window.NCI_LINKS || {
     set.appendChild(told); table.insertAdjacentElement('beforebegin', set); pick(0);
   });
 })();
+
+// Briefing request: builds an email in the visitor's own app. Nothing is sent or stored by this page.
+(function () {
+  var f = document.querySelector('form[data-briefing]');
+  if (!f) return;
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = function (id) { return document.getElementById(id).value.trim(); };
+    var body = 'Organization and role: ' + v('bf-org') + '\n\nTopic: ' + v('bf-topic') + '\n\nDecision: ' + v('bf-q') + '\n\nTiming: ' + (v('bf-when') || 'Not stated') + '\n';
+    location.href = 'mailto:research@nciresearch.org?subject=' + encodeURIComponent('NCI institutional briefing') + '&body=' + encodeURIComponent(body);
+    document.getElementById('bf-note').textContent = 'Your email app should now be open. If it is not, email research@nciresearch.org.';
+  });
+})();
