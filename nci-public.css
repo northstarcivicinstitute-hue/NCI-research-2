@@ -1851,6 +1851,8 @@ p, li, dd { text-wrap: pretty; }
 html:not(.js) .js-only { display: none !important; }
 .page-subscribe { padding: 0 0 56px; }
 .page-subscribe .watch-subscribe { max-width: 780px; }
+.page-subscribe__more { margin: 20px 0 0; }
+.page-subscribe .brief-actions { margin-top: 10px; }
 .watch-subscribe h2 { margin: 0 0 12px; font-size: clamp(1.35rem, 5vw, 1.7rem); }
 .give-online { width: 100%; justify-content: center; margin: 4px 0 10px; }
 .give-email { font-weight: 700; }
