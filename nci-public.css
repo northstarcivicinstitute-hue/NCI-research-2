@@ -2689,6 +2689,11 @@ details.edition-note > summary { padding-block: 11px; cursor: pointer; }
 .fold[open] > summary::before { content: "\2212"; }
 .fold .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .fold__body { padding-top: 8px; }
+.brief-hero .meta-row + .tags { margin-top: 12px; }
+@media screen and (max-width: 760px) {
+  .table-wrap #study-list#study-list tr { padding-inline: 14px; }
+  .table-wrap[aria-label^="NCI research, current"] table { width: 100%; }
+}
 .fold__body > p, .fold__body > ul { max-width: 72ch; margin: 0 0 12px; }
 .watch-topics { display: grid; gap: 20px; }
 .watch-topic { display: grid; gap: 14px 32px; padding: 24px; border: 1px solid var(--nci-line); border-top: 4px solid #c5a55a; border-radius: 12px; background: #fff; }

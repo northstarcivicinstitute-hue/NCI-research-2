@@ -283,6 +283,20 @@ window.NCI_LINKS = window.NCI_LINKS || {
     return el;
   }
 
+  // Tuck long lists of earlier files under the current ones
+  Array.prototype.forEach.call(document.querySelectorAll('main p.muted'), function (p) {
+    if (!/^Current PDF and Word files/.test(p.textContent.trim()) || p.querySelectorAll('a').length < 6) return;
+    var at = Array.prototype.filter.call(p.childNodes, function (n) { return n.nodeType === 3 && /Earlier (files|editions): /.test(n.data); })[0];
+    if (!at) return;
+    var cut = at.splitText(at.data.search(/Earlier (files|editions): /));
+    cut.data = cut.data.replace(/^Earlier (files|editions): /, '');
+    var fold = make('details', 'fold'), rest = make('p', 'muted fold__body');
+    fold.appendChild(make('summary', '', 'Earlier files'));
+    while (cut) { var next = cut.nextSibling; rest.appendChild(cut); cut = next; }
+    fold.appendChild(rest);
+    p.after(fold);
+  });
+
   // Current section in the outline
   var toc = Array.prototype.slice.call(document.querySelectorAll('aside.brief-toc a[href^="#"], nav.brief-toc a[href^="#"]'));
   var spots = toc.map(function (a) { return document.getElementById(a.hash.slice(1)); });
