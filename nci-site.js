@@ -249,6 +249,11 @@ window.NCI_LINKS = window.NCI_LINKS || {
     for (var d = target.closest('details'); d; d = d.parentElement && d.parentElement.closest('details')) {
       if (!d.open) { d.open = true; opened = true; }
     }
+    // A link to a topic or section opens its own fold too.
+    if (target.matches('.watch-topic, .library-group')) {
+      var own = target.querySelector('details.fold');
+      if (own && !own.open) { own.open = true; opened = true; }
+    }
     if (opened) target.scrollIntoView();
   }
   window.addEventListener('hashchange', reveal);
@@ -258,7 +263,7 @@ window.NCI_LINKS = window.NCI_LINKS || {
     if (a && a.pathname === location.pathname && a.hash && a.hash === location.hash) reveal();
   });
   window.addEventListener('beforeprint', function () {
-    document.querySelectorAll('details.evidence-log:not([open]), .correction-list details:not([open])').forEach(function (d) { d.open = true; d.setAttribute('data-print-open', ''); });
+    document.querySelectorAll('details.evidence-log:not([open]), details.fold:not([open]), .correction-list details:not([open])').forEach(function (d) { d.open = true; d.setAttribute('data-print-open', ''); });
   });
   window.addEventListener('afterprint', function () {
     document.querySelectorAll('details[data-print-open]').forEach(function (d) { d.open = false; d.removeAttribute('data-print-open'); });
