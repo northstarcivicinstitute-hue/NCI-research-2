@@ -386,6 +386,17 @@ def check_themes(browser):
         assert not missing, missing
         context.close()
 
+def check_dark_focus(browser):
+    """Explorer choices keep a light keyboard focus ring on their navy panel in dark mode."""
+    context, missing = context_for(browser)
+    page = context.new_page(); page.emulate_media(color_scheme="dark")
+    for path, picks in (("/brief-prediction-markets-risk-ownership.html",".compass__picks"),("/surveillance-pricing-michigan.html",".price-demo__picks")):
+        open_page(page,path)
+        page.locator(picks).first.get_by_role("radio").first.focus(); page.keyboard.press("ArrowRight")
+        expect(page.locator(picks+" label:has(input:focus)")).to_have_css("outline-color","rgb(255, 255, 255)")
+    assert not missing, missing
+    context.close()
+
 def check_theme_button(browser):
     """The light/dark button overrides the device, is remembered, and hands control back."""
     paper = lambda page: sum(map(int,re.findall(r"\d+",page.evaluate("getComputedStyle(document.body).backgroundColor"))[:3])) < 150
@@ -582,6 +593,7 @@ def main(browser):
     check_reading(browser)
     check_records(browser)
     check_themes(browser)
+    check_dark_focus(browser)
     check_theme_button(browser)
     check_tools(browser)
     print("PASS source previews, phone tables, table filter, score sheet and collapsed-section links")

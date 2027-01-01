@@ -542,7 +542,7 @@ window.NCI_LINKS = window.NCI_LINKS || {
       clearTimeout(wait); if (sum.textContent) wait = setTimeout(say, 300); else say();
     };
     sum.setAttribute('role', 'status'); [range, exact].forEach(function (x) { x.addEventListener('input', function () { judge(x); }); }); judge(range);
-    tester.append(reach, range, typed, trio, sum, make('p', 'price-demo__note', 'This compares audience limits only. The bills never became law. The two codes are voluntary and apply to companies that adopted them.'));
+    tester.append(reach, range, typed, trio, sum, make('p', 'price-demo__note', 'This compares audience limits only. The bills never became law. The two codes are industry rules for each group\u2019s members, not law.'));
     var adFinder = adBillsTable.previousElementSibling;
     (adFinder && adFinder.classList.contains('table-tools') ? adFinder : adBillsTable).insertAdjacentElement('beforebegin', tester);
   }

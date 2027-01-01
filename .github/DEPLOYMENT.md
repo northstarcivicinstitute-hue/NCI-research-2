@@ -26,8 +26,8 @@ pencil icon) instead of uploading them from a ZIP.
 The site follows each visitor's device setting. The dark colors at the end of
 `nci-public.css` and `nci-home.css` are generated from the normal rules above
 them. After changing a color, run `python3 .github/scripts/make_dark_css.py`
-and commit the result. Skipping that step does not break the site; the new
-color just will not have a dark version yet.
+and commit the result. Never edit the generated part by hand: put adjustments in
+`EXTRA` inside that script. **Site check** fails if the two do not match.
 
 ## After every upload
 
