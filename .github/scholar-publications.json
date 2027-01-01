@@ -126,14 +126,14 @@
       "report_number": null,
       "status": "scholarly candidate; indexing and peer review not established",
       "equivalent_pdf": {
-        "url": "https://nciresearch.org/brief-prediction-markets-risk-ownership-2027-01-01.pdf",
+        "url": "https://nciresearch.org/brief-prediction-markets-risk-ownership-2027-01-01-corrected.pdf",
         "verified_fulltext": true,
         "title": "Who Owns the Risk? Sports Event Contracts in Michigan",
         "authors": [
           "NCI Research Division"
         ],
         "research_revision": "2027-01-01",
-        "sha256": "e42832c6381244e021cdd0410253eb88b6175c8642fbd2cd627e656a4f9bf0f2"
+        "sha256": "acf337b01068c0e45e6b2995e09303814b5a7b74ebce8aac3cb2434a08ccb48e"
       },
       "existing_downloads": [
         "brief-prediction-markets-risk-ownership-2026-12-10.pdf",
@@ -161,14 +161,16 @@
         "brief-prediction-markets-risk-ownership-2026-12-31.pdf",
         "brief-prediction-markets-risk-ownership-2026-12-31.docx",
         "brief-prediction-markets-risk-ownership-2027-01-01.pdf",
-        "brief-prediction-markets-risk-ownership-2027-01-01.docx"
+        "brief-prediction-markets-risk-ownership-2027-01-01.docx",
+        "brief-prediction-markets-risk-ownership-2027-01-01-corrected.pdf",
+        "brief-prediction-markets-risk-ownership-2027-01-01-corrected.docx"
       ],
       "download_edition": "2027-01-01",
-      "edition_status": "January 1, 2027 edition: corrects the section on expired Senate Bills 713 and 714 and the stated basis for the sportsbook advertising rating; no ownership rating changed. Earlier PDF and Word files remain available under their original names and bylines.",
+      "edition_status": "January 1, 2027 edition, with a second set of corrections made the same day: restraining-order date, a reported loss figure, local sign limits, paid-promoter licensing, the limits of the committee record and the grid graphic; no ownership rating changed. The January 1 files from before the second correction and all earlier PDF and Word files remain available under their original names and bylines.",
       "draft_pilot_identifier": "NCI-RR-2026-002",
       "equivalent_docx": {
-        "path": "brief-prediction-markets-risk-ownership-2027-01-01.docx",
-        "sha256": "2e758198df92f13c028adad3c5b68c54994acb2eb91912f6a2ca45c3fbad41fe",
+        "path": "brief-prediction-markets-risk-ownership-2027-01-01-corrected.docx",
+        "sha256": "82f618c63225a0f5061816ca3eafdb4cdb0f82caa353677e3f314a3197894f69",
         "research_revision": "2027-01-01"
       },
       "edition_source_commit": "c64a20e99f5cb8af22da541034d51ca0098b1517"
@@ -904,6 +906,16 @@
       "path": "brief-prediction-markets-risk-ownership-2026-12-31.docx",
       "git_blob_sha1": "48085e354f8dcbb3e97ef5415b711d32d782f730",
       "bytes": 301786
+    },
+    {
+      "path": "brief-prediction-markets-risk-ownership-2027-01-01.pdf",
+      "git_blob_sha1": "cd5d7b89fc38e45fa111ff43236f93bd182c5d8c",
+      "bytes": 762511
+    },
+    {
+      "path": "brief-prediction-markets-risk-ownership-2027-01-01.docx",
+      "git_blob_sha1": "bb0e17cae304f9aee169a2a138ba428b0eeed5f0",
+      "bytes": 303702
     }
   ],
   "held_archives": [

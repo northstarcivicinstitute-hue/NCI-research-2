@@ -513,6 +513,54 @@ window.NCI_LINKS = window.NCI_LINKS || {
     adsTable.insertAdjacentElement('beforebegin', demo);
   }
 
+  // Risk brief: one audience, three ad tests. Figures match the sourced text in that section.
+  var adBills = document.getElementById('ad-bills'), adBillsTable = adBills && adBills.querySelector('.table-wrap');
+  if (adBillsTable) {
+    var tests = [['Expired Michigan bills', 30, 'Up to 30% could be under 21'], ['American Gaming Association code', 26.4, 'Up to 26.4% can be under 21'], ['Responsible Online Gaming Association code', 25, 'Up to 25% can be below legal age, which is 21 in Michigan']];
+    var tester = make('fieldset', 'price-demo ad-test'), reach = make('label', 'ad-test__label'), range = make('input'), now = make('strong'), trio = make('div', 'price-demo__pair ad-test__cards'), sum = make('p', 'price-demo__why');
+    tester.appendChild(make('legend', '', 'Try it: would this audience pass?'));
+    range.type = 'range'; range.min = 0; range.max = 60; range.step = 1; range.value = 28; range.id = 'ad-test-range'; reach.htmlFor = range.id;
+    reach.append(document.createTextNode('Share of the audience expected to be under 21: '), now);
+    var results = tests.map(function (t) {
+      var card = make('div', 'price-demo__card'), verdict = make('span', 'ad-test__verdict');
+      card.append(make('strong', '', t[0]), verdict, make('span', '', t[2])); trio.appendChild(card);
+      return verdict;
+    });
+    var judge = function () {
+      var v = +range.value, passed = 0;
+      now.textContent = v + '%'; range.setAttribute('aria-valuetext', v + ' percent');
+      tests.forEach(function (t, i) {
+        var ok = v <= t[1]; if (ok) passed++;
+        results[i].textContent = ok ? 'Within the limit' : 'Over the limit'; results[i].classList.toggle('is-over', !ok);
+      });
+      sum.textContent = 'At ' + v + '%, this audience would be within ' + passed + ' of 3 limits. NCI found no audience limit in Michigan\u2019s sportsbook rules today.';
+    };
+    sum.setAttribute('role', 'status'); range.addEventListener('input', judge); judge();
+    tester.append(reach, range, trio, sum, make('p', 'price-demo__note', 'This compares audience limits only. The bills never became law. The two codes are voluntary and apply to companies that adopted them.'));
+    var adFinder = adBillsTable.previousElementSibling;
+    (adFinder && adFinder.classList.contains('table-tools') ? adFinder : adBillsTable).insertAdjacentElement('beforebegin', tester);
+  }
+
+  // Timelines with topics: show one thread at a time
+  body.querySelectorAll('.viz-timeline').forEach(function (wrap) {
+    var rows = Array.prototype.slice.call(wrap.querySelectorAll('tr[data-topic]')); if (!rows.length) return;
+    var set = make('fieldset', 'topic-filter'), count = make('span', 'topic-filter__count'), finder = wrap.previousElementSibling;
+    if (finder && finder.classList.contains('table-tools')) finder.remove();
+    set.appendChild(make('legend', '', 'Show events about'));
+    var pick = function (key) {
+      var shown = 0;
+      rows.forEach(function (r) { var hit = !key || r.dataset.topic.split(' ').indexOf(key) > -1; r.classList.toggle('is-filtered', !hit); if (hit) shown++; });
+      count.textContent = shown + ' of ' + rows.length + ' events';
+    };
+    [['', 'Everything'], ['mi', 'Michigan'], ['court', 'Federal courts'], ['cftc', 'CFTC']].forEach(function (c, i) {
+      var l = make('label'), r = make('input'); r.type = 'radio'; r.name = 'timeline-topic'; r.checked = !i;
+      r.addEventListener('change', function () { pick(c[0]); });
+      l.append(r, make('span', '', c[1])); set.appendChild(l);
+    });
+    count.setAttribute('role', 'status'); set.appendChild(count); pick('');
+    wrap.insertAdjacentElement('beforebegin', set);
+  });
+
   // Compass explorer: a table or outline as a clickable star, with the original one click away
   var NS = 'http://www.w3.org/2000/svg', roses = 0;
   function explorer(title, items) {

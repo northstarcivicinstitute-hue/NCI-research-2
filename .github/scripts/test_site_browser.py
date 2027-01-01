@@ -255,14 +255,17 @@ def check_tools(browser):
     for path in ("miui-transition-first-month","nfa-short-barreled-firearms-michigan","beyond-the-alert-gunshot-detection","youth-sports-gambling-exposure-michigan",
                  "brief-prediction-markets-risk-ownership","surveillance-pricing-michigan"):
         open_page(page,f"/{path}.html")
-        compass = page.locator(".compass"); table = page.locator(".viz-compass tbody tr")
-        expect(compass).to_have_count(1); expect(compass.get_by_role("radio")).to_have_count(table.count())
-        expect(table.first).to_be_hidden()
-        compass.get_by_role("radio").last.check()
-        shown = " ".join(compass.locator(".compass__panel").inner_text().split())
-        for cell in table.last.locator("td").all(): assert re.sub(r"^\d+\. ",""," ".join(cell.text_content().split()))[:60] in shown, (path, shown)
-        page.get_by_role("button",name="Show as a table").click()
-        expect(table.first).to_be_visible(); expect(compass).to_be_hidden()
+        wraps = page.locator(".viz-compass"); expect(page.locator(".compass")).to_have_count(wraps.count())
+        assert wraps.count() == (2 if path == "brief-prediction-markets-risk-ownership" else 1), path
+        for k in range(wraps.count()):
+            compass = page.locator(".compass").nth(k); table = wraps.nth(k).locator("tbody tr")
+            expect(compass.get_by_role("radio")).to_have_count(table.count())
+            expect(table.first).to_be_hidden()
+            compass.get_by_role("radio").last.check()
+            shown = " ".join(compass.locator(".compass__panel").inner_text().split())
+            for cell in table.last.locator("td").all(): assert re.sub(r"^\d+\. ",""," ".join(cell.text_content().split()))[:60] in shown, (path, shown)
+            page.locator(".compass-swap").nth(k).click()
+            expect(table.first).to_be_visible(); expect(compass).to_be_hidden()
     for path in sorted(p.name for p in ROOT.glob("archive-*.html")):
         open_page(page,"/"+path); compass = page.locator(".compass")
         compass.get_by_role("radio").nth(1).check()
@@ -282,6 +285,16 @@ def check_tools(browser):
     expect(guide.locator("tbody tr").first).to_be_visible()
     for value, over in (("20",7),("35",6),("50",5),("55",2),("75",1),("80",0)):
         limit.fill(value); expect(answer).to_contain_text(f"At {value} percent, {over} of 7 programs")
+    open_page(page,"/brief-prediction-markets-risk-ownership.html")
+    share = page.get_by_label("Share of the audience expected to be under 21"); tester = page.locator(".ad-test")
+    for value, within in (("25",3),("26",2),("27",1),("30",1),("31",0)):
+        share.fill(value); expect(tester.get_by_role("status")).to_contain_text(f"At {value}%, this audience would be within {within} of 3 limits")
+    thread = page.locator(".topic-filter"); events = page.locator("#status .viz-timeline tbody tr:visible")
+    every = events.count()
+    for topic in ("Michigan","Federal courts","CFTC"):
+        thread.get_by_role("radio",name=topic).check(); kept = events.count()
+        assert 0 < kept < every, (topic, kept); expect(thread.get_by_role("status")).to_have_text(f"{kept} of {every} events")
+    thread.get_by_role("radio",name="Everything").check(); assert events.count() == every
     open_page(page,"/surveillance-pricing-michigan.html")
     demo = page.locator(".price-demo")
     expect(demo).to_contain_text("Made-up prices")
