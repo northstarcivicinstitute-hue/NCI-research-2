@@ -289,6 +289,21 @@ def check_tools(browser):
     share = page.get_by_label("Share of the audience expected to be under 21"); tester = page.locator(".ad-test")
     for value, within in (("25",3),("26",2),("27",1),("30",1),("31",0)):
         share.fill(value); expect(tester.get_by_role("status")).to_contain_text(f"At {value}%, this audience would be within {within} of 3 limits")
+    exact = page.get_by_label("Or type an exact percent, 0 to 60"); said = tester.get_by_role("status")
+    aga = tester.locator(".price-demo__card",has_text="American Gaming Association code").locator(".ad-test__verdict")
+    # The AGA limit is 26.4%, inclusive. Both controls must agree on either side of it.
+    for control, other in ((share,exact),(exact,share)):
+        for value, within, verdict in (("26.3",2,"Within the limit"),("26.4",2,"Within the limit"),("26.5",1,"Over the limit"),
+                                       ("25",3,"Within the limit"),("25.1",2,"Within the limit"),("30",1,"Over the limit"),("30.1",0,"Over the limit")):
+            control.fill(value); expect(aga).to_have_text(verdict); expect(other).to_have_value(value)
+            expect(said).to_contain_text(f"At {value}%, this audience would be within {within} of 3 limits")
+            expect(share).to_have_attribute("aria-valuetext",f"{value} percent")
+    share.fill("26.4"); share.press("ArrowRight"); expect(exact).to_have_value("26.5"); expect(aga).to_have_text("Over the limit")
+    share.press("ArrowLeft"); expect(exact).to_have_value("26.4"); expect(aga).to_have_text("Within the limit")
+    for bad in ("26.44","60.1","-1",""):
+        exact.fill(bad); expect(said).to_have_text("Enter a percent from 0 to 60, with no more than one decimal place.")
+        expect(exact).to_have_attribute("aria-invalid","true"); expect(aga).to_have_text("No result")
+    exact.fill("26.4"); expect(exact).to_have_attribute("aria-invalid","false"); expect(aga).to_have_text("Within the limit")
     thread = page.locator(".topic-filter"); events = page.locator("#status .viz-timeline tbody tr:visible")
     every = events.count()
     for topic in ("Michigan","Federal courts","CFTC"):

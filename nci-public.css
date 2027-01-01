@@ -2618,7 +2618,9 @@ tr.is-filtered { display: none !important; }
 .is-swapped { display: none !important; }
 .ad-test__label { clear: both; display: block; font-weight: 700; }
 .ad-test input[type="range"] { width: 100%; min-height: 44px; accent-color: #dfc17f; }
-.ad-test input[type="range"]:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.ad-test input:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.ad-test__exact { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 4px 0 16px; font-weight: 700; }
+.ad-test__exact input { width: 96px; min-height: 44px; padding: 6px 10px; border: 1.5px solid #c5a55a; border-radius: 8px; background: #fff; color: #1b2a4a; }
 .ad-test__cards { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 8px; }
 .ad-test__verdict { justify-self: start; margin: 4px 0; padding: 2px 12px; border: 1.5px solid #1b2a4a; border-radius: 999px; background: #1b2a4a; color: #fff; font-weight: 700; }
 .ad-test__verdict.is-over { border: 1.5px dashed #a88736; background: #f8f1df; color: #1b2a4a; }
