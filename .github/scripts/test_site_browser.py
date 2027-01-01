@@ -479,13 +479,13 @@ def main(browser):
         assert page.locator("main > section").evaluate_all("(els) => els.map(e => e.id)") == [
             "hero", "work", "briefs", "follow-research"]
         expect(page.locator("#hero .go")).to_have_attribute("href", "#briefs")
-        expect(page.locator("#atlas a")).to_be_visible()
-        expect(page.locator('a[href="/civic-governance-atlas.html"]')).to_have_count(2)
+        expect(page.locator("#atlas h3 a")).to_be_visible()
+        expect(page.locator('a[href="/civic-governance-atlas.html"]')).to_have_count(3)  # menu, What we study, footer
         expect(page.locator("#work .lane")).to_have_count(3)
         assert len(set(page.locator(".lane svg").evaluate_all("(els) => els.map(e => e.innerHTML)"))) == 3
         for target in ("/civic-governance-atlas.html#surveillance",
-                       "/civic-governance-atlas.html#data-centers",
-                       "/youth-sports-gambling-exposure-michigan.html"):
+                       "/youth-sports-gambling-exposure-michigan.html",
+                       "/initiatives.html#algorithms"):
             expect(page.locator(f'#work .lane h3 a[href="{target}"]')).to_be_visible()
         expect(page.locator('#work a[href="/initiatives.html"]')).to_be_visible()
         expect(page.locator('#work .lane a[href="/next-play.html"]')).to_be_visible()
