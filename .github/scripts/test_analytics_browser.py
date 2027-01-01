@@ -21,7 +21,7 @@ CURRENT_EDITIONS = (
     ("/youth-sports-gambling-exposure-michigan-2026-12-27", "/youth-sports-gambling-exposure-michigan.html"),
     ("/beyond-the-alert-gunshot-detection-2026-12-27", "/beyond-the-alert-gunshot-detection.html"),
     ("/miui-transition-first-month-2026-12-27", "/miui-transition-first-month.html"),
-    ("/brief-prediction-markets-risk-ownership-2026-12-31", "/brief-prediction-markets-risk-ownership.html"),
+    ("/brief-prediction-markets-risk-ownership-2027-01-01", "/brief-prediction-markets-risk-ownership.html"),
 )
 
 HOME_LINKS = (("camera", True), ("data_center", True), ("youth_sports", True), ("next_play", False))

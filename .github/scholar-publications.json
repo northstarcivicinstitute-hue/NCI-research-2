@@ -122,18 +122,18 @@
       "institution": "Northstar Civic Institute",
       "citation_publication_date": "2026/10/21",
       "original_publication": "2026-10-21",
-      "research_revision": "2026-12-31",
+      "research_revision": "2027-01-01",
       "report_number": null,
       "status": "scholarly candidate; indexing and peer review not established",
       "equivalent_pdf": {
-        "url": "https://nciresearch.org/brief-prediction-markets-risk-ownership-2026-12-31.pdf",
+        "url": "https://nciresearch.org/brief-prediction-markets-risk-ownership-2027-01-01.pdf",
         "verified_fulltext": true,
         "title": "Who Owns the Risk? Sports Event Contracts in Michigan",
         "authors": [
           "NCI Research Division"
         ],
-        "research_revision": "2026-12-31",
-        "sha256": "e0ae61b3493e7c3f7b9cdf52016e9a6324f5e4bf430d8c80a77272a86d29d51f"
+        "research_revision": "2027-01-01",
+        "sha256": "e42832c6381244e021cdd0410253eb88b6175c8642fbd2cd627e656a4f9bf0f2"
       },
       "existing_downloads": [
         "brief-prediction-markets-risk-ownership-2026-12-10.pdf",
@@ -159,15 +159,17 @@
         "brief-prediction-markets-risk-ownership-2026-12-30.pdf",
         "brief-prediction-markets-risk-ownership-2026-12-30.docx",
         "brief-prediction-markets-risk-ownership-2026-12-31.pdf",
-        "brief-prediction-markets-risk-ownership-2026-12-31.docx"
+        "brief-prediction-markets-risk-ownership-2026-12-31.docx",
+        "brief-prediction-markets-risk-ownership-2027-01-01.pdf",
+        "brief-prediction-markets-risk-ownership-2027-01-01.docx"
       ],
-      "download_edition": "2026-12-31",
-      "edition_status": "December 31, 2026 edition: adds a section comparing expired Senate Bills 713 and 714 with current Michigan advertising rules; ownership ratings unchanged. Word citation links 49 and later now resolve. Earlier PDF and Word files remain available under their original names and bylines.",
+      "download_edition": "2027-01-01",
+      "edition_status": "January 1, 2027 edition: corrects the section on expired Senate Bills 713 and 714 and the stated basis for the sportsbook advertising rating; no ownership rating changed. Earlier PDF and Word files remain available under their original names and bylines.",
       "draft_pilot_identifier": "NCI-RR-2026-002",
       "equivalent_docx": {
-        "path": "brief-prediction-markets-risk-ownership-2026-12-31.docx",
-        "sha256": "5fb19a57b5a4b3263873d125d4d2d1e2c8e9cefa6eb6850f34537d2aad449f89",
-        "research_revision": "2026-12-31"
+        "path": "brief-prediction-markets-risk-ownership-2027-01-01.docx",
+        "sha256": "2e758198df92f13c028adad3c5b68c54994acb2eb91912f6a2ca45c3fbad41fe",
+        "research_revision": "2027-01-01"
       },
       "edition_source_commit": "a61b67ddc90f153b773031553e2162281e71abfd"
     },
@@ -892,6 +894,16 @@
       "path": "brief-prediction-markets-risk-ownership-2026-12-30.docx",
       "git_blob_sha1": "904e29ecc2a04c8ba45897a6400b4c53b355ce4a",
       "bytes": 299572
+    },
+    {
+      "path": "brief-prediction-markets-risk-ownership-2026-12-31.pdf",
+      "git_blob_sha1": "67dc279c82c230b99e755f5aa69d9b9e48953771",
+      "bytes": 731995
+    },
+    {
+      "path": "brief-prediction-markets-risk-ownership-2026-12-31.docx",
+      "git_blob_sha1": "48085e354f8dcbb3e97ef5415b711d32d782f730",
+      "bytes": 301786
     }
   ],
   "held_archives": [
