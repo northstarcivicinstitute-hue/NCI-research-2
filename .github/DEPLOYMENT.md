@@ -74,6 +74,25 @@ candidate, party, bill or ballot measure. Every brief footer carries the line
 "NCI does not endorse or oppose legislation, ballot measures or candidates";
 the site check enforces it.
 
+## Focus areas and names (2027)
+
+Use these three names, in this order, wherever the site describes NCI's work:
+
+1. **Surveillance and identification** (lead project; includes facial recognition)
+2. **Youth sports betting** (includes fan abuse driven by betting)
+3. **Algorithms and personal data**
+
+`initiatives.html` is the source for what each one covers, its status and its
+limits. Change that page first, then the homepage, `about.html`, `contact.html`,
+`briefings.html` and the shared footer. Data centers, the Atlas and Policy Watch
+are supporting work. Community Equity Lab, BuildReady, GrowReady and Film Room are
+archived: keep the pages and their **Archived** note, and do not invite new
+partners there. Published briefs keep the older category line above the title
+until their next edition, because edition checks protect that text.
+
+Not all bad fan behavior is a betting issue. Tie it to betting only when a
+source does.
+
 ## Common edits
 
 **Policy Watch item.** In `policy-watch.html`, copy an existing
