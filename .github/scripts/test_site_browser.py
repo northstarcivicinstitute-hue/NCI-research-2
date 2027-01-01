@@ -183,7 +183,7 @@ def check_reading(browser):
                 ratio = link.evaluate(CONTRAST)
                 assert ratio >= 4.5, (path, width, ratio)
             as_table = page.get_by_role("button",name="Show as a table")
-            if as_table.count(): as_table.click()
+            while as_table.count(): as_table.first.click()
             for cite in page.locator("td > .cite").all():
                 rect = cite.bounding_box()
                 assert rect["width"] >= 24 and rect["height"] >= 24, (path, width, rect)

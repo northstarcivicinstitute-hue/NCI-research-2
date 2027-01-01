@@ -3351,6 +3351,7 @@ details.edition-note > summary { padding-block: 11px; cursor: pointer; }
   .compass { border: 0; background: radial-gradient(circle at 12% 12%, #2c416d, #1b2a4a 48%, #101d36); color: #e4ebf4; }
   .ad-test__verdict { border-color: #8fa6d6; background: #2c416d; color: #fff; }
   .ad-test__verdict.is-over { border-color: #cea644; background: #272934; color: #f4d798; }
+  .topic-filter__count { color: #b8c3d3; }
   .topic-filter label span { border-color: #5e7ec4; background: #17253e; color: #e6ebf3; }
   .topic-filter input:checked + span { background: #dfc17f; border-color: #dfc17f; color: #121f39; }
   .compass legend { color: #fff; }
