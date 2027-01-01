@@ -122,18 +122,18 @@
       "institution": "Northstar Civic Institute",
       "citation_publication_date": "2026/10/21",
       "original_publication": "2026-10-21",
-      "research_revision": "2026-12-30",
+      "research_revision": "2026-12-31",
       "report_number": null,
       "status": "scholarly candidate; indexing and peer review not established",
       "equivalent_pdf": {
-        "url": "https://nciresearch.org/brief-prediction-markets-risk-ownership-2026-12-30.pdf",
+        "url": "https://nciresearch.org/brief-prediction-markets-risk-ownership-2026-12-31.pdf",
         "verified_fulltext": true,
         "title": "Who Owns the Risk? Sports Event Contracts in Michigan",
         "authors": [
           "NCI Research Division"
         ],
-        "research_revision": "2026-12-30",
-        "sha256": "3dd7493ade6ef74cc33747a7405f92a205ec054a57eb29b4fa430ed12d6834af"
+        "research_revision": "2026-12-31",
+        "sha256": "e0ae61b3493e7c3f7b9cdf52016e9a6324f5e4bf430d8c80a77272a86d29d51f"
       },
       "existing_downloads": [
         "brief-prediction-markets-risk-ownership-2026-12-10.pdf",
@@ -157,17 +157,19 @@
         "brief-prediction-markets-risk-ownership-2026-12-28.pdf",
         "brief-prediction-markets-risk-ownership-2026-12-28.docx",
         "brief-prediction-markets-risk-ownership-2026-12-30.pdf",
-        "brief-prediction-markets-risk-ownership-2026-12-30.docx"
+        "brief-prediction-markets-risk-ownership-2026-12-30.docx",
+        "brief-prediction-markets-risk-ownership-2026-12-31.pdf",
+        "brief-prediction-markets-risk-ownership-2026-12-31.docx"
       ],
-      "download_edition": "2026-12-30",
-      "edition_status": "December 30, 2026 edition: the end point of Robinhood’s Michigan agreement corrected from the court order; ownership ratings unchanged. Earlier PDF and Word files remain available under their original names and bylines. Release requires separate owner approval.",
+      "download_edition": "2026-12-31",
+      "edition_status": "December 31, 2026 edition: adds a section comparing expired Senate Bills 713 and 714 with current Michigan advertising rules; ownership ratings unchanged. Word citation links 49 and later now resolve. Earlier PDF and Word files remain available under their original names and bylines.",
       "draft_pilot_identifier": "NCI-RR-2026-002",
       "equivalent_docx": {
-        "path": "brief-prediction-markets-risk-ownership-2026-12-30.docx",
-        "sha256": "e38bd25c4f2751f19c4d2f265047d7f6033492599fbe820876e6dc9e1e63caba",
-        "research_revision": "2026-12-30"
+        "path": "brief-prediction-markets-risk-ownership-2026-12-31.docx",
+        "sha256": "5fb19a57b5a4b3263873d125d4d2d1e2c8e9cefa6eb6850f34537d2aad449f89",
+        "research_revision": "2026-12-31"
       },
-      "edition_source_commit": "307b02cc5a14f407c29c39f48d8d11f5bebcdbe6"
+      "edition_source_commit": "a61b67ddc90f153b773031553e2162281e71abfd"
     },
     {
       "work_id": "nci:surveillance-pricing-michigan",
@@ -880,6 +882,16 @@
       "path": "brief-prediction-markets-risk-ownership-2026-12-28.docx",
       "git_blob_sha1": "20862c1178f5d7667f1189d0e111ba2d69c28f60",
       "bytes": 299285
+    },
+    {
+      "path": "brief-prediction-markets-risk-ownership-2026-12-30.pdf",
+      "git_blob_sha1": "46c94f622426de4cd605d31c46ad6c0ff23b277c",
+      "bytes": 704178
+    },
+    {
+      "path": "brief-prediction-markets-risk-ownership-2026-12-30.docx",
+      "git_blob_sha1": "904e29ecc2a04c8ba45897a6400b4c53b355ce4a",
+      "bytes": 299572
     }
   ],
   "held_archives": [
