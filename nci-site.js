@@ -518,25 +518,31 @@ window.NCI_LINKS = window.NCI_LINKS || {
   if (adBillsTable) {
     var tests = [['Expired Michigan bills', 30, 'Up to 30% could be under 21'], ['American Gaming Association code', 26.4, 'Up to 26.4% can be under 21'], ['Responsible Online Gaming Association code', 25, 'Up to 25% can be below legal age, which is 21 in Michigan']];
     var tester = make('fieldset', 'price-demo ad-test'), reach = make('label', 'ad-test__label'), range = make('input'), now = make('strong'), trio = make('div', 'price-demo__pair ad-test__cards'), sum = make('p', 'price-demo__why');
+    var typed = make('label', 'ad-test__exact', 'Or type an exact percent, 0 to 60'), exact = make('input'), wait;
     tester.appendChild(make('legend', '', 'Try it: would this audience pass?'));
-    range.type = 'range'; range.min = 0; range.max = 60; range.step = 1; range.value = 28; range.id = 'ad-test-range'; reach.htmlFor = range.id;
+    range.type = 'range'; range.min = 0; range.max = 60; range.step = 0.1; range.value = 28; range.id = 'ad-test-range'; reach.htmlFor = range.id;
+    exact.type = 'number'; exact.min = 0; exact.max = 60; exact.step = 0.1; exact.inputMode = 'decimal'; exact.value = 28; typed.appendChild(exact);
+    now.setAttribute('aria-hidden', 'true'); // the slider already announces its value
     reach.append(document.createTextNode('Share of the audience expected to be under 21: '), now);
     var results = tests.map(function (t) {
       var card = make('div', 'price-demo__card'), verdict = make('span', 'ad-test__verdict');
       card.append(make('strong', '', t[0]), verdict, make('span', '', t[2])); trio.appendChild(card);
       return verdict;
     });
-    var judge = function () {
-      var v = +range.value, passed = 0;
-      now.textContent = v + '%'; range.setAttribute('aria-valuetext', v + ' percent');
+    var judge = function (from) {
+      var valid = from.value !== '' && from.validity.valid, v = +from.value, passed = 0;
+      exact.setAttribute('aria-invalid', !valid);
+      if (valid) { (from === range ? exact : range).value = v; now.textContent = v + '%'; range.setAttribute('aria-valuetext', v + ' percent'); }
       tests.forEach(function (t, i) {
-        var ok = v <= t[1]; if (ok) passed++;
-        results[i].textContent = ok ? 'Within the limit' : 'Over the limit'; results[i].classList.toggle('is-over', !ok);
+        var ok = valid && v <= t[1]; if (ok) passed++;
+        results[i].textContent = !valid ? 'No result' : ok ? 'Within the limit' : 'Over the limit'; results[i].classList.toggle('is-over', valid && !ok);
       });
-      sum.textContent = 'At ' + v + '%, this audience would be within ' + passed + ' of 3 limits. NCI found no audience limit in Michigan\u2019s sportsbook rules today.';
+      var say = function () { sum.textContent = valid ? 'At ' + v + '%, this audience would be within ' + passed + ' of 3 limits. NCI found no audience limit in Michigan\u2019s sportsbook rules today.' : 'Enter a percent from 0 to 60, with no more than one decimal place.'; };
+      // Wait for a pause so screen readers hear one result, not one per tenth of a percent.
+      clearTimeout(wait); if (sum.textContent) wait = setTimeout(say, 300); else say();
     };
-    sum.setAttribute('role', 'status'); range.addEventListener('input', judge); judge();
-    tester.append(reach, range, trio, sum, make('p', 'price-demo__note', 'This compares audience limits only. The bills never became law. The two codes are voluntary and apply to companies that adopted them.'));
+    sum.setAttribute('role', 'status'); [range, exact].forEach(function (x) { x.addEventListener('input', function () { judge(x); }); }); judge(range);
+    tester.append(reach, range, typed, trio, sum, make('p', 'price-demo__note', 'This compares audience limits only. The bills never became law. The two codes are voluntary and apply to companies that adopted them.'));
     var adFinder = adBillsTable.previousElementSibling;
     (adFinder && adFinder.classList.contains('table-tools') ? adFinder : adBillsTable).insertAdjacentElement('beforebegin', tester);
   }
