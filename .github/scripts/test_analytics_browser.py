@@ -24,7 +24,7 @@ CURRENT_EDITIONS = (
     ("/brief-prediction-markets-risk-ownership-2027-01-01-corrected", "/brief-prediction-markets-risk-ownership.html"),
 )
 
-HOME_LINKS = (("camera", True), ("data_center", True), ("youth_sports", True), ("next_play", False))
+HOME_LINKS = (("camera", True), ("youth_sports", True), ("algorithms", True), ("next_play", False))
 
 def check_home_interest(context, events, page, ready):
     """Homepage headings: fixed event names, once per page load, only after Allow."""

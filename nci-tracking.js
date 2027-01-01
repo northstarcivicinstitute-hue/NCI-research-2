@@ -76,8 +76,8 @@
   // Static labels only. Do not derive event names or parameters from page content.
   var focusLinks = [
     ['camera', '/civic-governance-atlas.html#surveillance', 'home_camera_shown', 'home_camera_click'],
-    ['data_center', '/civic-governance-atlas.html#data-centers', 'home_data_center_shown', 'home_data_center_click'],
     ['youth_sports', '/youth-sports-gambling-exposure-michigan.html', 'home_youth_sports_shown', 'home_youth_sports_click'],
+    ['algorithms', '/initiatives.html#algorithms', 'home_algorithms_shown', 'home_algorithms_click'],
     ['next_play', '/next-play.html', null, 'home_next_play_click']
   ];
   var focusSent = Object.create(null), focusObserver;
