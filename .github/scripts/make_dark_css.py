@@ -26,6 +26,9 @@ EXTRA = {
   .nf .nf-matrix tbody tr td.nf-yes { background: #3a5a94; box-shadow: inset 0 0 0 1px #17253e; }
   figure figcaption[style] { color: #b9c4d4 !important; }
   svg:has([fill="#172b4f"]) { background: #fff; border-radius: 8px; }
+  .ad-test__verdict { border-color: #8fa6d6; background: #2c416d; color: #fff; }
+  .ad-test__verdict.is-over { border-color: #cea644; background: #272934; color: #f4d798; }
+  .topic-filter input:checked + span { background: #dfc17f; border-color: #dfc17f; color: #121f39; }
 """,
     "nci-home.css": "",
 }
@@ -131,6 +134,8 @@ def line(token):
 
 
 def swap(prop, value, keeps_light):
+    if prop.startswith("outline") and any(lum(rgba(t)) > .6 for t in COLOR.findall(value)):
+        return value  # a light focus ring must stay light on a dark page
     if prop.startswith("background"):
         return COLOR.sub(lambda m: surface(m[0]), value)
     if prop.startswith(("border", "outline")):
@@ -187,6 +192,11 @@ def build(name):
             variables.update((k, v.strip()) for k, v in re.findall(r"(--[\w-]+)\s*:\s*([^;]+)", block))
     dark = convert(parse(clean(source)), variables)
     return path, source + "\n" + MARK + "\n@media screen and (prefers-color-scheme: dark) {\n" + dark + EXTRA[name].lstrip("\n") + "}\n"
+
+
+def stale():
+    """Stylesheets that running this script would change."""
+    return [name for name in EXTRA if build(name)[1] != (ROOT / name).read_text()]
 
 
 if __name__ == "__main__":

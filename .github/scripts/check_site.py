@@ -393,6 +393,11 @@ check_scholar_registry(ROOT, fail)
 from check_edition_integrity import check_edition_integrity
 check_edition_integrity(ROOT, fail, previous_commit=os.environ.get('NCI_EDITION_PREVIOUS_COMMIT') or None)
 
+# Edits below the "generated" line are lost the next time the dark colors are rebuilt.
+from make_dark_css import stale
+for sheet in stale():
+    fail(sheet, 'dark colors do not match the rules above them. Run python3 .github/scripts/make_dark_css.py; keep hand adjustments in its EXTRA list.')
+
 live = len(pages) - len(redirects | ({VERIFICATION_FILE} & set(pages)))
 if errors:
     print(f'Site check failed with {len(errors)} problem(s):')

@@ -31,9 +31,10 @@ def check_home_interest(context, events, page, ready):
     def interest():
         return [x for x in events() if x["name"].startswith("home_")]
     def open_home(choice):
+        # Leave first, for a page on this site without the tracker. Otherwise it could see the changed
+        # choice and reload mid-step, and reopening the same address with a #section would not reload it.
+        page.goto(ORIGIN + "/robots.txt")
         page.evaluate("(c) => c ? localStorage.setItem('nci.analytics.v2', JSON.stringify({choice:c, until:Date.now()+86400000})) : localStorage.removeItem('nci.analytics.v2')", choice)
-        # Leave first: reopening the same address with a #section would not reload it.
-        page.goto("about:blank")
         page.goto(ORIGIN + "/?email=synthetic%40example.invalid#top", wait_until="load")
         ready()
         page.evaluate("document.addEventListener('click', e => { if (e.target.closest('a')) e.preventDefault(); })")
@@ -69,9 +70,9 @@ def check_home_interest(context, events, page, ready):
     page.wait_for_function("window.dataLayer.some(x => x[1] === 'home_youth_sports_shown')")
     assert not any(x["name"].endswith("_click") for x in interest())
     # Withdrawing consent stops the counts at once.
-    page.evaluate("localStorage.setItem('nci.analytics.v2', JSON.stringify({choice:'decline', until:Date.now()+86400000}))")
+    # One step, not two: the page also rechecks consent every second and on scroll, and could reload in between.
     with page.expect_navigation(wait_until="load"):
-        page.evaluate("window.dispatchEvent(new Event('focus'))")
+        page.evaluate("localStorage.setItem('nci.analytics.v2', JSON.stringify({choice:'decline', until:Date.now()+86400000})); window.dispatchEvent(new Event('focus'))")
     ready()
     assert events() == []
     # Restore the consent that the following library checks rely on.
